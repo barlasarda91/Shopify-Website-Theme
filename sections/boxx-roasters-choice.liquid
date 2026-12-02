@@ -1,0 +1,423 @@
+{%- comment -%}
+  Roaster's Choice product page.
+  Template: product.roasters-choice.json
+  Used by: Roaster's Choice (sold in pairs), Filter Edition, Espresso Edition.
+
+  Pricing
+  - One-time price per bag comes from the variant price (Roaster's Choice variant = one pair).
+  - Subscription price = selling plan price minus the subscription discount per bag.
+  - Volume tiers, the subscription discount and tier start points are theme settings
+    (Theme settings > Roaster's Choice pricing). They must match the Shopify discounts
+    that apply these prices at checkout.
+{%- endcomment -%}
+
+{{ 'boxx-rc.css' | asset_url | stylesheet_tag }}
+
+{%- capture pairs_handle -%}{%- render 'boxx-rc-meta', field: 'pairs_handle' -%}{%- endcapture -%}
+{%- capture rc_handles_raw -%}{%- render 'boxx-rc-meta', field: 'handles' -%}{%- endcapture -%}
+{%- liquid
+  assign rc_handles = rc_handles_raw | split: ','
+  assign v = product.selected_or_first_available_variant
+  assign display_title = product.title | replace: ' - ', ' – '
+
+  assign is_pairs = false
+  assign bags_per_unit = 1
+  assign tier2_min = settings.rc_single_tier2_min | default: 6
+  assign tier3_min = settings.rc_single_tier3_min | default: 10
+  if product.handle == pairs_handle
+    assign is_pairs = true
+    assign bags_per_unit = 2
+    assign tier2_min = settings.rc_pairs_tier2_min | default: 5
+    assign tier3_min = settings.rc_pairs_tier3_min | default: 10
+  endif
+
+  assign has_plans = false
+  if v.selling_plan_allocations.size > 0
+    assign has_plans = true
+  endif
+
+  assign shop_url = routes.collections_url | append: '/coffee'
+  if section.settings.shop_collection != blank
+    assign shop_url = section.settings.shop_collection.url
+  endif
+-%}
+
+<div class="boxx-rc-pdp" id="BoxxRC-{{ section.id }}" data-boxx-rc>
+
+  <nav class="boxx-rc-crumb boxx-rc-wrap" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>&nbsp;&nbsp;/&nbsp;&nbsp;<a href="{{ shop_url }}#roasters-choice">Shop</a>&nbsp;&nbsp;/&nbsp;&nbsp;<span>{{ display_title }}</span>
+  </nav>
+
+  <div class="boxx-rc-hero boxx-rc-wrap">
+    <div class="boxx-rc-buy">
+      <p class="boxx-rc-eyebrow">{%- render 'boxx-rc-meta', field: 'eyebrow', handle: product.handle -%}</p>
+      <h1>{{ display_title }}</h1>
+
+      <div class="boxx-rc-switch">
+        {%- for h in rc_handles -%}
+          {%- assign sib = all_products[h] -%}
+          {%- if sib != blank and sib.id != null -%}
+            <a href="{{ sib.url }}"{% if sib.id == product.id %} aria-current="page"{% endif %}>{%- render 'boxx-rc-meta', field: 'switch', handle: h -%}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if product.description != blank -%}
+        <div class="boxx-rc-desc">{{ product.description }}</div>
+      {%- endif -%}
+
+      <span class="boxx-rc-label boxx-rc-block-label">How many bags</span>
+      <div class="boxx-rc-step-row">
+        <div class="boxx-rc-stepper">
+          <button type="button" data-rc-dec aria-label="Fewer bags">−</button>
+          <div class="boxx-rc-step-val" aria-live="polite"><b data-rc-bags>2 bags</b><span data-rc-bags-sub></span></div>
+          <button type="button" data-rc-inc aria-label="More bags">+</button>
+        </div>
+        <span class="boxx-rc-helper">{%- render 'boxx-rc-meta', field: 'helper', handle: product.handle -%}</span>
+      </div>
+
+      {%- if has_plans -%}
+        <span class="boxx-rc-label boxx-rc-block-label">Purchase</span>
+        <div class="boxx-rc-opts">
+          <button type="button" class="boxx-rc-opt" data-rc-purchase="sub" aria-pressed="true"><span class="boxx-rc-radio"></span>Subscribe</button>
+          {%- unless product.requires_selling_plan -%}
+            <button type="button" class="boxx-rc-opt" data-rc-purchase="once" aria-pressed="false"><span class="boxx-rc-radio"></span>One-time purchase</button>
+          {%- endunless -%}
+        </div>
+        <div class="boxx-rc-freqs" data-rc-freqs>
+          {%- for alloc in v.selling_plan_allocations -%}
+            <button type="button" class="boxx-rc-freq" data-rc-plan="{{ alloc.selling_plan.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ alloc.selling_plan.name }}</button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if settings.rc_show_tiers -%}
+        <span class="boxx-rc-label boxx-rc-block-label" style="margin-top: 16px;">Price per bag</span>
+        <div class="boxx-rc-tiers" data-rc-tiers></div>
+        <p class="boxx-rc-nudge" data-rc-nudge></p>
+      {%- endif -%}
+
+      <div class="boxx-rc-total">
+        <span class="boxx-rc-label">Total</span>
+        <div class="boxx-rc-total__val"><span data-rc-perbag></span><b data-rc-total></b></div>
+      </div>
+      <button type="button" class="boxx-rc-btn" data-rc-add {% unless v.available %}disabled{% endunless %}>
+        {%- if v.available -%}Add to Cart{%- else -%}Sold Out{%- endif -%}
+      </button>
+      {%- if section.settings.shipping_note != blank -%}
+        <p class="boxx-rc-ship">{{ section.settings.shipping_note }}</p>
+      {%- endif -%}
+      <p class="boxx-rc-error" data-rc-error role="alert"></p>
+    </div>
+
+    <div class="boxx-rc-media">
+      <div class="boxx-rc-media__main">
+        {%- if product.featured_image -%}
+          {{ product.featured_image | image_url: width: 1000 | image_tag: loading: 'eager', alt: display_title, widths: '500, 750, 1000', sizes: '(min-width: 990px) 40vw, 100vw' }}
+        {%- endif -%}
+      </div>
+      {%- if product.images.size > 1 -%}
+        <div class="boxx-rc-thumbs">
+          {%- for image in product.images limit: 5 -%}
+            <button type="button" class="boxx-rc-thumb" data-rc-thumb="{{ image | image_url: width: 1000 }}" aria-label="Show image {{ forloop.index }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+              {{ image | image_url: width: 150 | image_tag: loading: 'lazy', alt: '' }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- render 'boxx-rc-how', short: false -%}
+
+  <section class="boxx-rc-specs boxx-rc-wrap">
+    <div class="boxx-rc-spec"><span class="boxx-rc-label">Bag size</span><b>{{ section.settings.bag_size }}</b></div>
+    <div class="boxx-rc-spec"><span class="boxx-rc-label">Grind</span><b>{{ section.settings.grind }}</b></div>
+    <div class="boxx-rc-spec"><span class="boxx-rc-label">Roasts</span><b>{%- render 'boxx-rc-meta', field: 'roasts', handle: product.handle -%}</b></div>
+    <div class="boxx-rc-spec"><span class="boxx-rc-label">Selection</span><b>From our current rotation</b></div>
+  </section>
+
+  <script type="application/json" data-rc-config>
+    {
+      "variantId": {{ v.id | json }},
+      "available": {{ v.available | json }},
+      "unitPrice": {{ v.price | json }},
+      "pairs": {{ is_pairs | json }},
+      "bagsPerUnit": {{ bags_per_unit | json }},
+      "minBags": 2,
+      "maxBags": {{ section.settings.max_bags | default: 12 | json }},
+      "requiresPlan": {{ product.requires_selling_plan | json }},
+      "showTiers": {{ settings.rc_show_tiers | json }},
+      "tier2Min": {{ tier2_min | json }},
+      "tier3Min": {{ tier3_min | json }},
+      "tier2Off": {{ settings.rc_tier2_off_cents | default: 100 | json }},
+      "tier3Off": {{ settings.rc_tier3_off_cents | default: 150 | json }},
+      "subOff": {{ settings.rc_sub_off_cents | default: 100 | json }},
+      "moneyFormat": {{ shop.money_format | json }},
+      "plans": [
+        {%- for alloc in v.selling_plan_allocations -%}
+          { "id": {{ alloc.selling_plan.id | json }}, "price": {{ alloc.price | json }} }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('BoxxRC-{{ section.id }}');
+  if (!root) return;
+  var cfgEl = root.querySelector('[data-rc-config]');
+  var cfg;
+  try { cfg = JSON.parse(cfgEl.textContent); } catch (e) { return; }
+
+  var state = {
+    bags: cfg.minBags,
+    purchase: cfg.plans.length ? 'sub' : 'once',
+    planId: cfg.plans.length ? cfg.plans[0].id : null
+  };
+
+  var q = function (sel) { return root.querySelector(sel); };
+  var step = cfg.bagsPerUnit;
+
+  function money(cents) {
+    var amount = (Math.round(cents) / 100).toFixed(2);
+    var fmt = cfg.moneyFormat;
+    if (!fmt) return '$' + amount;
+    return fmt
+      .replace(/\{\{\s*amount_no_decimals\s*\}\}/, String(Math.round(cents / 100)))
+      .replace(/\{\{\s*amount_with_comma_separator\s*\}\}/, amount.replace('.', ','))
+      .replace(/\{\{\s*amount\s*\}\}/, amount)
+      .replace(/<[^>]*>/g, '');
+  }
+  function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+  function planById(id) {
+    for (var i = 0; i < cfg.plans.length; i++) { if (cfg.plans[i].id === id) return cfg.plans[i]; }
+    return null;
+  }
+  function baseUnit(purchase) {
+    if (purchase === 'sub') {
+      var p = planById(state.planId);
+      if (p) return p.price - cfg.subOff * cfg.bagsPerUnit;
+    }
+    return cfg.unitPrice;
+  }
+  function tierOff(b) {
+    if (!cfg.showTiers) return 0;
+    if (b >= cfg.tier3Min) return cfg.tier3Off;
+    if (b >= cfg.tier2Min) return cfg.tier2Off;
+    return 0;
+  }
+  function perBag(b, purchase) {
+    return baseUnit(purchase) / cfg.bagsPerUnit - tierOff(b);
+  }
+  function evenDown(n) { return cfg.pairs ? Math.floor(n / 2) * 2 : n; }
+
+  function renderTiers() {
+    var box = q('[data-rc-tiers]');
+    if (!box) return;
+    var hasSub = cfg.plans.length > 0;
+    var isSub = state.purchase === 'sub';
+    var rows = [
+      { label: cfg.minBags + '–' + evenDown(cfg.tier2Min - 1) + ' bags', lo: cfg.minBags, hi: cfg.tier2Min - 1, off: 0 },
+      { label: cfg.tier2Min + '–' + evenDown(cfg.tier3Min - 1) + ' bags', lo: cfg.tier2Min, hi: cfg.tier3Min - 1, off: cfg.tier2Off },
+      { label: cfg.tier3Min + '+ bags', lo: cfg.tier3Min, hi: Infinity, off: cfg.tier3Off }
+    ];
+    box.textContent = '';
+
+    var head = document.createElement('div');
+    head.className = 'boxx-rc-tier boxx-rc-tier--head';
+    var heads = hasSub ? ['Bags', 'Subscribe', 'One-time'] : ['Bags', 'Price'];
+    heads.forEach(function (h, i) {
+      var s = document.createElement('span');
+      s.textContent = h;
+      if (hasSub && ((i === 1 && !isSub) || (i === 2 && isSub))) s.className = 'dim';
+      head.appendChild(s);
+    });
+    if (!hasSub) head.style.gridTemplateColumns = 'minmax(0, 1.2fr) minmax(0, 1fr)';
+    box.appendChild(head);
+
+    rows.forEach(function (r) {
+      var row = document.createElement('div');
+      row.className = 'boxx-rc-tier' + (state.bags >= r.lo && state.bags <= r.hi ? ' on' : '');
+      if (!hasSub) row.style.gridTemplateColumns = 'minmax(0, 1.2fr) minmax(0, 1fr)';
+      var a = document.createElement('span'); a.textContent = r.label; row.appendChild(a);
+      if (hasSub) {
+        var s = document.createElement('span');
+        s.textContent = money(baseUnit('sub') / cfg.bagsPerUnit - r.off) + ' / bag';
+        if (!isSub) s.className = 'dim';
+        row.appendChild(s);
+      }
+      var o = document.createElement('span');
+      o.textContent = money(cfg.unitPrice / cfg.bagsPerUnit - r.off) + ' / bag';
+      if (hasSub && isSub) o.className = 'dim';
+      row.appendChild(o);
+      box.appendChild(row);
+    });
+
+    var nudge = q('[data-rc-nudge]');
+    if (nudge) {
+      var next = null;
+      if (state.bags < cfg.tier2Min) next = cfg.tier2Min;
+      else if (state.bags < cfg.tier3Min) next = cfg.tier3Min;
+      if (next !== null) {
+        if (cfg.pairs && next % 2) next += 1;
+        var n = next - state.bags;
+        var txt = 'Add ' + plural(n, 'more bag');
+        if (cfg.pairs) txt += ' (' + plural(n / 2, 'pair') + ')';
+        nudge.textContent = txt + ' to pay ' + money(perBag(next, state.purchase)) + ' per bag.';
+      } else {
+        nudge.textContent = "You're at " + money(perBag(state.bags, state.purchase)) + ' per bag.';
+      }
+    }
+  }
+
+  function render() {
+    var b = state.bags;
+    q('[data-rc-bags]').textContent = b + ' bags';
+    q('[data-rc-bags-sub]').textContent = cfg.pairs
+      ? plural(b / 2, 'pair')
+      : (b === cfg.minBags ? 'Minimum' : 'One at a time');
+    q('[data-rc-dec]').disabled = b - step < cfg.minBags;
+    q('[data-rc-inc]').disabled = b + step > cfg.maxBags;
+
+    root.querySelectorAll('[data-rc-purchase]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-rc-purchase') === state.purchase));
+    });
+    var freqs = q('[data-rc-freqs]');
+    if (freqs) freqs.style.display = state.purchase === 'sub' ? '' : 'none';
+    root.querySelectorAll('[data-rc-plan]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(Number(btn.getAttribute('data-rc-plan')) === state.planId));
+    });
+
+    renderTiers();
+
+    var pb = perBag(b, state.purchase);
+    q('[data-rc-perbag]').textContent = money(pb) + ' per bag';
+    q('[data-rc-total]').textContent = money(pb * b);
+    q('[data-rc-error]').textContent = '';
+  }
+
+  q('[data-rc-dec]').addEventListener('click', function () {
+    if (state.bags - step >= cfg.minBags) { state.bags -= step; render(); }
+  });
+  q('[data-rc-inc]').addEventListener('click', function () {
+    if (state.bags + step <= cfg.maxBags) { state.bags += step; render(); }
+  });
+  root.querySelectorAll('[data-rc-purchase]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.purchase = btn.getAttribute('data-rc-purchase');
+      render();
+    });
+  });
+  root.querySelectorAll('[data-rc-plan]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.planId = Number(btn.getAttribute('data-rc-plan'));
+      render();
+    });
+  });
+  root.querySelectorAll('[data-rc-thumb]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var main = q('.boxx-rc-media__main img');
+      if (main) { main.src = btn.getAttribute('data-rc-thumb'); main.removeAttribute('srcset'); }
+      root.querySelectorAll('[data-rc-thumb]').forEach(function (t) { t.setAttribute('aria-pressed', String(t === btn)); });
+    });
+  });
+
+  var addBtn = q('[data-rc-add]');
+  addBtn.addEventListener('click', function () {
+    if (!cfg.available) return;
+    var errEl = q('[data-rc-error]');
+    errEl.textContent = '';
+    addBtn.disabled = true;
+    addBtn.textContent = 'Adding...';
+
+    var cartDrawer = document.querySelector('cart-drawer');
+    var sections = cartDrawer && cartDrawer.getSectionsToRender
+      ? cartDrawer.getSectionsToRender().map(function (s) { return s.id; })
+      : [];
+
+    var payload = { id: cfg.variantId, quantity: state.bags / cfg.bagsPerUnit };
+    if (state.purchase === 'sub' && state.planId) payload.selling_plan = state.planId;
+    if (sections.length) payload.sections = sections;
+    payload.sections_url = window.location.pathname;
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (response) {
+        addBtn.disabled = false;
+        addBtn.textContent = 'Add to Cart';
+        if (response.status && response.status !== 200) {
+          errEl.textContent = response.description || response.message || 'This could not be added to your cart. Try again.';
+          return;
+        }
+        if (cartDrawer && response.sections) {
+          cartDrawer.classList.remove('is-empty');
+          var drawerItems = cartDrawer.querySelector('cart-drawer-items');
+          if (drawerItems) drawerItems.classList.remove('is-empty');
+          cartDrawer.renderContents(response);
+        } else if (cartDrawer) {
+          cartDrawer.classList.remove('is-empty');
+          cartDrawer.open();
+        } else {
+          window.location.href = '{{ routes.cart_url }}';
+        }
+      })
+      .catch(function () {
+        addBtn.disabled = false;
+        addBtn.textContent = 'Add to Cart';
+        errEl.textContent = 'This could not be added to your cart. Check your connection and try again.';
+      });
+  });
+
+  render();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Roaster's Choice Product",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Details"
+    },
+    {
+      "type": "number",
+      "id": "max_bags",
+      "label": "Most bags per order",
+      "default": 12
+    },
+    {
+      "type": "text",
+      "id": "bag_size",
+      "label": "Bag size",
+      "default": "12 oz"
+    },
+    {
+      "type": "text",
+      "id": "grind",
+      "label": "Grind",
+      "default": "Whole bean"
+    },
+    {
+      "type": "text",
+      "id": "shipping_note",
+      "label": "Shipping note",
+      "default": "Free shipping on all coffee orders."
+    },
+    {
+      "type": "collection",
+      "id": "shop_collection",
+      "label": "Shop page collection",
+      "info": "Breadcrumb Shop link opens this collection on the Roaster's Choice tab."
+    }
+  ]
+}
+{% endschema %}

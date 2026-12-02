@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "boxx-about": {
+      "type": "boxx-about",
+      "blocks": {
+        "value-1": {
+          "type": "value",
+          "settings": {
+            "title": "Sourced with Purpose",
+            "body": "Every bean we carry has a name, a farm, and a story. We build relationships with producers, not just supply chains."
+          }
+        },
+        "value-2": {
+          "type": "value",
+          "settings": {
+            "title": "Roasted for Clarity",
+            "body": "We roast to reveal, not to mask. Our process brings out what was already there in the green coffee."
+          }
+        },
+        "value-3": {
+          "type": "value",
+          "settings": {
+            "title": "Always Improving",
+            "body": "Better Coffee is a direction, not a destination. We cup, we adjust, we learn from every roast."
+          }
+        },
+        "team-1": { "type": "team_member", "settings": {} },
+        "team-2": { "type": "team_member", "settings": {} },
+        "team-3": { "type": "team_member", "settings": {} },
+        "team-4": { "type": "team_member", "settings": {} },
+        "stat-1": {
+          "type": "join_stat",
+          "settings": { "number": "2015", "label": "Founded in Istanbul" }
+        },
+        "stat-2": {
+          "type": "join_stat",
+          "settings": { "number": "2021", "label": "Established in Los Angeles" }
+        },
+        "stat-3": {
+          "type": "join_stat",
+          "settings": { "number": "3+", "label": "Continents sourced from" }
+        },
+        "role-1": { "type": "role", "settings": {} }
+      },
+      "block_order": [
+        "value-1", "value-2", "value-3",
+        "team-1", "team-2", "team-3", "team-4",
+        "stat-1", "stat-2", "stat-3",
+        "role-1"
+      ],
+      "settings": {}
+    }
+  },
+  "order": ["boxx-about"]
+}

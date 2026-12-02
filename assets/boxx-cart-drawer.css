@@ -1,0 +1,696 @@
+/* ============================================================
+   Boxx Cart Drawer — Style Overrides
+   Asset: boxx-cart-drawer.css
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Drawer shell
+   ------------------------------------------------------------ */
+.cart-drawer .drawer__inner,
+.drawer__inner.gradient {
+  background-color: var(--color-parchment) !important;
+  border-left: 1px solid var(--color-linen);
+  box-shadow: none;
+  width: 460px !important;
+  max-width: calc(100vw - 3rem) !important;
+}
+
+.drawer {
+  background-color: rgba(26, 25, 22, 0.35);
+}
+
+/* ------------------------------------------------------------
+   Header
+   ------------------------------------------------------------ */
+.cart-drawer .drawer__header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--color-linen);
+}
+
+.cart-drawer .drawer__heading {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--color-ink);
+  margin: 0;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cart-drawer .drawer__close {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--color-driftwood);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: color 0.15s ease;
+  min-width: unset;
+  min-height: unset;
+  padding: 4px 0;
+  position: static;
+}
+
+.cart-drawer .drawer__close:hover {
+  color: var(--color-ink) !important;
+}
+
+.cart-drawer .drawer__close .svg-wrapper,
+.cart-drawer .drawer__close svg,
+.cart-drawer .drawer__close .icon-close {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+.cart-drawer .drawer__close::after {
+  content: 'Close';
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  color: inherit;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+/* ------------------------------------------------------------
+   Scrollbar
+   ------------------------------------------------------------ */
+cart-drawer-items { overflow-y: auto; overflow-x: hidden; }
+cart-drawer-items::-webkit-scrollbar { width: 2px; }
+cart-drawer-items::-webkit-scrollbar-thumb { background-color: var(--color-linen); }
+
+/* ------------------------------------------------------------
+   Table — hide header, set up item rows
+   ------------------------------------------------------------ */
+.cart-drawer .cart-items thead { display: none !important; }
+
+/* Each tr becomes a positioned container for absolute-placed cells */
+.cart-drawer .cart-items,
+.cart-drawer .cart-items tbody { display: block !important; width: 100%; }
+
+.cart-drawer .cart-item {
+  border-bottom: 1px solid var(--color-stone) !important;
+}
+
+.cart-drawer .cart-item td {
+  vertical-align: top !important;
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+}
+
+.cart-drawer .cart-item__media {
+  padding-left: 24px !important;
+  width: 72px !important;
+}
+
+.cart-drawer .cart-item__details {
+  padding-left: 12px !important;
+  width: 200px !important;
+  min-width: 200px !important;
+}
+
+/* Origin eyebrow — Olive, above product name */
+.cart-drawer .cart-item__origin {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-olive);
+  margin: 0 0 2px;
+}
+
+.cart-drawer .cart-item__totals {
+  padding-right: 24px !important;
+}
+
+.cart-drawer .cart-item__spacer {
+  width: 0 !important;
+  padding: 0 !important;
+}
+
+/* ------------------------------------------------------------
+   Image cell — col 1, rows 1+2
+   ------------------------------------------------------------ */
+.cart-drawer .cart-item__media {
+  display: block !important;
+  grid-column: 1 !important;
+  grid-row: 1 / 3 !important;
+  width: 64px !important;
+  padding: 0 !important;
+}
+
+.cart-drawer .cart-item__image {
+  width: 64px !important;
+  height: 64px !important;
+  object-fit: contain;
+  border: 1px solid var(--color-linen);
+  background: var(--color-parchment);
+  display: block;
+}
+
+/* ------------------------------------------------------------
+   Details cell — col 2, row 1: name + variant + price (right)
+   ------------------------------------------------------------ */
+.cart-drawer .cart-item__details {
+  display: block !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  padding: 0 0 0 12px !important;
+  width: auto !important;
+  position: relative;
+}
+
+
+
+/* Hide Dawn's old variant dl/divs and old unit price div */
+.cart-drawer .cart-item__details dl,
+.cart-drawer .cart-item__details .product-option {
+  display: none !important;
+}
+
+/* Unit price — shown below variant */
+.cart-drawer .cart-item__unit-price {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--color-graphite);
+  letter-spacing: 0;
+  margin: 2px 0 0;
+  padding-right: 64px;
+}
+
+/* Discount unit prices */
+.cart-drawer .cart-item__discounted-prices {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 3px;
+}
+
+.cart-drawer .cart-item__final-price {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--color-graphite);
+}
+
+.cart-drawer .cart-item__old-price {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--color-linen);
+  text-decoration: line-through;
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------
+   Price + name — reserve right space for absolute price col
+   ------------------------------------------------------------ */
+.cart-drawer .cart-item__name {
+  font-family: var(--font-serif) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--color-ink) !important;
+  line-height: 1.3;
+  text-decoration: none !important;
+  display: block;
+  padding-right: 64px;
+  margin-bottom: 3px;
+}
+
+.cart-drawer .cart-item__variant {
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 300 !important;
+  color: var(--color-driftwood) !important;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 210px;
+}
+
+/* ------------------------------------------------------------
+   Right column — price, qty, remove all absolutely stacked
+   ------------------------------------------------------------ */
+
+
+.cart-drawer .cart-item__price-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.cart-drawer .cart-item__price-wrapper .price.price--end {
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 300 !important;
+  color: var(--color-graphite) !important;
+  line-height: 1;
+}
+
+.cart-drawer .cart-item__price-wrapper .cart-item__old-price.price {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--color-linen);
+  text-decoration: line-through;
+}
+
+/* ------------------------------------------------------------
+   Quantity cell — absolutely positioned below price
+   ------------------------------------------------------------ */
+/* Spacer td — zero width, Dawn needs 4 columns */
+.cart-drawer .cart-item__spacer {
+  width: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* Col C — zero spacer */
+.cart-drawer .cart-item__spacer {
+  width: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* Col D — right column: price, qty, remove */
+.cart-drawer .cart-item__right-col,
+.cart-drawer .cart-item__totals {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  position: static !important;
+  padding: 16px 32px 16px 8px !important;
+  pointer-events: all !important;
+  vertical-align: top !important;
+  white-space: nowrap !important;
+}
+
+.cart-drawer .cart-item__right-actions {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 6px !important;
+  width: 100%;
+}
+
+.cart-drawer .cart-item__right-actions quantity-popover {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+
+
+
+.cart-drawer .cart-item__quantity-wrapper {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.cart-drawer .cart-item__quantity-wrapper .quantity-popover-container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Kill quantity box */
+.cart-drawer .quantity,
+.cart-drawer quantity-input.quantity.cart-quantity {
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  min-height: unset !important;
+  width: auto !important;
+}
+
+.cart-drawer .quantity::before,
+.cart-drawer .quantity::after {
+  display: none !important;
+  content: none !important;
+  box-shadow: none !important;
+}
+
+/* +/- buttons */
+.cart-drawer .quantity__button {
+  width: 20px !important;
+  height: 20px !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  color: var(--color-driftwood) !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+  padding: 0 !important;
+  min-width: unset !important;
+  min-height: unset !important;
+}
+
+.cart-drawer .quantity__button:hover {
+  color: var(--color-ink) !important;
+  background: none !important;
+}
+
+.cart-drawer .quantity__button .svg-wrapper { display: none !important; }
+
+.cart-drawer .quantity__button[name="minus"]::after {
+  content: '−';
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 300;
+  color: inherit;
+  line-height: 1;
+}
+
+.cart-drawer .quantity__button[name="plus"]::after {
+  content: '+';
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 300;
+  color: inherit;
+  line-height: 1;
+}
+
+.cart-drawer .quantity__input {
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 300 !important;
+  color: var(--color-ink) !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-align: center;
+  width: 16px !important;
+  padding: 0 !important;
+  height: auto !important;
+  min-height: unset !important;
+  flex-grow: 0 !important;
+}
+
+.cart-drawer .quantity__input:focus {
+  outline: none;
+  box-shadow: none !important;
+}
+
+/* Remove button */
+.cart-drawer cart-remove-button { display: flex; align-items: center; }
+
+/* Remove button inside cart-item__details */
+.cart-drawer .cart-item__remove {
+  display: block;
+  margin-top: 8px;
+}
+
+.cart-drawer .cart-remove-button,
+.cart-drawer cart-remove-button .button,
+.cart-drawer cart-remove-button .button--tertiary {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  cursor: pointer;
+  padding: 0 !important;
+  min-width: unset !important;
+  min-height: unset !important;
+  display: flex !important;
+  align-items: center;
+  border-radius: 0 !important;
+}
+
+.cart-drawer cart-remove-button .button::before {
+  display: none !important;
+  content: none !important;
+  box-shadow: none !important;
+}
+
+.cart-drawer .cart-remove-button .svg-wrapper { display: none !important; }
+
+.cart-drawer .cart-remove-button::after,
+.cart-drawer cart-remove-button .button::after {
+  content: 'Remove' !important;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--color-driftwood);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.15s ease;
+  display: inline !important;
+}
+
+.cart-drawer .cart-remove-button:hover::after,
+.cart-drawer cart-remove-button .button:hover::after {
+  color: var(--color-graphite);
+}
+
+/* ------------------------------------------------------------
+   Discount labels
+   ------------------------------------------------------------ */
+.cart-drawer .discounts { margin-top: 4px; }
+
+.cart-drawer .discounts__discount {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--color-driftwood);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  list-style: none;
+}
+
+.cart-drawer .discounts__discount .svg-wrapper { display: none !important; }
+
+/* ------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------ */
+.cart-drawer .drawer__footer {
+  border-top: 1px solid var(--color-linen);
+  padding: 20px 24px;
+  background-color: var(--color-parchment);
+}
+
+.cart-drawer .drawer__footer > * + * { margin-top: 12px; }
+
+.cart-drawer .totals {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.cart-drawer .totals__total {
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-driftwood) !important;
+  margin: 0;
+}
+
+.cart-drawer .totals__total-value {
+  font-family: var(--font-mono) !important;
+  font-size: 14px !important;
+  font-weight: 300 !important;
+  color: var(--color-ink) !important;
+  margin: 0;
+}
+
+.cart-drawer .tax-note {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--color-driftwood);
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------
+   Checkout button
+   ------------------------------------------------------------ */
+.cart-drawer .cart__checkout-button,
+#CartDrawer-Checkout {
+  background-color: var(--color-ink) !important;
+  color: var(--color-parchment) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 14px 24px;
+  width: 100%;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  max-width: none;
+  box-shadow: none !important;
+}
+
+.cart-drawer .cart__checkout-button:hover,
+#CartDrawer-Checkout:hover {
+  background-color: var(--color-olive) !important;
+  color: var(--color-parchment) !important;
+}
+
+.cart-drawer .cart__checkout-button::before,
+.cart-drawer .cart__checkout-button::after,
+#CartDrawer-Checkout::before,
+#CartDrawer-Checkout::after {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------
+   Empty state
+   ------------------------------------------------------------ */
+.cart-drawer .cart__empty-text {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--color-ink);
+}
+
+.cart-drawer .cart-drawer__warnings,
+.cart-drawer .drawer__inner-empty {
+  background-color: var(--color-parchment);
+}
+
+.cart-drawer .cart-drawer__empty-content .button {
+  background-color: var(--color-ink) !important;
+  color: var(--color-parchment) !important;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 12px 24px;
+  transition: background-color 0.2s ease;
+  box-shadow: none !important;
+}
+
+.cart-drawer .cart-drawer__empty-content .button:hover {
+  background-color: var(--color-olive) !important;
+}
+
+/* ------------------------------------------------------------
+   Error states
+   ------------------------------------------------------------ */
+.cart-drawer .cart-item__error-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--color-graphite);
+  letter-spacing: 0.04em;
+}
+
+.cart-drawer .quantity__button[name="minus"] {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+.cart-drawer .cart-remove-button {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* ------------------------------------------------------------
+   Force left alignment in Col D — override Dawn's .right class
+   ------------------------------------------------------------ */
+.cart-drawer .cart-item__totals.right,
+.cart-drawer .cart-items *.right {
+  text-align: left !important;
+}
+
+.cart-drawer .cart-item__right-col *,
+.cart-drawer .cart-item__totals * {
+  text-align: left !important;
+}
+
+.cart-drawer .price--end,
+.cart-drawer .cart-item__price-wrapper .price--end {
+  text-align: left !important;
+}
+
+.cart-drawer .cart-item__right-col .cart-item__discounted-prices,
+.cart-drawer .cart-item__totals .cart-item__discounted-prices {
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+}
+
+/* ------------------------------------------------------------
+   Col D — enforce uniform left edge on all three rows
+   ------------------------------------------------------------ */
+.cart-drawer .cart-item__right-col .cart-item__price-wrapper,
+.cart-drawer .cart-item__totals .cart-item__price-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.cart-drawer .cart-item__right-col quantity-input,
+.cart-drawer .cart-item__right-col .quantity-popover-container,
+.cart-drawer .cart-item__right-col .cart-item__quantity-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.cart-drawer .cart-item__right-col .quantity__button[name="minus"],
+.cart-drawer .cart-item__right-col .quantity__button[name="minus"]::after {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+.cart-drawer .cart-item__right-col cart-remove-button,
+.cart-drawer .cart-item__right-col .cart-remove-button {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.cart-drawer .cart-item__right-actions {
+  gap: 6px !important;
+}
+
+.cart-drawer .cart-item__right-col,
+.cart-drawer .cart-item__totals {
+  gap: 6px !important;
+}
+
+/* Qty number centered */
+.cart-drawer .quantity__input {
+  text-align: center !important;
+  min-width: 20px !important;
+}
+
+/* Close hover */
+.cart-drawer .drawer__close:hover {
+  color: var(--color-ink) !important;
+}
+
+/* Remove hover */
+.cart-drawer .cart-remove-button:hover::after,
+.cart-drawer cart-remove-button .button:hover::after {
+  color: var(--color-graphite) !important;
+}

@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "boxx_hero": {
+      "type": "boxx-hero",
+      "settings": {
+        "image": "shopify:\/\/shop_images\/BarLights.jpg",
+        "eyebrow": "LOS ANGELES · ARTS DISTRICT · SINCE 2021",
+        "headline": "Better Coffee.",
+        "tagline": "IT'S A FRUIT · HAND CRAFTED & ARTISAN ROASTED"
+      }
+    },
+    "new_arrival": {
+      "type": "boxx-new-arrival",
+      "settings": {}
+    },
+    "boxx_our_story": {
+      "type": "boxx-our-story",
+      "settings": {
+        "eyebrow": "OUR STORY",
+        "headline": "Founded in Istanbul. Roasting in LA.",
+        "body_1": "Mert Soley and Altug Baser started roasting because they wanted more from the cup — clarity, complexity, and flavors that speak for themselves. In our coffees we care deeply about the clarity and complexity of the cup and we want the flavors to express themselves in an elegant manner.",
+        "body_2": "We brought that pursuit to Los Angeles in 2021. Not to build a chain, but to brew better coffee together.",
+        "link_label": "READ OUR STORY",
+        "link_url": "\/pages\/about"
+      }
+    },
+    "boxx_currently_roasting": {
+      "type": "boxx-currently-roasting",
+      "settings": {
+        "title": "Currently Roasting",
+        "collection": "coffee",
+        "view_all_label": "FULL LINEUP",
+        "view_all_url": "\/collections\/all"
+      }
+    },
+    "boxx_roasters_choice_home": {
+      "type": "boxx-roasters-choice-home",
+      "settings": {
+        "eyebrow": "Roaster's Choice",
+        "heading": "We choose the coffee. You choose how much.",
+        "body": "Whether it's your first time trying us or you want more variety in your selection, Roaster's Choice is a good starting point. We send you the coffees we like brewing right now, sometimes ones that aren't on the website yet, so they may arrive with a placeholder label instead of our usual one.",
+        "button_label": "Shop Roaster's Choice",
+        "shop_collection": "coffee"
+      }
+    }
+  },
+  "order": [
+    "boxx_hero",
+    "new_arrival",
+    "boxx_roasters_choice_home",
+    "boxx_our_story",
+    "boxx_currently_roasting"
+  ]
+}

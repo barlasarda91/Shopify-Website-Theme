@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "boxx-night": {
+      "type": "boxx-night",
+      "settings": {
+        "hero_image": ""
+      }
+    }
+  },
+  "order": ["boxx-night"]
+}

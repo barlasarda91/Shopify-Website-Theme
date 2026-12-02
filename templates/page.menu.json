@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "boxx-menu": {
+      "type": "boxx-menu",
+      "settings": {}
+    }
+  },
+  "order": ["boxx-menu"]
+}

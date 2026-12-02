@@ -1,0 +1,102 @@
+{{ 'boxx-night.css' | asset_url | stylesheet_tag }}
+
+<div class="boxx-night">
+
+  {%- comment -%} HEADER {%- endcomment -%}
+  <section class="bn-header">
+    <h1 class="bn-header__title">Night at Boxx</h1>
+    <p class="bn-header__sub">Thursday – Saturday &nbsp;·&nbsp; 6–11PM</p>
+  </section>
+
+  {%- comment -%} ABOUT {%- endcomment -%}
+  <section class="bn-about">
+    <p>Coffee is best shared. We built Night at Boxx to extend that; a space for the community to explore coffee and tea mocktails after dark. This is an expression of our learnings from our shop and our work in competition seasons past, translated into something you can drink at night. Come and grab a drink with us.</p>
+  </section>
+
+  {%- comment -%} THREE-COL: CTAs / Address / Map {%- endcomment -%}
+  <section class="bn-three">
+
+    <div class="bn-col bn-col--cta">
+      <p class="bn-col__label">Reserve</p>
+      <a
+        class="bn-btn bn-btn--primary"
+        id="night-resy-cta"
+        href="https://resy.com/cities/los-angeles-ca/venues/boxx-coffee-roasters-co"
+        target="_blank"
+        rel="noopener"
+      >Reserve a Table</a>
+      <a
+        class="bn-btn bn-btn--ghost"
+        id="night-directions-cta"
+        href="https://www.google.com/maps/place/Boxx+Coffee+Roasters+Co./@34.0448445,-118.2362834,17z/data=!4m15!1m8!3m7!1s0x80c2c63e9fa15da1:0xa7282d3f0ccbc0b8!2s950+E+3rd+St,+Los+Angeles,+CA+90013!3b1!8m2!3d34.045035!4d-118.2334745!16s%2Fg%2F11m5hpd5rx!3m5!1s0x80c2c7ac177ca8f3:0xd7799b09c87532b!8m2!3d34.0457869!4d-118.233556!16s%2Fg%2F11j2y216pl"
+        target="_blank"
+        rel="noopener"
+      >Get Directions</a>
+    </div>
+
+    <div class="bn-col bn-col--address">
+      <p class="bn-col__label">Location</p>
+      <p class="bn-address">950 E 3rd St<br>Arts District<br>Los Angeles CA 90013</p>
+      <div class="bn-address-hours">
+        <p class="bn-col__label">Hours</p>
+        <p class="bn-address">Thursday – Saturday<br>6PM – 11PM</p>
+      </div>
+    </div>
+
+    <div class="bn-col bn-col--map">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6611.850633502803!2d-118.23843227418922!3d34.04578680374146!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2c7ac177ca8f3%3A0xd7799b09c87532b!2sBoxx%20Coffee%20Roasters%20Co.!5e0!3m2!1sen!2sus!4v1774388342553!5m2!1sen!2sus"
+        width="100%"
+        height="100%"
+        style="border:0; display:block; filter: grayscale(100%) contrast(0.9);"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Boxx Coffee Roasters, 950 E 3rd St, Arts District Los Angeles"
+      ></iframe>
+    </div>
+
+  </section>
+
+</div>
+
+<script>
+  (function() {
+    var resyBtn = document.getElementById('night-resy-cta');
+    var directionsBtn = document.getElementById('night-directions-cta');
+
+    if (resyBtn) {
+      resyBtn.addEventListener('click', function() {
+        if (typeof gtag === 'function') {
+          gtag('event', 'night_resy_click', {
+            event_category: 'Night at Boxx',
+            event_label: 'Resy CTA'
+          });
+        }
+      });
+    }
+
+    if (directionsBtn) {
+      directionsBtn.addEventListener('click', function() {
+        if (typeof gtag === 'function') {
+          gtag('event', 'night_directions_click', {
+            event_category: 'Night at Boxx',
+            event_label: 'Directions CTA'
+          });
+        }
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Night at Boxx",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Night at Boxx"
+    }
+  ]
+}
+{% endschema %}

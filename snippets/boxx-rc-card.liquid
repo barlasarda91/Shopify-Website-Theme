@@ -1,0 +1,49 @@
+{%- comment -%}
+  Roaster's Choice card (shop tab + homepage).
+  Params: rc_product (product), pairs_handle (string)
+  "From" price = 2 bags at the subscription price (plan price minus the theme's
+  subscription discount per bag), else the one-time price.
+{%- endcomment -%}
+{%- liquid
+  assign v = rc_product.selected_or_first_available_variant
+  assign is_pairs = false
+  if rc_product.handle == pairs_handle
+    assign is_pairs = true
+  endif
+
+  assign bags_per_unit = 1
+  if is_pairs
+    assign bags_per_unit = 2
+  endif
+
+  assign unit_price = v.price
+  if v.selling_plan_allocations.size > 0
+    assign sub_off = settings.rc_sub_off_cents | default: 100 | times: bags_per_unit
+    assign unit_price = v.selling_plan_allocations | map: 'price' | sort | first | minus: sub_off
+  endif
+
+  if is_pairs
+    assign from_price = unit_price
+  else
+    assign from_price = unit_price | times: 2
+  endif
+
+  assign display_title = rc_product.title | replace: ' - ', ' – '
+-%}
+<a class="boxx-rc-card" href="{{ rc_product.url }}">
+  <div class="boxx-rc-card__media">
+    {%- if rc_product.featured_image -%}
+      {{ rc_product.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: display_title, widths: '400, 600, 800', sizes: '(min-width: 990px) 33vw, 100vw' }}
+    {%- endif -%}
+  </div>
+  <div class="boxx-rc-card__info">
+    <span class="boxx-rc-card__type">{%- render 'boxx-rc-meta', field: 'eyebrow', handle: rc_product.handle -%}</span>
+    <span class="boxx-rc-card__name">{{ display_title }}</span>
+    <span class="boxx-rc-card__desc">{%- render 'boxx-rc-meta', field: 'short', handle: rc_product.handle -%}</span>
+    <span class="boxx-rc-card__rule">{%- render 'boxx-rc-meta', field: 'rule', handle: rc_product.handle -%}</span>
+  </div>
+  <div class="boxx-rc-card__foot">
+    <span class="boxx-rc-card__price">From {{ from_price | money }}</span>
+    <span class="boxx-rc-btn">Choose Bags</span>
+  </div>
+</a>

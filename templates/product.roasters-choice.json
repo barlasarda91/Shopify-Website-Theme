@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "boxx_roasters_choice": {
+      "type": "boxx-roasters-choice",
+      "settings": {
+        "max_bags": 12,
+        "bag_size": "12 oz",
+        "grind": "Whole bean",
+        "shipping_note": "Free shipping on all coffee orders.",
+        "shop_collection": "coffee"
+      }
+    }
+  },
+  "order": [
+    "boxx_roasters_choice"
+  ]
+}

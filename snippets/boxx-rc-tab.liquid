@@ -1,0 +1,43 @@
+{%- comment -%}
+  Roaster's Choice listing: shop page tab (boxx-collection.liquid) and the
+  Roaster's Choice collection page (boxx-rc-collection.liquid).
+  Params (optional): title (defaults to "Roaster's Choice"), compact_top (true when a breadcrumb sits above)
+{%- endcomment -%}
+{{ 'boxx-rc.css' | asset_url | stylesheet_tag }}
+{%- capture pairs_handle -%}{%- render 'boxx-rc-meta', field: 'pairs_handle' -%}{%- endcapture -%}
+{%- capture rc_handles_raw -%}{%- render 'boxx-rc-meta', field: 'handles' -%}{%- endcapture -%}
+{%- assign rc_handles = rc_handles_raw | split: ',' -%}
+
+<div class="boxx-rc-shop-head boxx-rc-wrap{% if compact_top %} boxx-rc-shop-head--compact{% endif %}">
+  <div>
+    <h1>{{ title | default: "Roaster's Choice" }}</h1>
+    <p>Whether it's your first time trying us or you want more variety in your selection, Roaster's Choice is a good starting point. We send you the coffees we like brewing right now, sometimes ones that aren't on the website yet, so they may arrive with a placeholder label instead of our usual one.</p>
+  </div>
+  <div class="boxx-rc-rows">
+    {%- for h in rc_handles -%}
+      {%- assign rc_product = all_products[h] -%}
+      {%- if rc_product != blank and rc_product.id != null -%}
+        <a class="boxx-rc-row" href="{{ rc_product.url }}">
+          <span class="boxx-rc-row__n">0{{ forloop.index }}</span>
+          <span class="boxx-rc-row__t">{{ rc_product.title | replace: ' - ', ' – ' }}</span>
+          <span class="boxx-rc-row__m">
+            {%- if h == pairs_handle -%}Filter + espresso, in pairs{%- else -%}{%- render 'boxx-rc-meta', field: 'eyebrow', handle: h -%}, from 2 bags{%- endif -%}
+          </span>
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+<div class="boxx-rc-shop-cards boxx-rc-wrap">
+  <div class="boxx-rc-cards">
+    {%- for h in rc_handles -%}
+      {%- assign rc_product = all_products[h] -%}
+      {%- if rc_product != blank and rc_product.id != null -%}
+        {%- render 'boxx-rc-card', rc_product: rc_product, pairs_handle: pairs_handle -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{%- render 'boxx-rc-how', short: true -%}

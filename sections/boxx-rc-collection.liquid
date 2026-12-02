@@ -1,0 +1,35 @@
+{%- comment -%}
+  Roaster's Choice collection page.
+  Template: collection.roasters-choice.json (assign to the Roaster's Choice collection only).
+  Same content as the shop page's Roaster's Choice tab, without filters or sorting.
+{%- endcomment -%}
+{{ 'boxx-rc.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign shop_url = routes.collections_url | append: '/coffee'
+  if section.settings.shop_collection != blank
+    assign shop_url = section.settings.shop_collection.url
+  endif
+-%}
+
+<div class="boxx-rc-pdp">
+  <nav class="boxx-rc-crumb boxx-rc-wrap" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>&nbsp;&nbsp;/&nbsp;&nbsp;<a href="{{ shop_url }}">Shop</a>&nbsp;&nbsp;/&nbsp;&nbsp;<span>{{ collection.title }}</span>
+  </nav>
+  {%- render 'boxx-rc-tab', title: collection.title, compact_top: true -%}
+</div>
+
+{% schema %}
+{
+  "name": "Roaster's Choice List",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "shop_collection",
+      "label": "Shop page collection",
+      "info": "Breadcrumb Shop link goes to this collection."
+    }
+  ]
+}
+{% endschema %}

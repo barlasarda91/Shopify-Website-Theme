@@ -1,0 +1,1206 @@
+{%- comment -%}
+  boxx-event-product.liquid
+  Template: product.boxx-event.json
+  Used for: all Evey event products (Type: Event, Vendor: Event)
+
+  Metafields read from product (namespace: custom):
+    custom.event_level        — Single line text, e.g. "Beginner"
+    custom.event_all_welcome  — True or false
+
+  Evey metafields (namespace: evey):
+    product.metafields.evey.event.value.start_at   — event start datetime
+    product.metafields.evey.event.value.location   — location string
+{%- endcomment -%}
+
+{%- style -%}
+  :root {
+    --ink:       #1A1916;
+    --graphite:  #3D3A34;
+    --driftwood: #7A7268;
+    --linen:     #B8AFA3;
+    --stone:     #DDD6CC;
+    --parchment: #F5EFE3;
+    --olive:     #6B6E4A;
+    --ff-serif: 'Libre Baskerville', Georgia, serif;
+    --ff-mono:  'IBM Plex Mono', 'Courier New', monospace;
+  }
+
+  /* ── BREADCRUMB ── */
+  .boxx-event__breadcrumb {
+    padding: 16px 56px;
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    color: var(--driftwood);
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid var(--stone);
+  }
+  .boxx-event__breadcrumb a {
+    color: var(--driftwood);
+    text-decoration: none;
+  }
+  .boxx-event__breadcrumb a:hover { color: var(--ink); }
+  .boxx-event__breadcrumb-sep { color: var(--linen); margin: 0 8px; }
+
+  /* ── PDP GRID ── */
+  .boxx-event__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 620px;
+  }
+
+  /* ── IMAGE ── */
+  .boxx-event__image-col {
+    position: relative;
+    background: var(--stone);
+    overflow: hidden;
+  }
+  .boxx-event__image-col img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .boxx-event__image-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 620px;
+    background: linear-gradient(160deg, #e8e2d9 0%, #d4cfc6 50%, #c8c2b8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--ff-serif);
+    font-size: 15px;
+    color: var(--driftwood);
+    font-style: italic;
+  }
+  .boxx-event__type-badge {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    font-family: var(--ff-mono);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    background: var(--olive);
+    color: var(--parchment);
+    padding: 5px 12px;
+  }
+  .boxx-event__seats-badge {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-family: var(--ff-mono);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--parchment);
+    color: var(--ink);
+    border: 1px solid var(--linen);
+    padding: 5px 12px;
+  }
+
+  /* ── CONTENT COL ── */
+  .boxx-event__content {
+    padding: 56px 64px;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--stone);
+    background: var(--parchment);
+  }
+  .boxx-event__eyebrow {
+    font-family: var(--ff-mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 16px;
+  }
+  .boxx-event__title {
+    font-family: var(--ff-serif);
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+  .boxx-event__description {
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--graphite);
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+  .boxx-event__description p { margin-bottom: 12px; }
+  .boxx-event__description p:last-child { margin-bottom: 0; }
+
+  /* ── META STRIP ── */
+  .boxx-event__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--stone);
+    margin-bottom: 0;
+  }
+  .boxx-event__meta-item {
+    padding: 16px 20px;
+    border-right: 1px solid var(--stone);
+    border-bottom: 1px solid var(--stone);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .boxx-event__meta-item:nth-child(2n) { border-right: none; }
+  .boxx-event__meta-item:nth-last-child(-n+2) { border-bottom: none; }
+  .boxx-event__meta-item--full {
+    grid-column: 1 / -1;
+    border-right: none !important;
+    border-bottom: none !important;
+  }
+  .boxx-event__meta-item--full:not([style*="display:none"]) ~ .boxx-event__meta-item {
+    border-bottom: none;
+  }
+  .boxx-event__meta-label {
+    font-family: var(--ff-mono);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--driftwood);
+  }
+  .boxx-event__meta-value {
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .boxx-event__meta-value a {
+    color: var(--olive);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ── TICKET ROW ── */
+  .boxx-event__ticket-label {
+    font-family: var(--ff-mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--driftwood);
+    margin-bottom: 10px;
+  }
+  .boxx-event__ticket-select-wrap {
+    margin-bottom: 20px;
+  }
+  .boxx-event__ticket-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border: 1px solid var(--stone);
+    background: var(--stone) !important;
+    margin-bottom: 20px;
+  }
+  .boxx-event__ticket-name {
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .boxx-event__ticket-price {
+    font-family: var(--ff-serif);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  /* Variant select (when multiple ticket types) */
+  .boxx-event__variant-select {
+    width: 100%;
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--stone) !important;
+    border: 1px solid var(--stone);
+    padding: 12px 16px;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    margin-bottom: 20px;
+    outline: none;
+  }
+
+  /* ── EVEY SCHEDULER ── */
+  /* Force Evey's native scheduler container visible */
+  .evey-scheduler-container {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin: 0 0 20px !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  /* Style Evey's Choose date/time button to match brand */
+  .evey-scheduler-container .btn[data-evey-trigger="scheduler"],
+  .evey-scheduler-container button[data-evey-trigger="scheduler"] {
+    display: block !important;
+    width: 100% !important;
+    font-family: var(--ff-mono) !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    background: transparent !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--linen) !important;
+    border-radius: 0 !important;
+    padding: 14px 16px !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    transition: border-color 0.18s ease, background 0.18s ease !important;
+    box-shadow: none !important;
+  }
+  .evey-scheduler-container .btn[data-evey-trigger="scheduler"]:hover,
+  .evey-scheduler-container button[data-evey-trigger="scheduler"]:hover {
+    background: var(--stone) !important;
+    border-color: var(--stone) !important;
+  }
+  /* Evey scheduler modal / dropdown */
+  .evey-scheduler-modal,
+  .evey-scheduler-popup,
+  [data-evey-target="scheduler"] {
+    font-family: var(--ff-mono) !important;
+    font-size: 13px !important;
+  }
+
+  /* ── EVEY DATE PICKER ── */
+  .boxx-event__date-picker {
+    margin-bottom: 20px;
+  }
+  .boxx-event__date-picker-label {
+    font-family: var(--ff-mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--driftwood);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .boxx-event__date-picker-select {
+    width: 100%;
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--stone) !important;
+    border: 1px solid var(--linen);
+    padding: 14px 16px;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    outline: none;
+    border-radius: 0;
+  }
+  .boxx-event__date-picker-select:disabled {
+    color: var(--driftwood);
+    cursor: default;
+  }
+  .boxx-event__date-picker-loading {
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    color: var(--driftwood);
+    padding: 12px 0;
+    display: none;
+  }
+  .boxx-event__date-picker-error {
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    color: var(--driftwood);
+    padding: 8px 0;
+    display: none;
+  }
+
+  /* ── PURCHASE ROW ── */
+  .boxx-event__purchase-row {
+    display: flex;
+    gap: 0;
+    margin-bottom: 12px;
+  }
+  .boxx-event__qty {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--stone);
+    border-right: none;
+  }
+  .boxx-event__qty-btn {
+    width: 44px;
+    height: 48px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--ff-mono);
+    font-size: 18px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+  }
+  .boxx-event__qty-btn:hover { background: var(--stone); }
+  .boxx-event__qty-num {
+    width: 40px;
+    text-align: center;
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    color: var(--ink);
+    border-left: 1px solid var(--stone);
+    border-right: 1px solid var(--stone);
+    line-height: 48px;
+    user-select: none;
+  }
+  .boxx-event__cta {
+    flex: 1;
+    height: 48px;
+    background: var(--ink);
+    color: var(--parchment);
+    border: none;
+    cursor: pointer;
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: background 0.18s ease;
+  }
+  .boxx-event__cta:hover { background: var(--olive); }
+  .boxx-event__cta:disabled {
+    background: var(--linen);
+    cursor: not-allowed;
+  }
+  .boxx-event__seats-note {
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    color: var(--driftwood);
+    margin-bottom: 32px;
+  }
+
+  /* ── DIVIDER ── */
+  .boxx-event__divider {
+    border: none;
+    border-top: 1px solid var(--stone);
+    margin: 0 0 28px;
+  }
+
+  /* ── ACCORDION ── */
+  .boxx-event__accordion-item { border-bottom: 1px solid var(--stone); }
+  .boxx-event__accordion-item:first-child { border-top: 1px solid var(--stone); }
+  .boxx-event__accordion-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+  }
+  .boxx-event__accordion-title {
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .boxx-event__accordion-icon {
+    font-size: 18px;
+    color: var(--driftwood);
+    line-height: 1;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  .boxx-event__accordion-trigger[aria-expanded="true"] .boxx-event__accordion-icon {
+    transform: rotate(45deg);
+  }
+  .boxx-event__accordion-body {
+    display: none;
+    padding: 0 0 20px;
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--graphite);
+    line-height: 1.8;
+  }
+  .boxx-event__accordion-body.open { display: block; }
+  .boxx-event__native-form .select__select,
+  .boxx-event__native-form select {
+    background: var(--stone) !important;
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    color: var(--ink);
+    border: 1px solid var(--stone);
+    padding: 12px 16px;
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 0;
+    outline: none;
+    cursor: pointer;
+    margin-bottom: 20px;
+  }
+
+  /* ── INFO BLOCKS ── */
+  .boxx-event__info-block {
+    border-top: 1px solid var(--stone);
+    padding: 20px 0;
+  }
+  .boxx-event__info-block:first-of-type {
+    border-top: none;
+  }
+  .boxx-event__meta:empty { display: none; }
+  .boxx-event__meta--no-items { display: none !important; }
+  .boxx-event__info-block {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 0 24px;
+    align-items: start;
+  }
+  .boxx-event__info-block--dark {
+    background: var(--ink);
+    margin: 0 -64px;
+    padding: 20px 64px;
+    border-top: none;
+  }
+  .boxx-event__info-label {
+    font-family: var(--ff-mono);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--driftwood);
+    padding-top: 3px;
+  }
+  .boxx-event__info-body {
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--graphite);
+    line-height: 1.7;
+  }
+  .boxx-event__info-instructor-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .boxx-event__info-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--graphite);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--ff-serif);
+    font-size: 18px;
+    color: var(--linen);
+    overflow: hidden;
+  }
+  .boxx-event__info-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .boxx-event__info-instructor-name {
+    font-family: var(--ff-serif);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--parchment);
+    margin-bottom: 2px;
+  }
+  .boxx-event__info-instructor-credential {
+    font-family: var(--ff-mono);
+    font-size: 10px;
+    color: var(--olive);
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+  .boxx-event__info-instructor-bio {
+    font-family: var(--ff-mono);
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--linen);
+    line-height: 1.7;
+  }
+
+
+
+  /* ── ANIMATE ── */
+  .boxx-event__animate {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .boxx-event__animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .boxx-event__animate { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 989px) {
+    .boxx-event__breadcrumb { padding: 16px 24px; }
+    .boxx-event__grid { grid-template-columns: 1fr; }
+    .boxx-event__image-col img,
+    .boxx-event__image-placeholder { min-height: 320px; }
+    .boxx-event__content { padding: 40px 24px; border-left: none; border-top: 1px solid var(--stone); }
+    .boxx-event__included { grid-template-columns: 1fr; gap: 24px; padding: 40px 24px; }
+    .boxx-event__included-grid { grid-template-columns: 1fr; }
+    .boxx-event__included-item:nth-child(2n) { border-right: none; }
+    .boxx-event__included-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--stone); }
+    .boxx-event__included-item:last-child { border-bottom: none; }
+    .boxx-event__info-block--dark { margin: 0 -24px; padding: 20px 24px; }
+    .boxx-event__info-block { grid-template-columns: 100px 1fr; }
+  }
+
+  /* ── EVEY SCHEDULER MODAL OVERRIDES ── */
+  #evey-schedule-calendar-modal.evey-modal .modal-window {
+    border-radius: 0 !important;
+    background: #F5EFE3 !important;
+  }
+  #evey-schedule-calendar-modal.evey-modal .modal-header {
+    background: #1A1916 !important;
+    border-radius: 0 !important;
+    padding: 16px 24px !important;
+    min-height: auto !important;
+  }
+  #evey-schedule-calendar-modal.evey-modal .modal-header-text {
+    font-family: 'IBM Plex Mono', monospace !important;
+    font-size: 10px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+    color: #F5EFE3 !important;
+  }
+  #evey-schedule-calendar-modal.evey-modal .close {
+    color: #B8AFA3 !important;
+    background: transparent !important;
+  }
+  #evey-schedule-calendar-modal .evey-calendar-container,
+  #evey-schedule-calendar-modal .evey-calendar-container .inner-container,
+  #evey-schedule-calendar-modal .evey-calendar-container .card {
+    background: #F5EFE3 !important;
+    background-color: #F5EFE3 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-family: 'IBM Plex Mono', monospace !important;
+  }
+  #evey-schedule-calendar-modal .evey-calendar-container .card-header {
+    background: #F5EFE3 !important;
+    background-color: #F5EFE3 !important;
+    border-bottom: 1px solid #DDD6CC !important;
+    box-shadow: none !important;
+  }
+  #evey-schedule-calendar-modal .evey-calendar-container .card-header .content {
+    font-family: 'Libre Baskerville', serif !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    color: #1A1916 !important;
+  }
+  #evey-schedule-calendar-modal .evey-calendar-container table {
+    background: #F5EFE3 !important;
+    background-color: #F5EFE3 !important;
+  }
+  #evey-schedule-calendar-modal .evey-calendar-container table thead th {
+    font-family: 'IBM Plex Mono', monospace !important;
+    font-size: 9px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.12em !important;
+    color: #7A7268 !important;
+    text-transform: uppercase !important;
+    background: transparent !important;
+  }
+  #evey-schedule-calendar-modal .evey-calendar-container table td {
+    background-color: #F5EFE3 !important;
+    border-radius: 0 !important;
+  }
+  #evey-schedule-calendar-modal .evey-calendar-container table td:not(.day-of-month) {
+    background-color: #F5EFE3 !important;
+  }
+  #evey-schedule-calendar-modal .evey-calendar-container table td .cell-date {
+    font-family: 'IBM Plex Mono', monospace !important;
+    font-size: 12px !important;
+    font-weight: 300 !important;
+    color: #3D3A34 !important;
+  }
+  #evey-schedule-calendar-modal .evey-calendar-container table td.current-day {
+    background-color: #F5EFE3 !important;
+  }
+  #evey-schedule-calendar-modal .evey-calendar-container table td.current-day .cell-content {
+    border: 1px solid #B8AFA3 !important;
+    border-radius: 0 !important;
+  }
+  #evey-schedule-calendar-modal .evey-calendar-container table td.has-events {
+    background-color: #1A1916 !important;
+    border-radius: 0 !important;
+  }
+  #evey-schedule-calendar-modal .evey-calendar-container table td.has-events .cell-date {
+    color: #F5EFE3 !important;
+  }
+  #evey-schedule-calendar-modal .evey-calendar-container table td.has-events .markers .available {
+    color: #6B6E4A !important;
+  }
+  #evey-schedule-calendar-modal .evey-calendar-container table td.selected {
+    background-color: #6B6E4A !important;
+    border-radius: 0 !important;
+  }
+  #evey-schedule-calendar-modal .evey-calendar-container table td.selected .cell-date {
+    color: #F5EFE3 !important;
+  }
+  #evey-schedule-calendar-modal .evey-calendar-container .available-events button {
+    font-family: 'IBM Plex Mono', monospace !important;
+    font-size: 12px !important;
+    font-weight: 300 !important;
+    background: #DDD6CC !important;
+    background-color: #DDD6CC !important;
+    color: #1A1916 !important;
+    border-radius: 0 !important;
+    padding: 12px 16px !important;
+    margin-top: 8px !important;
+    border: none !important;
+  }
+  #evey-schedule-calendar-modal .evey-calendar-container .available-events button:hover {
+    background-color: #B8AFA3 !important;
+  }
+  #evey-schedule-calendar-modal .evey-calendar-container .available-events button.unavailable {
+    opacity: 0.5 !important;
+  }
+{%- endstyle -%}
+
+{%- liquid
+  comment
+    Evey stores event data as an unstructured JSON metafield: evey.event
+    Access via product.metafields.evey.event — returns a JSON object directly
+    Fields confirmed from store: start_at, end_at, location, date_type, timezone
+  endcomment
+  assign evey = product.metafields.evey.event
+  assign evey_start = nil
+  assign evey_location = nil
+  if evey != blank
+    assign evey_start = evey.start_at
+    assign evey_location = evey.location
+  endif
+  assign event_level = product.metafields.custom.level.value
+  assign event_all_welcome = product.metafields.custom.all_welcome.value
+  assign instructor = product.metafields.custom.instructor.value
+  assign event_includes = product.metafields.custom.what_s_included.value
+  assign event_cancellation = product.metafields.custom.cancellation_policy.value
+
+  comment
+    Build level display string
+    e.g. "Beginner — All welcome" or just "Intermediate"
+  endcomment
+  assign level_display = event_level
+  if event_all_welcome == true
+    assign level_display = event_level | append: ' — All welcome'
+  endif
+  if event_level == blank
+    if event_all_welcome == true
+      assign level_display = 'All welcome'
+    endif
+  endif
+
+  comment
+    Seats remaining: use first variant inventory
+  endcomment
+  assign first_variant = product.variants.first
+  assign seats_remaining = first_variant.inventory_quantity
+  assign is_sold_out = false
+  if product.available == false
+    assign is_sold_out = true
+  endif
+
+  comment
+    Event date from Evey metafield
+  endcomment
+
+-%}
+
+<!-- BREADCRUMB -->
+<nav class="boxx-event__breadcrumb">
+  <a href="{{ routes.root_url }}pages/workshop-events">Events</a>
+  <span class="boxx-event__breadcrumb-sep">/</span>
+  {{ product.title }}
+</nav>
+
+<!-- PDP GRID -->
+<div class="boxx-event__grid">
+
+  <!-- IMAGE -->
+  <div class="boxx-event__image-col">
+    {%- if product.featured_image != blank -%}
+      {{- product.featured_image | image_url: width: 1400 | image_tag:
+          width: product.featured_image.width,
+          height: product.featured_image.height,
+          loading: 'eager',
+          alt: product.title -}}
+    {%- else -%}
+      <div class="boxx-event__image-placeholder">Event photo</div>
+    {%- endif -%}
+
+    {%- if product.type != blank -%}
+      <span class="boxx-event__type-badge">{{ product.type }}</span>
+    {%- endif -%}
+
+    {%- unless is_sold_out -%}
+      {%- if first_variant.inventory_management == 'shopify' -%}
+        <span class="boxx-event__seats-badge">{{ seats_remaining }} seat{{ seats_remaining | pluralize: '', 's' }} remaining</span>
+      {%- endif -%}
+    {%- endunless -%}
+  </div>
+
+  <!-- CONTENT -->
+  <div class="boxx-event__content">
+
+    {%- if product.type != blank -%}
+      <p class="boxx-event__eyebrow">{{ product.type }}</p>
+    {%- endif -%}
+
+    <h1 class="boxx-event__title">{{ product.title }}</h1>
+
+    {%- if product.description != blank -%}
+      <div class="boxx-event__description">{{ product.description }}</div>
+    {%- endif -%}
+
+    <!-- Meta strip -->
+    <div class="boxx-event__meta">
+
+      {%- if evey_start != blank -%}
+        <div class="boxx-event__meta-item">
+          <span class="boxx-event__meta-label">Date</span>
+          <span class="boxx-event__meta-value">{{ evey_start | date: '%B %e, %Y' | strip }}</span>
+        </div>
+        <div class="boxx-event__meta-item">
+          <span class="boxx-event__meta-label">Time</span>
+          <span class="boxx-event__meta-value">{{ evey_start | date: '%l:%M %p' | strip }} PDT</span>
+        </div>
+      {%- endif -%}
+
+      {%- if evey_location != blank -%}
+        <div class="boxx-event__meta-item">
+          <span class="boxx-event__meta-label">Location</span>
+          <span class="boxx-event__meta-value">
+            <a href="https://maps.google.com/?q={{ evey_location | url_encode }}" target="_blank" rel="noopener">
+              {{ evey_location }}
+            </a>
+          </span>
+        </div>
+      {%- endif -%}
+
+
+
+      <div class="boxx-event__meta-item boxx-event__meta-item--full" id="boxx-evey-date-picker" style="display:none;">
+        <span class="boxx-event__meta-label">Select date &amp; time</span>
+        <p class="boxx-event__date-picker-loading" id="boxx-date-loading" style="display:none;font-size:11px;color:var(--driftwood);margin:4px 0 0;">Loading available dates...</p>
+        <p class="boxx-event__date-picker-error" id="boxx-date-error" style="display:none;font-size:11px;color:var(--driftwood);margin:4px 0 0;">No upcoming dates available.</p>
+        <select class="boxx-event__date-picker-select" id="boxx-date-select" disabled style="margin-top:6px;">
+          <option value="">Choose a date &amp; time</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- WHAT'S INCLUDED -->
+    {%- if event_includes != blank -%}
+    <div class="boxx-event__info-block">
+      <span class="boxx-event__info-label">What&rsquo;s included</span>
+      <div class="boxx-event__info-body">{{ event_includes }}</div>
+    </div>
+    {%- endif -%}
+
+    <!-- INSTRUCTOR -->
+    {%- if instructor != blank -%}
+    <div class="boxx-event__info-block boxx-event__info-block--dark">
+      <span class="boxx-event__info-label">Instructor</span>
+      <div class="boxx-event__info-instructor-row">
+        <div class="boxx-event__info-avatar">
+          {%- if instructor.image.value != blank -%}
+            {{- instructor.image.value | image_url: width: 104 | image_tag:
+                width: 52, height: 52, alt: instructor.name.value -}}
+          {%- else -%}
+            {{ instructor.name.value | slice: 0 }}
+          {%- endif -%}
+        </div>
+        <div>
+          <p class="boxx-event__info-instructor-name">{{ instructor.name.value }}</p>
+          {%- if instructor.credential.value != blank -%}
+            <p class="boxx-event__info-instructor-credential">{{ instructor.credential.value }}</p>
+          {%- endif -%}
+          {%- if instructor.bio.value != blank -%}
+            <p class="boxx-event__info-instructor-bio">{{ instructor.bio.value }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+    {%- endif -%}
+
+    <!-- LEVEL -->
+    {%- if level_display != blank -%}
+    <div class="boxx-event__info-block">
+      <span class="boxx-event__info-label">Level</span>
+      <div class="boxx-event__info-body">{{ level_display }}</div>
+    </div>
+    {%- endif -%}
+
+    <!-- Ticket type + add to cart -->
+    <!-- Evey hooks into Dawn's standard product form by ID: product-form-{section.id} -->
+    <!-- We must use Dawn's native form structure exactly so Evey can intercept it -->
+    <!-- Evey injects date picker here for recurring events -->
+    <div data-evey-scheduler></div>
+
+    <p class="boxx-event__ticket-label">Ticket Type</p>
+    <div class="boxx-event__native-form">
+      {%- liquid
+        assign product_form_id = 'product-form-' | append: section.id
+      -%}
+      {%- form 'product', product,
+          id: product_form_id,
+          class: 'form',
+          novalidate: 'novalidate',
+          data-type: 'add-to-cart-form' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" disabled>
+        {%- unless product.has_only_default_variant -%}
+          <div class="product-form__input product-form__input--dropdown">
+            <select name="id" id="Variants-{{ section.id }}" class="select__select" form="{{ product_form_id }}">
+              {%- for variant in product.variants -%}
+                <option value="{{ variant.id }}"
+                  {%- if variant == product.selected_or_first_available_variant %} selected="selected"{%- endif -%}
+                  {%- unless variant.available %} disabled{%- endunless -%}>
+                  {{ variant.title }}
+                  {%- unless variant.available %} - {{ 'products.product.sold_out' | t }}{%- endunless %}
+                  - {{ variant.price | money }}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- else -%}
+          <div class="boxx-event__ticket-row">
+            <span class="boxx-event__ticket-name">{{ product.variants.first.title }}</span>
+            <span class="boxx-event__ticket-price">
+              {%- if product.variants.first.price == 0 -%}Free
+              {%- else -%}{{ product.variants.first.price | money }}{%- endif -%}
+            </span>
+          </div>
+        {%- endunless -%}
+        <div class="boxx-event__purchase-row">
+          <div class="boxx-event__qty">
+            <button type="button" class="boxx-event__qty-btn" onclick="boxxQty(-1)">&#8722;</button>
+            <span class="boxx-event__qty-num" id="boxx-qty-display">1</span>
+            <button type="button" class="boxx-event__qty-btn" onclick="boxxQty(1)">&#43;</button>
+          </div>
+          <input type="hidden" name="quantity" id="boxx-qty-input" value="1" />
+          <button type="submit" name="add" class="boxx-event__cta"
+            {%- if product.selected_or_first_available_variant.available == false %} disabled{%- endif -%}>
+            {%- if product.selected_or_first_available_variant.available -%}
+              Reserve a seat
+            {%- else -%}
+              Sold Out
+            {%- endif -%}
+          </button>
+        </div>
+      {%- endform -%}
+    </div>
+
+    {%- unless is_sold_out -%}
+      {%- if first_variant.inventory_management == 'shopify' -%}
+        <p class="boxx-event__seats-note">{{ seats_remaining }} seat{{ seats_remaining | pluralize: '', 's' }} remaining</p>
+      {%- endif -%}
+    {%- endunless -%}
+
+    {%- for block in section.blocks -%}
+      {%- render block -%}
+    {%- endfor -%}
+
+    <hr class="boxx-event__divider" />
+
+    <!-- Cancellation policy accordion -->
+    {%- if event_cancellation != blank -%}
+      <div class="boxx-event__accordion-item">
+        <button class="boxx-event__accordion-trigger" aria-expanded="false"
+                onclick="boxxToggle(this)">
+          <span class="boxx-event__accordion-title">Cancellation policy</span>
+          <span class="boxx-event__accordion-icon">+</span>
+        </button>
+        <div class="boxx-event__accordion-body">{{ event_cancellation }}</div>
+      </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+<!-- WHAT'S INCLUDED -->
+
+
+<script>
+  // Evey calendar modal style injection
+  // Scoped styles can't be overridden externally — inject directly into modal
+  (function() {
+    var eveyStyles = [
+      '#evey-schedule-calendar-modal .modal-window { border-radius:0 !important; background:#F5EFE3 !important; }',
+      '#evey-schedule-calendar-modal .modal-header { background:#1A1916 !important; border-radius:0 !important; min-height:auto !important; padding:16px 24px !important; }',
+      '#evey-schedule-calendar-modal .modal-header-text { font-family:\'IBM Plex Mono\',monospace !important; font-size:10px !important; font-weight:400 !important; letter-spacing:0.16em !important; text-transform:uppercase !important; color:#F5EFE3 !important; }',
+      '#evey-schedule-calendar-modal .close { background:transparent !important; color:#B8AFA3 !important; }',
+      '#evey-schedule-calendar-modal .evey-calendar-container, #evey-schedule-calendar-modal .evey-calendar-container .inner-container, #evey-schedule-calendar-modal .evey-calendar-container .card { background:#F5EFE3 !important; background-color:#F5EFE3 !important; border-radius:0 !important; box-shadow:none !important; font-family:\'IBM Plex Mono\',monospace !important; }',
+      '#evey-schedule-calendar-modal .evey-calendar-container .card-header { background:#F5EFE3 !important; background-color:#F5EFE3 !important; border-bottom:1px solid #DDD6CC !important; box-shadow:none !important; }',
+      '#evey-schedule-calendar-modal .evey-calendar-container .card-header .content { font-family:\'Libre Baskerville\',serif !important; font-size:16px !important; font-weight:400 !important; color:#1A1916 !important; }',
+      '#evey-schedule-calendar-modal .evey-calendar-container table { background:#F5EFE3 !important; background-color:#F5EFE3 !important; }',
+      '#evey-schedule-calendar-modal .evey-calendar-container table thead th { font-family:\'IBM Plex Mono\',monospace !important; font-size:9px !important; font-weight:400 !important; letter-spacing:0.12em !important; color:#7A7268 !important; text-transform:uppercase !important; background:transparent !important; }',
+      '#evey-schedule-calendar-modal .evey-calendar-container table td { background-color:#F5EFE3 !important; border-radius:0 !important; }',
+      '#evey-schedule-calendar-modal .evey-calendar-container table td:not(.day-of-month) { background-color:#F5EFE3 !important; }',
+      '#evey-schedule-calendar-modal .evey-calendar-container table td .cell-date { font-family:\'IBM Plex Mono\',monospace !important; font-size:12px !important; font-weight:300 !important; color:#3D3A34 !important; }',
+      '#evey-schedule-calendar-modal .evey-calendar-container table td.current-day { background-color:#F5EFE3 !important; }',
+      '#evey-schedule-calendar-modal .evey-calendar-container table td.current-day .cell-content { border:1px solid #B8AFA3 !important; border-radius:0 !important; }',
+      '#evey-schedule-calendar-modal .evey-calendar-container table td.has-events { background-color:#1A1916 !important; border-radius:0 !important; }',
+      '#evey-schedule-calendar-modal .evey-calendar-container table td.has-events .cell-date { color:#F5EFE3 !important; }',
+      '#evey-schedule-calendar-modal .evey-calendar-container table td.has-events .markers .available { color:#6B6E4A !important; }',
+      '#evey-schedule-calendar-modal .evey-calendar-container table td.selected { background-color:#6B6E4A !important; border-radius:0 !important; }',
+      '#evey-schedule-calendar-modal .evey-calendar-container table td.selected .cell-date { color:#F5EFE3 !important; }',
+      '#evey-schedule-calendar-modal .evey-calendar-container .available-events button { font-family:\'IBM Plex Mono\',monospace !important; font-size:12px !important; font-weight:300 !important; background-color:#DDD6CC !important; color:#1A1916 !important; border-radius:0 !important; padding:12px 16px !important; margin-top:8px !important; border:none !important; }'
+    ].join('\n');
+
+    function injectEveyStyles() {
+      var modal = document.getElementById('evey-schedule-calendar-modal');
+      if (!modal) return;
+
+      // Inject style tag for rules that need selectors (pseudo, hover, etc.)
+      if (!modal.querySelector('#boxx-evey-override')) {
+        var tag = document.createElement('style');
+        tag.id = 'boxx-evey-override';
+        tag.textContent = eveyStyles;
+        document.head.appendChild(tag); // head beats scoped
+      }
+
+      // Apply inline styles directly — these always win over scoped CSS
+      function applyInline(selector, styles) {
+        var els = modal.querySelectorAll(selector);
+        els.forEach(function(el) {
+          Object.keys(styles).forEach(function(prop) {
+            el.style.setProperty(prop, styles[prop], 'important');
+          });
+        });
+      }
+
+      applyInline('.modal-window', { 'border-radius': '0', 'background': '#F5EFE3', 'background-color': '#F5EFE3' });
+      applyInline('.modal-header', { 'background': '#1A1916', 'background-color': '#1A1916', 'border-radius': '0', 'min-height': 'auto', 'padding': '16px 24px' });
+      applyInline('.modal-header-text', { 'font-family': "'IBM Plex Mono',monospace", 'font-size': '10px', 'letter-spacing': '0.16em', 'text-transform': 'uppercase', 'color': '#F5EFE3' });
+      applyInline('.close', { 'background': 'transparent', 'background-color': 'transparent', 'color': '#B8AFA3' });
+      applyInline('.evey-calendar-container', { 'background': '#F5EFE3', 'background-color': '#F5EFE3' });
+      applyInline('.evey-calendar-container .inner-container', { 'background': '#F5EFE3', 'background-color': '#F5EFE3' });
+      applyInline('.evey-calendar-container .card', { 'background': '#F5EFE3', 'background-color': '#F5EFE3', 'border-radius': '0', 'box-shadow': 'none' });
+      applyInline('.evey-calendar-container .card-header', { 'background': '#F5EFE3', 'background-color': '#F5EFE3', 'box-shadow': 'none', 'border-bottom': '1px solid #DDD6CC' });
+      applyInline('.evey-calendar-container .card-header .content', { 'font-family': "'Libre Baskerville',serif", 'font-size': '16px', 'font-weight': '400', 'color': '#1A1916' });
+      applyInline('.evey-calendar-container table', { 'background': '#F5EFE3', 'background-color': '#F5EFE3' });
+      applyInline('.evey-modal-content', { 'background': '#F5EFE3', 'background-color': '#F5EFE3' });
+
+      // Re-apply on calendar navigation AND on cell selection (class changes)
+      var calObs = new MutationObserver(function() { applyCalendarCells(); });
+      var calBody = modal.querySelector('.calendar-body');
+      if (calBody) calObs.observe(calBody, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+      applyCalendarCells();
+
+      function applyCalendarCells() {
+        applyInline('.evey-calendar-container table td', { 'background-color': '#F5EFE3', 'border-radius': '0' });
+        applyInline('.evey-calendar-container table td:not(.day-of-month)', { 'background-color': '#F5EFE3' });
+        applyInline('.evey-calendar-container table td .cell-date', { 'font-family': "'IBM Plex Mono',monospace", 'font-size': '12px', 'font-weight': '300', 'color': '#3D3A34' });
+        applyInline('.evey-calendar-container table td.current-day', { 'background-color': '#F5EFE3' });
+        applyInline('.evey-calendar-container table td.has-events', { 'background-color': '#1A1916', 'border-radius': '0' });
+        applyInline('.evey-calendar-container table td.has-events .cell-date', { 'color': '#F5EFE3' });
+        applyInline('.evey-calendar-container table td.selected', { 'background-color': '#6B6E4A', 'border-radius': '0' });
+        applyInline('.evey-calendar-container table td.selected .cell-date', { 'color': '#F5EFE3' });
+        applyInline('.evey-calendar-container thead th', { 'font-family': "'IBM Plex Mono',monospace", 'font-size': '9px', 'color': '#7A7268', 'letter-spacing': '0.12em', 'text-transform': 'uppercase' });
+        applyInline('.evey-calendar-container .available-events button', { 'background': '#DDD6CC', 'background-color': '#DDD6CC', 'color': '#1A1916', 'border-radius': '0', 'font-family': "'IBM Plex Mono',monospace", 'font-size': '12px', 'font-weight': '300', 'border': 'none', 'padding': '12px 16px' });
+      }
+    }
+
+    // Inject on open — watch for the modal losing visually-hidden class
+    var observer = new MutationObserver(function(mutations) {
+      mutations.forEach(function(m) {
+        if (m.type === 'attributes' && m.attributeName === 'class') {
+          var modal = document.getElementById('evey-schedule-calendar-modal');
+          if (modal && !modal.classList.contains('visually-hidden')) {
+            injectEveyStyles();
+          }
+        }
+      });
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      var modal = document.getElementById('evey-schedule-calendar-modal');
+      if (modal) {
+        observer.observe(modal, { attributes: true });
+      } else {
+        // Modal injected after DOMContentLoaded — watch body
+        var bodyObserver = new MutationObserver(function() {
+          var m = document.getElementById('evey-schedule-calendar-modal');
+          if (m) {
+            observer.observe(m, { attributes: true });
+            bodyObserver.disconnect();
+          }
+        });
+        bodyObserver.observe(document.body, { childList: true, subtree: true });
+      }
+    });
+  })();
+
+  // Evey recurring date picker
+  (function() {
+    var select = document.getElementById('boxx-date-select');
+    if (!select) return;
+
+    var loading = document.getElementById('boxx-date-loading');
+    var error = document.getElementById('boxx-date-error');
+    var eventIdInput = document.querySelector('input[name="properties[_event_id]"]');
+    var submitBtn = document.querySelector('.boxx-event__cta');
+
+    var shop = 'boxxcoffee.myshopify.com';
+    var productId = '{{ product.id }}';
+
+    // First check if this is a recurring event via config API
+    fetch('https://api.eveyevents.com/production-v2/storefront/config?shop=' + shop + '&lang=en&productIds=' + productId)
+      .then(function(r) { return r.json(); })
+      .then(function(cfg) {
+        var products = cfg.products || [];
+        var eveyProduct = products.find(function(p) { return String(p.productId) === String(productId); });
+        if (!eveyProduct || eveyProduct.event.dateType !== 'recurring') return;
+        picker.style.display = 'block';
+        loadDates();
+      })
+      .catch(function() { loadDates(); }); // show picker on error as fallback
+
+    function loadDates() {
+    loading.style.display = 'block';
+
+    // Fetch schedule from Evey
+    var today = new Date();
+    var startDate = today.toISOString().split('T')[0];
+    var endDate = new Date(today.setMonth(today.getMonth() + 3)).toISOString().split('T')[0];
+
+    var url = 'https://api.eveyevents.com/production-v2/storefront/calendar'
+      + '?shop=' + shop
+      + '&startDate=' + startDate
+      + '&endDate=' + endDate
+      + '&lang=en';
+
+    fetch(url)
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        loading.style.display = 'none';
+
+        var schedule = data.schedule || [];
+        // Filter to events matching this product
+        var events = schedule.filter(function(e) {
+          return e.extendedProps && e.extendedProps.source_data &&
+            String(e.extendedProps.source_data.product_id) === String(productId);
+        });
+
+        if (events.length === 0) {
+          error.style.display = 'block';
+          return;
+        }
+
+        events.forEach(function(e) {
+          var src = e.extendedProps.source_data;
+          var opt = document.createElement('option');
+          // Use event instance ID as value — Evey needs this in _event_id
+          opt.value = src.id || e.id;
+          // Format label
+          var d = new Date(e.start);
+          var label = d.toLocaleDateString('en-US', {
+            weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+          });
+          if (!e.allDay && e.start) {
+            label += ' — ' + d.toLocaleTimeString('en-US', {
+              hour: 'numeric', minute: '2-digit'
+            });
+          }
+          if (src.is_available === false) {
+            label += ' (Sold out)';
+            opt.disabled = true;
+          }
+          opt.textContent = label;
+          select.appendChild(opt);
+        });
+
+        select.disabled = false;
+      })
+      .catch(function(err) {
+        loading.style.display = 'none';
+        error.style.display = 'block';
+        console.log('[Boxx] Failed to load Evey schedule', err);
+      });
+    } // end loadDates
+
+    // When date selected, populate Evey's hidden field and enable button
+    select.addEventListener('change', function() {
+      if (select.value) {
+        if (eventIdInput) eventIdInput.value = select.value;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('disabled');
+          submitBtn.removeAttribute('data-evey-loaded');
+        }
+      } else {
+        if (eventIdInput) eventIdInput.value = '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.classList.add('disabled');
+        }
+      }
+    });
+  })();
+
+  // Quantity stepper
+  var boxxQtyVal = 1;
+  function boxxQty(delta) {
+    boxxQtyVal = Math.max(1, boxxQtyVal + delta);
+    document.getElementById('boxx-qty-display').textContent = boxxQtyVal;
+    document.getElementById('boxx-qty-input').value = boxxQtyVal;
+  }
+
+  // Accordion
+  function boxxToggle(btn) {
+    var body = btn.nextElementSibling;
+    var expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+    body.classList.toggle('open', !expanded);
+  }
+
+  // Scroll animations
+  document.addEventListener('DOMContentLoaded', function() {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.boxx-event__animate').forEach(function(el) {
+      observer.observe(el);
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Event Product",
+  "tag": "section",
+  "settings": [],
+  "presets": [{ "name": "Event Product" }]
+}
+{% endschema %}

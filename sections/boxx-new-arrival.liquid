@@ -1,0 +1,438 @@
+{%- comment -%}
+  Front-page featured coffees.
+  Order: Pre-Order coffees first, then New Arrival coffees.
+  Within each group: newest created first. Capped at 4 total.
+  1 coffee  -> static slide (no dots, no auto-advance).
+  2+ coffees -> carousel with dot indicators + auto-advance
+               (auto-advance pauses on hover and is disabled under
+                prefers-reduced-motion).
+{%- endcomment -%}
+
+{%- liquid
+  assign source = collections['coffee'].products | sort: 'created_at'
+  assign source = source | reverse
+
+  assign preorder_handles = ''
+  assign newarrival_handles = ''
+
+  for p in source
+    if p.tags contains 'Pre-Order'
+      assign preorder_handles = preorder_handles | append: p.handle | append: ','
+    elsif p.tags contains 'New Arrivals'
+      assign newarrival_handles = newarrival_handles | append: p.handle | append: ','
+    endif
+  endfor
+
+  assign ordered_handles = preorder_handles | append: newarrival_handles | split: ','
+  assign featured_count = ordered_handles | size
+  if featured_count > 4
+    assign featured_count = 4
+  endif
+-%}
+
+{%- if featured_count > 0 -%}
+
+{%- style -%}
+  .boxx-new-arrival {
+    background: var(--color-parchment, #F5EFE3);
+    padding: 80px 0 60px;
+    position: relative;
+  }
+  .boxx-new-arrival__wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .boxx-new-arrival__viewport { overflow: hidden; }
+  .boxx-new-arrival__track {
+    display: flex;
+    transition: transform 0.5s ease;
+  }
+  .boxx-new-arrival--single .boxx-new-arrival__track { transition: none; }
+  .boxx-new-arrival__slide {
+    min-width: 100%;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .boxx-new-arrival__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 440px;
+  }
+  .boxx-new-arrival__eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .boxx-new-arrival__tag-new {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #F5EFE3;
+    background: #6B6E4A;
+    padding: 4px 10px;
+    display: inline-block;
+  }
+  .boxx-new-arrival__tag-preorder {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #F5EFE3;
+    background: #1A1916;
+    padding: 4px 10px;
+    display: inline-block;
+  }
+  .boxx-new-arrival__eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: #6B6E4A;
+  }
+  .boxx-new-arrival__title {
+    font-family: 'Libre Baskerville', serif !important;
+    font-size: 28px !important;
+    font-weight: 400 !important;
+    line-height: 1.1 !important;
+    color: #1A1916 !important;
+    margin: 0 !important;
+    letter-spacing: -0.01em !important;
+  }
+  .boxx-new-arrival__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .boxx-new-arrival__tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7A7268;
+    border: 1px solid #B8AFA3;
+    padding: 4px 10px;
+    background: none;
+  }
+  .boxx-new-arrival__preorder-copy {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+    color: #1A1916;
+    margin: 0;
+    border-left: 2px solid #1A1916;
+    padding-left: 14px;
+  }
+  .boxx-new-arrival__desc {
+    font-family: 'IBM Plex Mono', monospace !important;
+    font-size: 13px !important;
+    font-weight: 300 !important;
+    line-height: 1.75 !important;
+    letter-spacing: 0.01em !important;
+    color: #3D3A34 !important;
+    margin: 0 !important;
+  }
+  .boxx-new-arrival__actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .boxx-new-arrival__btn-primary {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #F5EFE3;
+    background: #1A1916;
+    border: none;
+    padding: 12px 24px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s ease;
+  }
+  .boxx-new-arrival__btn-primary:hover { background: #3D3A34; color: #F5EFE3; }
+  .boxx-new-arrival__btn-ghost {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #1A1916;
+    background: transparent;
+    border: 1px solid #1A1916;
+    padding: 12px 24px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .boxx-new-arrival__btn-ghost:hover { background: #1A1916; color: #F5EFE3; }
+  .boxx-new-arrival__image-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .boxx-new-arrival__image-wrap {
+    background: #DDD6CC;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .boxx-new-arrival__image-wrap img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    display: block;
+  }
+  .boxx-new-arrival__image-flag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #F5EFE3;
+    background: #1A1916;
+    padding: 6px 12px;
+  }
+  .boxx-new-arrival__dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 44px;
+  }
+  .boxx-new-arrival__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid #7A7268;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .boxx-new-arrival__dot.active { background: #1A1916; border-color: #1A1916; }
+  @media screen and (max-width: 989px) {
+    .boxx-new-arrival { padding: 40px 0 32px; }
+    .boxx-new-arrival__wrap { padding: 0 20px; }
+    .boxx-new-arrival__slide { grid-template-columns: 1fr; gap: 32px; }
+    .boxx-new-arrival__image-col { order: -1; }
+    .boxx-new-arrival__title { font-size: 26px; }
+  }
+{%- endstyle -%}
+
+<section class="boxx-new-arrival{% if featured_count == 1 %} boxx-new-arrival--single{% endif %}" data-count="{{ featured_count }}">
+  <div class="boxx-new-arrival__wrap">
+    <div class="boxx-new-arrival__viewport">
+      <div class="boxx-new-arrival__track" id="boxx-na-track">
+
+        {%- for i in (1..featured_count) -%}
+          {%- assign hidx = i | minus: 1 -%}
+          {%- assign handle = ordered_handles[hidx] -%}
+          {%- assign product = all_products[handle] -%}
+          {%- if product == blank or product.handle == blank -%}{%- continue -%}{%- endif -%}
+
+          {%- liquid
+            assign cup_notes_raw = product.metafields.custom.cup_notes_coffee_product_page_.value
+            assign process_raw   = product.metafields.custom.process_coffee_product_page_.value
+            assign altitude_raw  = product.metafields.custom.altitude_coffee_product_page_.value
+            assign varieties_raw = product.metafields.custom.varieties_coffee_product_page_.value
+            assign country_raw   = product.metafields.custom.country_coffee_product_page_.value
+            assign short_desc    = product.metafields.custom.short_description_coffee_product_page_.value
+
+            assign is_preorder = false
+            if product.tags contains 'Pre-Order'
+              assign is_preorder = true
+            endif
+          -%}
+
+          <div class="boxx-new-arrival__slide">
+            <div class="boxx-new-arrival__copy">
+
+              <div class="boxx-new-arrival__eyebrow-row">
+                {%- if is_preorder -%}
+                  <span class="boxx-new-arrival__tag-preorder">Pre-Order</span>
+                {%- else -%}
+                  <span class="boxx-new-arrival__tag-new">New Arrival</span>
+                {%- endif -%}
+                {%- if country_raw != blank -%}
+                  <span class="boxx-new-arrival__eyebrow">{{ country_raw }}</span>
+                {%- endif -%}
+              </div>
+
+              {%- if cup_notes_raw != blank -%}
+                <h2 class="boxx-new-arrival__title">
+                  {%- assign notes = cup_notes_raw | split: ',' -%}
+                  {%- for note in notes -%}
+                    {{- note | strip -}}.{% unless forloop.last %} {% endunless %}
+                  {%- endfor -%}
+                </h2>
+              {%- else -%}
+                <h2 class="boxx-new-arrival__title">{{ product.title }}</h2>
+              {%- endif -%}
+
+              <div class="boxx-new-arrival__tags">
+                {%- if process_raw != blank -%}
+                  <span class="boxx-new-arrival__tag">{{ process_raw }}</span>
+                {%- endif -%}
+                {%- if altitude_raw != blank -%}
+                  <span class="boxx-new-arrival__tag">{{ altitude_raw }}</span>
+                {%- endif -%}
+                {%- if varieties_raw != blank -%}
+                  {%- assign variety_list = varieties_raw | split: ',' -%}
+                  {%- for variety in variety_list -%}
+                    <span class="boxx-new-arrival__tag">{{ variety | strip }}</span>
+                  {%- endfor -%}
+                {%- endif -%}
+              </div>
+
+              {%- if is_preorder -%}
+                {%- if short_desc != blank -%}
+                  <p class="boxx-new-arrival__preorder-copy">{{ short_desc }}</p>
+                {%- elsif product.description != blank -%}
+                  <p class="boxx-new-arrival__preorder-copy">{{ product.description | strip_html | strip }}</p>
+                {%- endif -%}
+              {%- else -%}
+                {%- assign desc_stripped = product.description | strip_html | strip -%}
+                {%- liquid
+                  assign desc_sentences = desc_stripped | split: '. '
+                  assign desc_count = desc_sentences | size
+                  assign first_s = desc_sentences.first | strip
+                  assign last_index = desc_count | minus: 1
+                  assign last_s = desc_sentences[last_index] | strip | remove: '.'
+                  if last_s == ''
+                    assign last_index = desc_count | minus: 2
+                    assign last_s = desc_sentences[last_index] | strip | remove: '.'
+                  endif
+                -%}
+                {%- if desc_count >= 2 and first_s != last_s and last_s != '' -%}
+                  <p class="boxx-new-arrival__desc">{{ first_s }}. {{ last_s }}.</p>
+                {%- elsif first_s != '' -%}
+                  <p class="boxx-new-arrival__desc">{{ first_s }}.</p>
+                {%- endif -%}
+              {%- endif -%}
+
+              <div class="boxx-new-arrival__actions">
+                {%- if is_preorder -%}
+                  <a href="{{ product.url }}" class="boxx-new-arrival__btn-primary">Pre-Order</a>
+                {%- else -%}
+                  <a href="{{ product.url }}" class="boxx-new-arrival__btn-primary">Shop This Coffee</a>
+                {%- endif -%}
+                <a href="{{ routes.all_products_collection_url }}" class="boxx-new-arrival__btn-ghost">View All Coffees</a>
+              </div>
+
+            </div>
+
+            <div class="boxx-new-arrival__image-col">
+              <div class="boxx-new-arrival__image-wrap">
+                {%- if is_preorder -%}<span class="boxx-new-arrival__image-flag">Pre-Order</span>{%- endif -%}
+                {%- if product.featured_image -%}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 800 }}"
+                    alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                    width="800"
+                    height="800"
+                    loading="lazy"
+                  >
+                {%- endif -%}
+              </div>
+            </div>
+
+          </div>
+        {%- endfor -%}
+
+      </div>
+    </div>
+
+    {%- if featured_count > 1 -%}
+      <div class="boxx-new-arrival__dots" id="boxx-na-dots">
+        {%- for i in (1..featured_count) -%}
+          {%- assign dot_idx = i | minus: 1 -%}
+          <button class="boxx-new-arrival__dot{% if forloop.first %} active{% endif %}" data-index="{{ dot_idx }}" aria-label="Go to featured coffee {{ i }}"></button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{%- if featured_count > 1 -%}
+<script>
+(function(){
+  var sections = document.querySelectorAll('.boxx-new-arrival[data-count]');
+  var section = sections[sections.length - 1];
+  if (!section) return;
+
+  var track = section.querySelector('#boxx-na-track');
+  var dots = Array.from(section.querySelectorAll('.boxx-new-arrival__dot'));
+  var total = dots.length;
+  if (!track || total < 2) return;
+
+  var idx = 0;
+  var timer = null;
+  var paused = false;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function render(){
+    track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+    dots.forEach(function(d, i){ d.classList.toggle('active', i === idx); });
+  }
+  function next(){ idx = (idx + 1) % total; render(); }
+  function restart(){
+    if (reduce) return;
+    clearInterval(timer);
+    timer = setInterval(function(){ if (!paused) next(); }, 5000);
+  }
+
+  dots.forEach(function(d){
+    d.addEventListener('click', function(){
+      idx = parseInt(d.getAttribute('data-index'), 10) || 0;
+      render();
+      restart();
+    });
+  });
+
+  section.addEventListener('mouseenter', function(){ paused = true; });
+  section.addEventListener('mouseleave', function(){ paused = false; });
+
+  render();
+  restart();
+})();
+</script>
+{%- endif -%}
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "New Arrival",
+  "tag": "section",
+  "class": "section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "New Arrival"
+    }
+  ]
+}
+{% endschema %}

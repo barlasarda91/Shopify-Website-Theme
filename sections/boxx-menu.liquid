@@ -1,0 +1,357 @@
+{%- style -%}
+
+  .boxx-menu {
+    font-family: 'IBM Plex Mono', monospace;
+    background: #F5EFE3;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .boxx-menu__header {
+    background: #DDD6CC;
+    padding: 36px 44px 28px;
+    text-align: center;
+  }
+  .boxx-menu__eyebrow {
+    font-size: 7px;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #7A7268;
+    margin-bottom: 7px;
+  }
+  .boxx-menu__wordmark {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #1A1916;
+  }
+
+  /* ── SIGNATURE ── */
+  .boxx-menu__signature {
+    background: #6B6E4A;
+    padding: 20px 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .boxx-menu__sig-eyebrow {
+    font-size: 6.5px;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(245,239,227,0.55);
+    margin-bottom: 4px;
+  }
+  .boxx-menu__sig-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #F5EFE3;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .boxx-menu__sig-desc {
+    font-size: 7.5px;
+    font-weight: 300;
+    color: rgba(245,239,227,0.7);
+    line-height: 1.85;
+    text-align: center;
+    letter-spacing: 0.02em;
+    max-width: 600px;
+  }
+  .boxx-menu__sig-price {
+    font-size: 9px;
+    font-weight: 400;
+    color: rgba(245,239,227,0.55);
+    margin-top: 8px;
+  }
+
+  /* ── BODY ── */
+  .boxx-menu__body {
+    padding: 0;
+  }
+
+  /* ── COLUMN GRIDS ── */
+  .boxx-menu__cols {
+    display: grid;
+    gap: 1px;
+    background: #DDD6CC;
+    border-bottom: 1px solid #DDD6CC;
+    margin-bottom: 0;
+  }
+  .boxx-menu__cols--2 { grid-template-columns: 1fr 1fr; }
+  .boxx-menu__cols--3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .boxx-menu__col { padding: 24px 28px 28px; }
+  .boxx-menu__col--stone { background: #DDD6CC; }
+  .boxx-menu__col--olive { background: #6B6E4A; }
+
+  .boxx-menu__col-label {
+    font-size: 7px;
+    font-weight: 400;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: #7A7268;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 0.5px solid #B8AFA3;
+  }
+  .boxx-menu__col--olive .boxx-menu__col-label {
+    color: rgba(245,239,227,0.55);
+    border-bottom-color: rgba(245,239,227,0.2);
+  }
+
+  /* ── DRINK ITEMS ── */
+  .boxx-menu__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 11px;
+    padding-bottom: 11px;
+    border-bottom: 0.5px solid rgba(26,25,22,0.1);
+  }
+  .boxx-menu__item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .boxx-menu__col--olive .boxx-menu__item { border-bottom-color: rgba(245,239,227,0.1); }
+
+  .boxx-menu__item-left { flex: 1; min-width: 0; }
+  .boxx-menu__item-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #1A1916;
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+  .boxx-menu__col--olive .boxx-menu__item-name { color: #F5EFE3; }
+
+  .boxx-menu__item-desc {
+    font-size: 7.5px;
+    font-weight: 300;
+    color: #3D3A34;
+    line-height: 1.65;
+  }
+  .boxx-menu__col--olive .boxx-menu__item-desc { color: rgba(245,239,227,0.6); }
+
+  .boxx-menu__item-price {
+    font-size: 9px;
+    font-weight: 400;
+    color: #3D3A34;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .boxx-menu__col--olive .boxx-menu__item-price { color: rgba(245,239,227,0.7); }
+
+  /* ── SIMPLE ITEMS (tea / additional) ── */
+  .boxx-menu__simple {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 9px;
+    padding-bottom: 9px;
+    border-bottom: 0.5px solid rgba(245,239,227,0.12);
+  }
+  .boxx-menu__simple:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .boxx-menu__simple-name { font-family: 'Libre Baskerville', serif; font-size: 11px; color: #F5EFE3; }
+  .boxx-menu__simple-price { font-size: 9px; color: rgba(245,239,227,0.7); }
+
+  /* ── MILKS ── */
+  .boxx-menu__milks {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 0.5px solid #B8AFA3;
+  }
+  .boxx-menu__milks-label {
+    font-size: 7px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #7A7268;
+    margin-bottom: 7px;
+  }
+  .boxx-menu__milks-list {
+    font-size: 8px;
+    font-weight: 300;
+    color: #3D3A34;
+    line-height: 2;
+  }
+
+  /* ── FOOTER ── */
+  .boxx-menu__footer {
+    background: #DDD6CC;
+    padding: 16px 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+  }
+  .boxx-menu__footer-text {
+    font-size: 7px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #7A7268;
+  }
+  .boxx-menu__footer-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #7A7268;
+    flex-shrink: 0;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 720px) {
+    .boxx-menu__header { padding: 28px 24px 20px; }
+    .boxx-menu__signature { padding: 18px 24px; }
+    .boxx-menu__body { padding: 0; }
+    .boxx-menu__cols--2,
+    .boxx-menu__cols--3 { grid-template-columns: 1fr; }
+    .boxx-menu__footer { padding: 14px 24px; }
+  }
+
+{%- endstyle -%}
+
+<div class="boxx-menu">
+
+  {%- comment -%} HEADER {%- endcomment -%}
+  <div class="boxx-menu__header">
+    <div class="boxx-menu__eyebrow">{{ section.settings.eyebrow | default: 'Drink Menu' }}</div>
+    <div class="boxx-menu__wordmark">{{ section.settings.wordmark | default: 'Boxx Coffee Roasters' }}</div>
+  </div>
+
+  {%- comment -%} SIGNATURE DRINK {%- endcomment -%}
+  <div class="boxx-menu__signature">
+    <div class="boxx-menu__sig-eyebrow">{{ section.settings.sig_eyebrow | default: 'Monthly Signature Drink' }}</div>
+    <div class="boxx-menu__sig-name">{{ section.settings.sig_name | default: 'Deep Purple' }}</div>
+    <div class="boxx-menu__sig-desc">{{ section.settings.sig_desc | default: 'Our iteration of a hot chocolate. Comprised of 100% single origin cocoa from Uganda and steamed milk that is freeze-distilled to half its volume. This beverage highlights deep flavor and complexity from excellent cacao with a concentrated milk that accentuates sweetness and body. It is rich, it is decadent, and yes, it is purple.' }}</div>
+    <div class="boxx-menu__sig-price">{{ section.settings.sig_price | default: '$6.50' }}</div>
+  </div>
+
+  <div class="boxx-menu__body">
+
+    {%- comment -%} BLACK + WHITE COFFEE {%- endcomment -%}
+    <div class="boxx-menu__cols boxx-menu__cols--2">
+      <div class="boxx-menu__col boxx-menu__col--stone">
+        <div class="boxx-menu__col-label">Black Coffee</div>
+        <div class="boxx-menu__item"><div class="boxx-menu__item-left"><div class="boxx-menu__item-name">House Espresso</div><div class="boxx-menu__item-desc">Double shot. Daily selection.</div></div><div class="boxx-menu__item-price">$5.00</div></div>
+        <div class="boxx-menu__item"><div class="boxx-menu__item-left"><div class="boxx-menu__item-name">Seasonal Espressos</div><div class="boxx-menu__item-desc">Single origin espresso of choice.</div></div><div class="boxx-menu__item-price">$5.50</div></div>
+        <div class="boxx-menu__item"><div class="boxx-menu__item-left"><div class="boxx-menu__item-name">Americano</div><div class="boxx-menu__item-desc">Espresso with 1:3 water ratio.</div></div><div class="boxx-menu__item-price">$5.50</div></div>
+        <div class="boxx-menu__item"><div class="boxx-menu__item-left"><div class="boxx-menu__item-name">Batch Brew</div><div class="boxx-menu__item-desc">Drip coffee, Moccamaster. Daily selection.</div></div><div class="boxx-menu__item-price">$6.50</div></div>
+        <div class="boxx-menu__item"><div class="boxx-menu__item-left"><div class="boxx-menu__item-name">Pour Over</div><div class="boxx-menu__item-desc">Hand brewed, April brewer. Please ask about selection.</div></div><div class="boxx-menu__item-price">MP</div></div>
+        <div class="boxx-menu__item"><div class="boxx-menu__item-left"><div class="boxx-menu__item-name">Cold Brew</div><div class="boxx-menu__item-desc">Large volume percolation. Daily selection.</div></div><div class="boxx-menu__item-price">$5.50</div></div>
+        <div class="boxx-menu__item"><div class="boxx-menu__item-left"><div class="boxx-menu__item-name">Turkish Coffee</div><div class="boxx-menu__item-desc">Roasted for filter, ground fine, brewed in cezve at 1:9.5. Served black, hot, for here.</div></div><div class="boxx-menu__item-price">$7.00</div></div>
+      </div>
+      <div class="boxx-menu__col boxx-menu__col--stone">
+        <div class="boxx-menu__col-label">White Coffee</div>
+        <div class="boxx-menu__item"><div class="boxx-menu__item-left"><div class="boxx-menu__item-name">Espresso Macchiato</div><div class="boxx-menu__item-desc">Espresso with a dollop of microfoam.</div></div><div class="boxx-menu__item-price">$6.00</div></div>
+        <div class="boxx-menu__item"><div class="boxx-menu__item-left"><div class="boxx-menu__item-name">Cortado</div><div class="boxx-menu__item-desc">Equal parts espresso and milk.</div></div><div class="boxx-menu__item-price">$6.00</div></div>
+        <div class="boxx-menu__item"><div class="boxx-menu__item-left"><div class="boxx-menu__item-name">Cappuccino</div><div class="boxx-menu__item-desc">Espresso with 1:4 milk ratio, thicker microfoam.</div></div><div class="boxx-menu__item-price">$6.50</div></div>
+        <div class="boxx-menu__item"><div class="boxx-menu__item-left"><div class="boxx-menu__item-name">Flat White</div><div class="boxx-menu__item-desc">Espresso with 1:4 milk ratio, lighter microfoam.</div></div><div class="boxx-menu__item-price">$6.50</div></div>
+        <div class="boxx-menu__item"><div class="boxx-menu__item-left"><div class="boxx-menu__item-name">Cafe Latte</div><div class="boxx-menu__item-desc">Espresso with 1:6 milk ratio, medium microfoam.</div></div><div class="boxx-menu__item-price">$7.50</div></div>
+        <div class="boxx-menu__item"><div class="boxx-menu__item-left"><div class="boxx-menu__item-name">Cafe Au Lait</div><div class="boxx-menu__item-desc">Batch Brew with 2:1 milk ratio.</div></div><div class="boxx-menu__item-price">$6.00</div></div>
+        <div class="boxx-menu__milks">
+          <div class="boxx-menu__milks-label">House Dairy &amp; Alternative Milks</div>
+          <div class="boxx-menu__milks-list">Whole Milk — Clover<br>Half &amp; Half — Clover<br>Oat — Numilk<br>Almond — Numilk</div>
+        </div>
+      </div>
+    </div>
+
+    {%- comment -%} MATCHA + TEA + ADDITIONAL {%- endcomment -%}
+    <div class="boxx-menu__cols boxx-menu__cols--3">
+      <div class="boxx-menu__col boxx-menu__col--olive">
+        <div class="boxx-menu__col-label">Matcha</div>
+        <div class="boxx-menu__item"><div class="boxx-menu__item-left"><div class="boxx-menu__item-name">Matcha</div><div class="boxx-menu__item-desc">Ujihikari Single Origin, Matcha Direct. Made to order.</div></div><div class="boxx-menu__item-price">$7.00</div></div>
+        <div class="boxx-menu__item"><div class="boxx-menu__item-left"><div class="boxx-menu__item-name">Matcha Cortado</div><div class="boxx-menu__item-desc">#003 Ceremonial, Matcha Direct. Equal part steamed milk.</div></div><div class="boxx-menu__item-price">$7.50</div></div>
+        <div class="boxx-menu__item"><div class="boxx-menu__item-left"><div class="boxx-menu__item-name">Matcha Latte</div><div class="boxx-menu__item-desc">#003 Ceremonial, Matcha Direct. 1:3 part steamed milk.</div></div><div class="boxx-menu__item-price">$8.00</div></div>
+      </div>
+      <div class="boxx-menu__col boxx-menu__col--olive">
+        <div class="boxx-menu__col-label">Tea</div>
+        <div class="boxx-menu__simple"><span class="boxx-menu__simple-name">Bao Zhong</span><span class="boxx-menu__simple-price">$7.00</span></div>
+        <div class="boxx-menu__simple"><span class="boxx-menu__simple-name">Blue Jasmine</span><span class="boxx-menu__simple-price">$7.75</span></div>
+        <div class="boxx-menu__simple"><span class="boxx-menu__simple-name">Earl Grey</span><span class="boxx-menu__simple-price">$6.75</span></div>
+        <div class="boxx-menu__simple"><span class="boxx-menu__simple-name">Jade Cloud</span><span class="boxx-menu__simple-price">$7.00</span></div>
+        <div class="boxx-menu__simple"><span class="boxx-menu__simple-name">Peach Blossom</span><span class="boxx-menu__simple-price">$6.50</span></div>
+        <div class="boxx-menu__simple"><span class="boxx-menu__simple-name">Rooibos</span><span class="boxx-menu__simple-price">$6.00</span></div>
+      </div>
+      <div class="boxx-menu__col boxx-menu__col--olive">
+        <div class="boxx-menu__col-label">Additional</div>
+        <div class="boxx-menu__simple"><span class="boxx-menu__simple-name">Extra Milk</span><span class="boxx-menu__simple-price">$0.75</span></div>
+        <div class="boxx-menu__simple"><span class="boxx-menu__simple-name">Extra Shot</span><span class="boxx-menu__simple-price">$2.50</span></div>
+        <div class="boxx-menu__simple"><span class="boxx-menu__simple-name">Extra Matcha</span><span class="boxx-menu__simple-price">$3.00</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  {%- comment -%} FOOTER {%- endcomment -%}
+  <div class="boxx-menu__footer">
+    <div class="boxx-menu__footer-text">Better Coffee</div>
+    <div class="boxx-menu__footer-dot"></div>
+    <div class="boxx-menu__footer-text">Boxx</div>
+    <div class="boxx-menu__footer-dot"></div>
+    <div class="boxx-menu__footer-text">Boxxcoffee.la</div>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Menu Page",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Drink Menu"
+    },
+    {
+      "type": "text",
+      "id": "wordmark",
+      "label": "Wordmark",
+      "default": "Boxx Coffee Roasters"
+    },
+    {
+      "type": "header",
+      "content": "Signature Drink"
+    },
+    {
+      "type": "text",
+      "id": "sig_eyebrow",
+      "label": "Eyebrow",
+      "default": "Monthly Signature Drink"
+    },
+    {
+      "type": "text",
+      "id": "sig_name",
+      "label": "Name",
+      "default": "Deep Purple"
+    },
+    {
+      "type": "textarea",
+      "id": "sig_desc",
+      "label": "Description",
+      "default": "Our iteration of a hot chocolate. Comprised of 100% single origin cocoa from Uganda and steamed milk that is freeze-distilled to half its volume. This beverage highlights deep flavor and complexity from excellent cacao with a concentrated milk that accentuates sweetness and body. It is rich, it is decadent, and yes, it is purple."
+    },
+    {
+      "type": "text",
+      "id": "sig_price",
+      "label": "Price",
+      "default": "$6.50"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Menu Page"
+    }
+  ]
+}
+{% endschema %}

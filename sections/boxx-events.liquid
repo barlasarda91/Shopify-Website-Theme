@@ -1,0 +1,1237 @@
+{%- comment -%}
+  boxx-events.liquid
+  Template: page.boxx-events.json
+  Metaobject type: event
+  Fields:
+    - title          (single_line_text)
+    - type           (single_line_text)
+    - description    (rich_text)
+    - date           (date_time) — blank = TBA / On the Horizon
+    - price          (number)    — blank = Free
+    - image          (file)
+    - shop_url       (url)
+    - is_recurring   (boolean)
+    - klaviyo_list_id (single_line_text)
+    - featured       (boolean)   — manual hero override
+  Sections settings (boxx-events schema):
+    - cupping_day, cupping_schedule_note, cupping_time,
+      cupping_description, cupping_price, cupping_seats,
+      cupping_total_seats, cupping_shop_url
+{%- endcomment -%}
+
+{%- style -%}
+  /* ── TOKENS ── */
+  :root {
+    --ink:       #1A1916;
+    --graphite:  #3D3A34;
+    --driftwood: #7A7268;
+    --linen:     #B8AFA3;
+    --stone:     #DDD6CC;
+    --parchment: #F5EFE3;
+    --olive:     #6B6E4A;
+    --ff-serif: 'Libre Baskerville', Georgia, serif;
+    --ff-mono:  'IBM Plex Mono', 'Courier New', monospace;
+    --section-pad: 64px;
+    --container: 1280px;
+    --container-pad: 56px;
+  }
+
+  /* ── LAYOUT ── */
+  .boxx-events__container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--container-pad);
+  }
+
+  /* ── PAGE HEADER ── */
+  .boxx-events__page-header {
+    padding: 56px 0 48px;
+    border-bottom: 1px solid var(--stone);
+  }
+  .boxx-events__eyebrow {
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 16px;
+  }
+  .boxx-events__page-title {
+    font-family: var(--ff-serif);
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  /* ── FEATURED HERO ── */
+  .boxx-events__featured {
+    border-bottom: 1px solid var(--stone);
+  }
+  .boxx-events__featured-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 480px;
+  }
+  .boxx-events__featured-image {
+    position: relative;
+    background: linear-gradient(135deg, var(--stone) 0%, var(--linen) 100%);
+    overflow: hidden;
+  }
+  .boxx-events__featured-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .boxx-events__featured-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--ff-serif);
+    font-size: 15px;
+    color: var(--driftwood);
+    font-style: italic;
+  }
+  .boxx-events__featured-content {
+    background: var(--olive);
+    color: var(--parchment);
+    padding: 56px 56px 56px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .boxx-events__featured-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .boxx-events__featured-type {
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(245,239,227,0.9);
+  }
+  .boxx-events__featured-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(245,239,227,0.6);
+    flex-shrink: 0;
+  }
+  .boxx-events__featured-date {
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(245,239,227,0.9);
+  }
+  .boxx-events__featured-title {
+    font-family: var(--ff-serif);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: var(--parchment);
+  }
+  .boxx-events__featured-desc {
+    font-family: var(--ff-mono);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--parchment);
+    line-height: 1.8;
+    margin-bottom: 40px;
+    max-width: 420px;
+  }
+  .boxx-events__featured-strip {
+    display: flex;
+    gap: 40px;
+    padding: 24px 0;
+    border-top: 1px solid rgba(245,239,227,0.2);
+    border-bottom: 1px solid rgba(245,239,227,0.2);
+    margin-bottom: 40px;
+  }
+  .boxx-events__featured-detail { display: flex; flex-direction: column; gap: 5px; }
+  .boxx-events__featured-detail-label {
+    font-family: var(--ff-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(245,239,227,0.75);
+  }
+  .boxx-events__featured-detail-value {
+    font-family: var(--ff-mono);
+    font-size: 14px;
+    color: var(--parchment);
+  }
+  .boxx-events__featured-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* ── RECURRING CUPPINGS ── */
+  .boxx-events__recurring {
+    padding: var(--section-pad) 0;
+    border-bottom: 1px solid var(--stone);
+  }
+  .boxx-events__recurring-header {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .boxx-events__section-label {
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--driftwood);
+  }
+  .boxx-events__recurring-title {
+    font-family: var(--ff-serif);
+    font-size: 24px;
+    font-weight: 400;
+  }
+  .boxx-events__cupping-card {
+    border: 1px solid var(--stone);
+    padding: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 64px;
+    align-items: start;
+    transition: background 0.25s ease;
+  }
+  .boxx-events__cupping-card:hover { background: var(--olive); }
+  .boxx-events__cupping-tag {
+    display: inline-block;
+    font-family: var(--ff-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--parchment);
+    background: var(--olive);
+    padding: 4px 10px;
+    margin-bottom: 24px;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  .boxx-events__cupping-card:hover .boxx-events__cupping-tag { background: var(--parchment); color: var(--olive); }
+  .boxx-events__cupping-day {
+    font-family: var(--ff-serif);
+    font-size: 40px;
+    font-weight: 400;
+    margin-bottom: 4px;
+    transition: color 0.25s ease;
+  }
+  .boxx-events__cupping-card:hover .boxx-events__cupping-day { color: var(--parchment); }
+  .boxx-events__cupping-schedule {
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    color: var(--driftwood);
+    margin-bottom: 6px;
+    transition: color 0.25s ease;
+  }
+  .boxx-events__cupping-card:hover .boxx-events__cupping-schedule { color: rgba(245,239,227,0.55); }
+  .boxx-events__cupping-time {
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    color: var(--driftwood);
+    margin-bottom: 28px;
+    transition: color 0.25s ease;
+  }
+  .boxx-events__cupping-card:hover .boxx-events__cupping-time { color: rgba(245,239,227,0.6); }
+  .boxx-events__cupping-desc {
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--graphite);
+    line-height: 1.75;
+    margin-bottom: 32px;
+    transition: color 0.25s ease;
+  }
+  .boxx-events__cupping-card:hover .boxx-events__cupping-desc { color: rgba(245,239,227,0.85); }
+  .boxx-events__cupping-right {
+    border-left: 1px solid var(--stone);
+    padding-left: 64px;
+    transition: border-color 0.25s ease;
+  }
+  .boxx-events__cupping-card:hover .boxx-events__cupping-right { border-left-color: rgba(245,239,227,0.2); }
+  .boxx-events__cupping-right-label {
+    font-family: var(--ff-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--driftwood);
+    margin-bottom: 14px;
+    transition: color 0.25s ease;
+  }
+  .boxx-events__cupping-card:hover .boxx-events__cupping-right-label { color: rgba(245,239,227,0.55); }
+  .boxx-events__cupping-divider {
+    border: none;
+    border-top: 1px solid var(--stone);
+    margin-bottom: 28px;
+    transition: border-color 0.25s ease;
+  }
+  .boxx-events__cupping-card:hover .boxx-events__cupping-divider { border-top-color: rgba(245,239,227,0.2); }
+  .boxx-events__cupping-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 32px;
+  }
+  .boxx-events__cupping-meta-item { display: flex; flex-direction: column; gap: 5px; }
+  .boxx-events__cupping-meta-label {
+    font-family: var(--ff-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--driftwood);
+    transition: color 0.25s ease;
+  }
+  .boxx-events__cupping-card:hover .boxx-events__cupping-meta-label { color: rgba(245,239,227,0.55); }
+  .boxx-events__cupping-meta-value {
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    color: var(--ink);
+    transition: color 0.25s ease;
+  }
+  .boxx-events__cupping-card:hover .boxx-events__cupping-meta-value { color: var(--parchment); }
+
+  /* ── TAB BAR ── */
+  .boxx-events__tabs {
+    border-bottom: 1px solid var(--stone);
+    position: sticky;
+    top: 0;
+    background: var(--parchment);
+    z-index: 10;
+  }
+  .boxx-events__tab-list {
+    display: flex;
+    align-items: stretch;
+  }
+  .boxx-events__tab {
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--driftwood);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 20px 32px 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.18s ease, border-color 0.18s ease;
+    position: relative;
+    top: 1px;
+  }
+  .boxx-events__tab:hover { color: var(--graphite); }
+  .boxx-events__tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .boxx-events__tab--horizon[aria-selected="true"] { color: var(--olive); border-bottom-color: var(--olive); }
+  .boxx-events__tab-count {
+    font-size: 9px;
+    background: var(--stone);
+    color: var(--graphite);
+    padding: 2px 7px;
+    letter-spacing: 0.08em;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  .boxx-events__tab[aria-selected="true"] .boxx-events__tab-count { background: var(--ink); color: var(--parchment); }
+  .boxx-events__tab--horizon[aria-selected="true"] .boxx-events__tab-count { background: var(--olive); color: var(--parchment); }
+
+  /* ── TAB PANELS ── */
+  .boxx-events__panel {
+    display: none;
+    padding: var(--section-pad) 0;
+  }
+  .boxx-events__panel[aria-hidden="false"] { display: block; }
+  .boxx-events__panel-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 40px;
+  }
+  .boxx-events__panel-title {
+    font-family: var(--ff-serif);
+    font-size: 24px;
+    font-weight: 400;
+  }
+  .boxx-events__panel-subtitle {
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    color: var(--driftwood);
+  }
+
+  /* ── EVENT GRID ── */
+  .boxx-events__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--stone);
+  }
+
+  /* ── EVENT CARD ── */
+  .boxx-events__card {
+    border-right: 1px solid var(--stone);
+    border-bottom: 1px solid var(--stone);
+    display: flex;
+    flex-direction: column;
+    transition: background 0.25s ease;
+  }
+  .boxx-events__card:nth-child(3n) { border-right: none; }
+  .boxx-events__card:hover { background: var(--olive); }
+  .boxx-events__card--past {
+    opacity: 0.45;
+    filter: grayscale(0.4);
+    pointer-events: none;
+  }
+  .boxx-events__card-image {
+    position: relative;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+  }
+  .boxx-events__card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .boxx-events__card:hover .boxx-events__card-image img { transform: scale(1.03); }
+  .boxx-events__card-image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--stone) 0%, var(--linen) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: var(--ff-serif);
+    font-size: 14px;
+    color: var(--driftwood);
+    font-style: italic;
+  }
+  .boxx-events__card-image-placeholder-sub {
+    font-family: var(--ff-mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--linen);
+    font-style: normal;
+  }
+  .boxx-events__card-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-family: var(--ff-mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+  }
+  .boxx-events__card-badge--new      { background: var(--olive);    color: var(--parchment); }
+  .boxx-events__card-badge--sold-out { background: var(--ink);      color: var(--parchment); }
+  .boxx-events__card-badge--past     { background: var(--graphite); color: var(--parchment); }
+  .boxx-events__card-badge--tba      { background: var(--parchment); color: var(--olive); border: 1px solid var(--olive); }
+
+  .boxx-events__card-body {
+    padding: 28px 28px 32px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .boxx-events__card-date-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .boxx-events__card-date {
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--driftwood);
+    transition: color 0.25s ease;
+  }
+  .boxx-events__card:hover .boxx-events__card-date { color: rgba(245,239,227,0.55); }
+  .boxx-events__card-price {
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    color: var(--graphite);
+    transition: color 0.25s ease;
+  }
+  .boxx-events__card:hover .boxx-events__card-price { color: var(--parchment); }
+  .boxx-events__card-name {
+    font-family: var(--ff-serif);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    transition: color 0.25s ease;
+  }
+  .boxx-events__card:hover .boxx-events__card-name { color: var(--parchment); }
+  .boxx-events__card-type {
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--driftwood);
+    margin-bottom: 12px;
+    transition: color 0.25s ease;
+  }
+  .boxx-events__card:hover .boxx-events__card-type { color: rgba(245,239,227,0.55); }
+  .boxx-events__card-desc {
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--graphite);
+    line-height: 1.75;
+    margin-bottom: 16px;
+    flex: 1;
+    transition: color 0.25s ease;
+  }
+  .boxx-events__card:hover .boxx-events__card-desc { color: rgba(245,239,227,0.8); }
+  .boxx-events__card-seats {
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    color: var(--driftwood);
+    margin-bottom: 16px;
+    transition: color 0.25s ease;
+  }
+  .boxx-events__card:hover .boxx-events__card-seats { color: rgba(245,239,227,0.6); }
+  .boxx-events__card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--stone);
+    margin-top: auto;
+    transition: border-color 0.25s ease;
+  }
+  .boxx-events__card:hover .boxx-events__card-footer { border-top-color: rgba(245,239,227,0.2); }
+  .boxx-events__card-location {
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    color: var(--driftwood);
+    transition: color 0.25s ease;
+  }
+  .boxx-events__card:hover .boxx-events__card-location { color: rgba(245,239,227,0.55); }
+
+  /* ── BUTTONS ── */
+  .boxx-events__btn {
+    display: inline-block;
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .boxx-events__btn--primary { background: var(--ink); color: var(--parchment); }
+  .boxx-events__btn--primary:hover { background: var(--graphite); }
+  .boxx-events__btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .boxx-events__btn--ghost:hover { background: var(--ink); color: var(--parchment); }
+  .boxx-events__btn--sm { font-size: 11px; padding: 9px 18px; }
+  .boxx-events__btn--parchment { background: var(--parchment); color: var(--ink); }
+  .boxx-events__btn--parchment:hover { background: var(--stone); }
+  .boxx-events__card:hover .boxx-events__btn--primary { background: var(--parchment); color: var(--olive); }
+  .boxx-events__cupping-card:hover .boxx-events__btn--primary { background: var(--parchment); color: var(--olive); }
+  .boxx-events__cupping-card:hover .boxx-events__btn--ghost { border-color: var(--parchment); color: var(--parchment); }
+
+  /* ── WAITLIST FORM ── */
+  .boxx-events__waitlist {
+    display: flex;
+    margin-top: 12px;
+  }
+  .boxx-events__waitlist-input {
+    flex: 1;
+    font-family: var(--ff-mono);
+    font-size: 10px;
+    padding: 8px 12px;
+    border: 1px solid var(--stone);
+    border-right: none;
+    background: var(--parchment);
+    color: var(--ink);
+    outline: none;
+    letter-spacing: 0.04em;
+  }
+  .boxx-events__waitlist-input::placeholder { color: var(--linen); }
+  .boxx-events__waitlist-btn {
+    font-family: var(--ff-mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    background: var(--ink);
+    color: var(--parchment);
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.18s ease;
+  }
+  .boxx-events__waitlist-btn:hover { background: var(--graphite); }
+  .boxx-events__card:hover .boxx-events__waitlist-input {
+    background: rgba(245,239,227,0.15);
+    border-color: rgba(245,239,227,0.3);
+    color: var(--parchment);
+  }
+  .boxx-events__card:hover .boxx-events__waitlist-input::placeholder { color: rgba(245,239,227,0.4); }
+  .boxx-events__card:hover .boxx-events__waitlist-btn { background: var(--parchment); color: var(--olive); }
+
+  /* ── HORIZON NOTE ── */
+  .boxx-events__horizon-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 24px;
+    border: 1px solid var(--stone);
+    margin-bottom: 32px;
+  }
+  .boxx-events__horizon-note-tag {
+    font-family: var(--ff-mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--parchment);
+    background: var(--olive);
+    padding: 4px 10px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+  .boxx-events__horizon-note-text {
+    font-family: var(--ff-mono);
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--driftwood);
+    line-height: 1.7;
+  }
+
+  /* ── EMPTY STATE ── */
+  .boxx-events__empty {
+    padding: 80px 24px;
+    text-align: center;
+    border: 1px solid var(--stone);
+  }
+  .boxx-events__empty-title {
+    font-family: var(--ff-serif);
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 12px;
+  }
+  .boxx-events__empty-text {
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    color: var(--driftwood);
+  }
+
+  /* ── ANIMATE ── */
+  .boxx-events__animate {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .boxx-events__animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 989px) {
+    :root { --container-pad: 24px; --section-pad: 40px; }
+    .boxx-events__featured-inner { grid-template-columns: 1fr; }
+    .boxx-events__featured-image { min-height: 260px; }
+    .boxx-events__featured-content { padding: 40px 24px; }
+    .boxx-events__cupping-card { grid-template-columns: 1fr; gap: 32px 0; padding: 32px 24px; }
+    .boxx-events__cupping-right { border-left: none; padding-left: 0; border-top: 1px solid var(--stone); padding-top: 32px; }
+    .boxx-events__cupping-card:hover .boxx-events__cupping-right { border-top-color: rgba(245,239,227,0.2); }
+    .boxx-events__grid { grid-template-columns: 1fr; }
+    .boxx-events__card { border-right: none; }
+    .boxx-events__tab { padding: 16px 20px 14px; font-size: 10px; }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign now_ts = 'now' | date: '%s' | plus: 0
+
+  comment
+    Pull all event metaobjects and bucket them
+  endcomment
+  assign all_events = shop.metaobjects.event.values
+-%}
+{%- liquid
+  assign upcoming_events = '' | split: ''
+  assign horizon_events  = '' | split: ''
+  assign past_events     = '' | split: ''
+  assign featured_event  = nil
+
+  for event in all_events
+    assign event_date = event.date.value
+    assign event_recurring = event.is_recurring.value
+    if event_recurring == true
+      comment
+        Recurring events always appear in Upcoming regardless of date
+      endcomment
+      assign upcoming_events = upcoming_events | append: event.system.handle | append: ',' | split: ','
+    elsif event_date == blank
+      assign horizon_events = horizon_events | append: event.system.handle | append: ',' | split: ','
+    else
+      assign event_ts = event_date | date: '%s' | plus: 0
+      if event_ts < now_ts
+        assign past_events = past_events | append: event.system.handle | append: ',' | split: ','
+      else
+        assign upcoming_events = upcoming_events | append: event.system.handle | append: ',' | split: ','
+      endif
+    endif
+    if event.featured.value == true and featured_event == nil
+      assign featured_event = event
+    endif
+  endfor
+
+  comment
+    If no manual featured, use soonest upcoming
+  endcomment
+  if featured_event == nil and upcoming_events.size > 0
+    assign featured_event = all_events | where: 'system.handle', upcoming_events[0] | first
+  endif
+
+  assign upcoming_count = upcoming_events.size
+  assign horizon_count  = horizon_events.size
+  assign past_count     = past_events.size
+-%}
+
+<!-- PAGE HEADER -->
+<div class="boxx-events__page-header boxx-events__animate">
+  <div class="boxx-events__container">
+    <p class="boxx-events__eyebrow">Workshops &amp; Tastings</p>
+    <h1 class="boxx-events__page-title">Events</h1>
+  </div>
+</div>
+
+<!-- FEATURED HERO -->
+{%- if featured_event != nil -%}
+<section class="boxx-events__featured boxx-events__animate">
+  <div class="boxx-events__featured-inner">
+
+    <div class="boxx-events__featured-image">
+      {%- if featured_event.photo.value != blank -%}
+        {%- assign feat_handle = featured_event.photo.value | remove: 'files/' -%}
+        {%- assign feat_file = files[feat_handle] -%}
+        {%- if feat_file != blank -%}
+          {{- feat_file | image_url: width: 1200 | image_tag: loading: 'eager', alt: featured_event.title.value -}}
+        {%- else -%}
+          {{- featured_event.photo.value | image_url: width: 1200 | image_tag: loading: 'eager', alt: featured_event.title.value -}}
+        {%- endif -%}
+      {%- else -%}
+        <div class="boxx-events__featured-image-placeholder">Event photo</div>
+      {%- endif -%}
+    </div>
+
+    <div class="boxx-events__featured-content">
+      <div>
+        <div class="boxx-events__featured-meta-row">
+          {%- if featured_event.type.value != blank -%}
+            <span class="boxx-events__featured-type">{{ featured_event.type.value }}</span>
+            <span class="boxx-events__featured-dot"></span>
+          {%- endif -%}
+          {%- if featured_event.date.value != blank -%}
+            <span class="boxx-events__featured-date">{{ featured_event.date.value | date: '%a, %b %-d, %Y &middot; %-I:%M %p' }}</span>
+          {%- endif -%}
+        </div>
+
+        <h2 class="boxx-events__featured-title">{{ featured_event.title.value }}</h2>
+
+        {%- if featured_event.description.value != blank -%}
+          <div class="boxx-events__featured-desc">{{ featured_event.description.value | metafield_tag }}</div>
+        {%- endif -%}
+
+        <div class="boxx-events__featured-strip">
+          <div class="boxx-events__featured-detail">
+            <span class="boxx-events__featured-detail-label">Location</span>
+            <span class="boxx-events__featured-detail-value">Boxx, LA</span>
+          </div>
+          {%- if featured_event.pricing.value != blank -%}
+            <div class="boxx-events__featured-detail">
+              <span class="boxx-events__featured-detail-label">Price</span>
+              <span class="boxx-events__featured-detail-value">${{ featured_event.pricing.value | plus: 0 | round }} / person</span>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="boxx-events__featured-actions">
+        {%- if featured_event.shop_url.value != blank -%}
+          <a href="{{ featured_event.shop_url.value }}" class="boxx-events__btn boxx-events__btn--parchment">Reserve via Shop</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</section>
+{%- endif -%}
+
+<!-- RECURRING: PUBLIC CUPPINGS -->
+{%- if section.settings.cupping_day != blank -%}
+<section class="boxx-events__recurring boxx-events__animate">
+  <div class="boxx-events__container">
+    <div class="boxx-events__recurring-header">
+      <span class="boxx-events__section-label">Recurring</span>
+      <h2 class="boxx-events__recurring-title">Public Cuppings</h2>
+    </div>
+    <div class="boxx-events__cupping-card">
+      <div>
+        <span class="boxx-events__cupping-tag">Every Week</span>
+        <p class="boxx-events__cupping-day">{{ section.settings.cupping_day }}</p>
+        {%- if section.settings.cupping_schedule_note != blank -%}
+          <p class="boxx-events__cupping-schedule">{{ section.settings.cupping_schedule_note }}</p>
+        {%- endif -%}
+        <p class="boxx-events__cupping-time">{{ section.settings.cupping_time }}</p>
+        <p class="boxx-events__cupping-desc">{{ section.settings.cupping_description }}</p>
+        {%- if section.settings.cupping_shop_url != blank -%}
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="{{ section.settings.cupping_shop_url }}" class="boxx-events__btn boxx-events__btn--primary">Reserve via Shop</a>
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="boxx-events__cupping-right">
+        <p class="boxx-events__cupping-right-label">Session details</p>
+        <hr class="boxx-events__cupping-divider" />
+        <div class="boxx-events__cupping-meta">
+          <div class="boxx-events__cupping-meta-item">
+            <span class="boxx-events__cupping-meta-label">Location</span>
+            <span class="boxx-events__cupping-meta-value">Boxx, Los Angeles</span>
+          </div>
+          <div class="boxx-events__cupping-meta-item">
+            <span class="boxx-events__cupping-meta-label">Duration</span>
+            <span class="boxx-events__cupping-meta-value">2 hours</span>
+          </div>
+          <div class="boxx-events__cupping-meta-item">
+            <span class="boxx-events__cupping-meta-label">Price</span>
+            <span class="boxx-events__cupping-meta-value">${{ section.settings.cupping_price }} / person</span>
+          </div>
+          <div class="boxx-events__cupping-meta-item">
+            <span class="boxx-events__cupping-meta-label">Seats remaining</span>
+            <span class="boxx-events__cupping-meta-value">{{ section.settings.cupping_seats }} of {{ section.settings.cupping_total_seats }}</span>
+          </div>
+          <div class="boxx-events__cupping-meta-item">
+            <span class="boxx-events__cupping-meta-label">Level</span>
+            <span class="boxx-events__cupping-meta-value">All welcome</span>
+          </div>
+          <div class="boxx-events__cupping-meta-item">
+            <span class="boxx-events__cupping-meta-label">Frequency</span>
+            <span class="boxx-events__cupping-meta-value">Weekly</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+<!-- TAB BAR -->
+<div class="boxx-events__tabs" role="tablist">
+  <div class="boxx-events__container">
+    <div class="boxx-events__tab-list">
+      <button
+        class="boxx-events__tab"
+        id="tab-upcoming"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-upcoming"
+        onclick="boxxSwitchTab('upcoming')"
+      >
+        Upcoming
+        <span class="boxx-events__tab-count">{{ upcoming_count }}</span>
+      </button>
+      <button
+        class="boxx-events__tab boxx-events__tab--horizon"
+        id="tab-horizon"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-horizon"
+        onclick="boxxSwitchTab('horizon')"
+      >
+        On the Horizon
+        <span class="boxx-events__tab-count">{{ horizon_count }}</span>
+      </button>
+      <button
+        class="boxx-events__tab"
+        id="tab-past"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-past"
+        onclick="boxxSwitchTab('past')"
+      >
+        Past
+        <span class="boxx-events__tab-count">{{ past_count }}</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL: UPCOMING -->
+<div class="boxx-events__panel" id="panel-upcoming" role="tabpanel" aria-labelledby="tab-upcoming" aria-hidden="false">
+  <div class="boxx-events__container">
+    <div class="boxx-events__panel-header">
+      <h2 class="boxx-events__panel-title">Upcoming Events</h2>
+      <span class="boxx-events__panel-subtitle">{{ upcoming_count }} event{{ upcoming_count | pluralize: '', 's' }} &mdash; sorted by date</span>
+    </div>
+
+    {%- if upcoming_count > 0 -%}
+      <div class="boxx-events__grid">
+        {%- assign upcoming_sorted = all_events | sort: 'fields.date.value' -%}
+        {%- for event in upcoming_sorted -%}
+          {%- assign e_recurring = event.is_recurring.value -%}
+          {%- assign e_date = event.date.value -%}
+          {%- comment -%}Skip non-recurring events with no date or past date{%- endcomment -%}
+          {%- unless e_recurring == true -%}
+            {%- if e_date == blank -%}{%- continue -%}{%- endif -%}
+            {%- assign e_ts = e_date | date: '%s' | plus: 0 -%}
+            {%- if e_ts < now_ts -%}{%- continue -%}{%- endif -%}
+          {%- endunless -%}
+
+          {%- assign seats_remaining = event.seats.value | plus: 0 -%}
+          {%- assign is_sold_out = false -%}
+          {%- if event.seats.value == blank or seats_remaining == 0 -%}{%- assign is_sold_out = true -%}{%- endif -%}
+
+          <article class="boxx-events__card boxx-events__animate">
+            <div class="boxx-events__card-image">
+              {%- assign card_img = event.photo.value -%}
+              {%- if card_img != blank -%}
+                {%- assign card_img_handle = card_img | remove: 'files/' -%}
+                {%- assign card_file = files[card_img_handle] -%}
+                {%- if card_file != blank -%}
+                  {{- card_file | image_url: width: 800 | image_tag: loading: 'lazy', alt: event.title.value, class: 'boxx-events__card-img' -}}
+                {%- else -%}
+                  {{- card_img | image_url: width: 800 | image_tag: loading: 'lazy', alt: event.title.value, class: 'boxx-events__card-img' -}}
+                {%- endif -%}
+              {%- else -%}
+                <div class="boxx-events__card-image-placeholder">Event photo</div>
+              {%- endif -%}
+              {%- if is_sold_out -%}
+                <span class="boxx-events__card-badge boxx-events__card-badge--sold-out">Sold Out</span>
+              {%- endif -%}
+            </div>
+
+            <div class="boxx-events__card-body">
+              <div class="boxx-events__card-date-row">
+                {%- if e_recurring == true -%}
+                  <span class="boxx-events__card-date">Recurring</span>
+                {%- else -%}
+                  <span class="boxx-events__card-date">{{ e_date | date: '%b %-d, %Y &middot; %-I:%M %p' }}</span>
+                {%- endif -%}
+                {%- if event.pricing.value != blank -%}
+                  <span class="boxx-events__card-price">${{ event.pricing.value | plus: 0 | round }}</span>
+                {%- else -%}
+                  <span class="boxx-events__card-price">Free</span>
+                {%- endif -%}
+              </div>
+              <h3 class="boxx-events__card-name">{{ event.title.value }}</h3>
+              {%- if event.type.value != blank -%}
+                <p class="boxx-events__card-type">
+                  {{ event.type.value }}
+                  {%- if event.is_recurring.value -%} &mdash; Recurring series{%- endif -%}
+                </p>
+              {%- endif -%}
+              {%- if event.description.value != blank -%}
+                <div class="boxx-events__card-desc">{{ event.description.value | metafield_tag }}</div>
+              {%- endif -%}
+              {%- if event.seats.value != blank -%}
+                <p class="boxx-events__card-seats">{{ seats_remaining }} seat{{ seats_remaining | pluralize: '', 's' }} remaining</p>
+              {%- endif -%}
+
+              <div class="boxx-events__card-footer">
+                <span class="boxx-events__card-location">Boxx, LA</span>
+                {%- unless is_sold_out -%}
+                  {%- if event.shop_url.value != blank -%}
+                    <a href="{{ event.shop_url.value }}" class="boxx-events__btn boxx-events__btn--primary boxx-events__btn--sm">Reserve</a>
+                  {%- endif -%}
+                {%- endunless -%}
+              </div>
+
+              {%- if is_sold_out and event.klaviyo_list_id.value != blank -%}
+                <div class="boxx-events__waitlist"
+                     data-klaviyo-list="{{ event.klaviyo_list_id.value }}"
+                     data-notify-type="sold_out">
+                  <input class="boxx-events__waitlist-input" type="email" placeholder="your@email.com" />
+                  <button class="boxx-events__waitlist-btn" onclick="boxxWaitlistSubmit(this)">Notify me</button>
+                </div>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="boxx-events__empty">
+        <p class="boxx-events__empty-title">No upcoming events scheduled</p>
+        <p class="boxx-events__empty-text">Check back soon, or browse what's on the horizon.</p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<!-- PANEL: ON THE HORIZON -->
+<div class="boxx-events__panel" id="panel-horizon" role="tabpanel" aria-labelledby="tab-horizon" aria-hidden="true">
+  <div class="boxx-events__container">
+    <div class="boxx-events__panel-header">
+      <h2 class="boxx-events__panel-title">On the Horizon</h2>
+      <span class="boxx-events__panel-subtitle">{{ horizon_count }} event{{ horizon_count | pluralize: '', 's' }} &mdash; dates TBA</span>
+    </div>
+    <div class="boxx-events__horizon-note">
+      <span class="boxx-events__horizon-note-tag">Coming up</span>
+      <p class="boxx-events__horizon-note-text">These events are in the works. Dates haven&rsquo;t been set yet &mdash; drop your email on any card and we&rsquo;ll let you know the moment they&rsquo;re confirmed.</p>
+    </div>
+
+    {%- if horizon_count > 0 -%}
+      <div class="boxx-events__grid">
+        {%- for event in all_events -%}
+          {%- if event.date.value != blank -%}{%- continue -%}{%- endif -%}
+          <article class="boxx-events__card boxx-events__animate">
+            <div class="boxx-events__card-image">
+              {%- assign card_img = event.photo.value -%}
+              {%- if card_img != blank -%}
+                {%- assign card_img_handle = card_img | remove: 'files/' -%}
+                {%- assign card_file = files[card_img_handle] -%}
+                {%- if card_file != blank -%}
+                  {{- card_file | image_url: width: 800 | image_tag: loading: 'lazy', alt: event.title.value, class: 'boxx-events__card-img' -}}
+                {%- else -%}
+                  {{- card_img | image_url: width: 800 | image_tag: loading: 'lazy', alt: event.title.value, class: 'boxx-events__card-img' -}}
+                {%- endif -%}
+              {%- else -%}
+                <div class="boxx-events__card-image-placeholder">
+                  <span class="boxx-events__card-image-placeholder-sub">Date TBA</span>
+                </div>
+              {%- endif -%}
+              <span class="boxx-events__card-badge boxx-events__card-badge--tba">TBA</span>
+            </div>
+            <div class="boxx-events__card-body">
+              <h3 class="boxx-events__card-name">{{ event.title.value }}</h3>
+              {%- if event.type.value != blank -%}
+                <p class="boxx-events__card-type">
+                  {{ event.type.value }}
+                  {%- if event.is_recurring.value -%} &mdash; Recurring series{%- endif -%}
+                </p>
+              {%- endif -%}
+              {%- if event.description.value != blank -%}
+                <div class="boxx-events__card-desc">{{ event.description.value | metafield_tag }}</div>
+              {%- endif -%}
+              <div class="boxx-events__card-footer">
+                <span class="boxx-events__card-location">Boxx, LA</span>
+              </div>
+              {%- if event.klaviyo_list_id.value != blank -%}
+                <div class="boxx-events__waitlist"
+                     data-klaviyo-list="{{ event.klaviyo_list_id.value }}"
+                     data-notify-type="tba">
+                  <input class="boxx-events__waitlist-input" type="email" placeholder="Notify me when confirmed" />
+                  <button class="boxx-events__waitlist-btn" onclick="boxxWaitlistSubmit(this)">Notify me</button>
+                </div>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="boxx-events__empty">
+        <p class="boxx-events__empty-title">Nothing in the pipeline yet</p>
+        <p class="boxx-events__empty-text">Check back soon.</p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<!-- PANEL: PAST -->
+<div class="boxx-events__panel" id="panel-past" role="tabpanel" aria-labelledby="tab-past" aria-hidden="true">
+  <div class="boxx-events__container">
+    <div class="boxx-events__panel-header">
+      <h2 class="boxx-events__panel-title">Past Events</h2>
+      <span class="boxx-events__panel-subtitle">{{ past_count }} event{{ past_count | pluralize: '', 's' }}</span>
+    </div>
+
+    {%- if past_count > 0 -%}
+      <div class="boxx-events__grid">
+        {%- assign past_sorted = all_events | sort: 'fields.date.value' | reverse -%}
+        {%- for event in past_sorted -%}
+          {%- assign e_date = event.date.value -%}
+          {%- if e_date == blank -%}{%- continue -%}{%- endif -%}
+          {%- assign e_ts = e_date | date: '%s' | plus: 0 -%}
+          {%- if e_ts >= now_ts -%}{%- continue -%}{%- endif -%}
+
+          <article class="boxx-events__card boxx-events__card--past boxx-events__animate">
+            <div class="boxx-events__card-image">
+              {%- assign card_img = event.photo.value -%}
+              {%- if card_img != blank -%}
+                {%- assign card_img_handle = card_img | remove: 'files/' -%}
+                {%- assign card_file = files[card_img_handle] -%}
+                {%- if card_file != blank -%}
+                  {{- card_file | image_url: width: 800 | image_tag: loading: 'lazy', alt: event.title.value, class: 'boxx-events__card-img' -}}
+                {%- else -%}
+                  {{- card_img | image_url: width: 800 | image_tag: loading: 'lazy', alt: event.title.value, class: 'boxx-events__card-img' -}}
+                {%- endif -%}
+              {%- else -%}
+                <div class="boxx-events__card-image-placeholder">Event photo</div>
+              {%- endif -%}
+              <span class="boxx-events__card-badge boxx-events__card-badge--past">Past</span>
+            </div>
+            <div class="boxx-events__card-body">
+              <div class="boxx-events__card-date-row">
+                <span class="boxx-events__card-date">{{ e_date | date: '%b %-d, %Y &middot; %-I:%M %p' }}</span>
+                {%- if event.pricing.value != blank -%}
+                  <span class="boxx-events__card-price">${{ event.pricing.value | plus: 0 | round }}</span>
+                {%- else -%}
+                  <span class="boxx-events__card-price">Free</span>
+                {%- endif -%}
+              </div>
+              <h3 class="boxx-events__card-name">{{ event.title.value }}</h3>
+              {%- if event.type.value != blank -%}
+                <p class="boxx-events__card-type">{{ event.type.value }}</p>
+              {%- endif -%}
+              {%- if event.description.value != blank -%}
+                <div class="boxx-events__card-desc">{{ event.description.value | metafield_tag }}</div>
+              {%- endif -%}
+              <div class="boxx-events__card-footer">
+                <span class="boxx-events__card-location">Boxx, LA</span>
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="boxx-events__empty">
+        <p class="boxx-events__empty-title">No past events yet</p>
+        <p class="boxx-events__empty-text">Your first event will appear here once it passes.</p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  // Tab switching — also updates URL param for deep linking
+  function boxxSwitchTab(id) {
+    document.querySelectorAll('.boxx-events__tab').forEach(function(t) {
+      t.setAttribute('aria-selected', t.id === 'tab-' + id ? 'true' : 'false');
+    });
+    document.querySelectorAll('.boxx-events__panel').forEach(function(p) {
+      p.setAttribute('aria-hidden', p.id === 'panel-' + id ? 'false' : 'true');
+    });
+    var url = new URL(window.location);
+    url.searchParams.set('tab', id);
+    window.history.replaceState({}, '', url);
+  }
+
+  // Restore tab from URL on load
+  document.addEventListener('DOMContentLoaded', function() {
+    var params = new URLSearchParams(window.location.search);
+    var tab = params.get('tab');
+    if (tab && ['upcoming', 'horizon', 'past'].includes(tab)) {
+      boxxSwitchTab(tab);
+    }
+
+    // IntersectionObserver for scroll animations
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.boxx-events__animate').forEach(function(el) {
+      observer.observe(el);
+    });
+  });
+
+  // Klaviyo waitlist submission
+  function boxxWaitlistSubmit(btn) {
+    var form = btn.closest('.boxx-events__waitlist');
+    var input = form.querySelector('.boxx-events__waitlist-input');
+    var email = input.value.trim();
+    var listId = form.dataset.klaviyoList;
+    var notifyType = form.dataset.notifyType;
+    if (!email || !listId) return;
+
+    var publicKey = {{ settings.klaviyo_public_key | json }};
+
+    fetch('https://a.klaviyo.com/api/v2/list/' + listId + '/subscribe?api_key=' + publicKey, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        profiles: [{ email: email, notify_type: notifyType }]
+      })
+    })
+    .then(function() {
+      btn.textContent = 'Done';
+      btn.disabled = true;
+      input.value = '';
+      input.placeholder = 'You\'re on the list';
+    })
+    .catch(function() {
+      btn.textContent = 'Try again';
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Events Page",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Public Cuppings"
+    },
+    {
+      "type": "text",
+      "id": "cupping_day",
+      "label": "Day of week",
+      "placeholder": "Tuesday"
+    },
+    {
+      "type": "text",
+      "id": "cupping_schedule_note",
+      "label": "Schedule note",
+      "placeholder": "Starting March 31, 2026"
+    },
+    {
+      "type": "text",
+      "id": "cupping_time",
+      "label": "Time",
+      "placeholder": "10:00 AM — 12:00 PM"
+    },
+    {
+      "type": "textarea",
+      "id": "cupping_description",
+      "label": "Description"
+    },
+    {
+      "type": "number",
+      "id": "cupping_price",
+      "label": "Price per person ($)"
+    },
+    {
+      "type": "number",
+      "id": "cupping_seats",
+      "label": "Seats remaining"
+    },
+    {
+      "type": "number",
+      "id": "cupping_total_seats",
+      "label": "Total seats"
+    },
+    {
+      "type": "url",
+      "id": "cupping_shop_url",
+      "label": "Shop reservation URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Events Page"
+    }
+  ]
+}
+{% endschema %}

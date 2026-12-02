@@ -1,0 +1,920 @@
+{%- style -%}
+  /* ── Consulting Page ── */
+  .boxx-consulting {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #1A1916;
+    background: #F5EFE3;
+  }
+
+  /* ── HERO ── */
+  .boxx-con__hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: calc(100vh - 60px);
+    max-height: 800px;
+  }
+  .boxx-con__hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px 56px 48px 56px;
+    border-right: 1px solid #DDD6CC;
+  }
+  .boxx-con__eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #6B6E4A;
+    margin-bottom: 16px;
+  }
+  .boxx-con__headline {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 44px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: #1A1916;
+    margin-bottom: 24px;
+  }
+  .boxx-con__hero-body {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: #3D3A34;
+    max-width: 420px;
+    margin-bottom: 36px;
+  }
+  .boxx-con__cta {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #F5EFE3;
+    background: #1A1916;
+    padding: 14px 32px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+    align-self: flex-start;
+  }
+  .boxx-con__cta:hover { background: #3D3A34; }
+  .boxx-con__hero-right {
+    position: relative;
+    overflow: hidden;
+    background: #DDD6CC;
+  }
+  .boxx-con__hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ── SHARED ── */
+  .boxx-con__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 56px;
+  }
+  .boxx-con__divider {
+    border: none;
+    border-top: 1px solid #DDD6CC;
+    margin: 0 56px;
+  }
+  .boxx-con__section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #7A7268;
+  }
+  .boxx-con__section-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: #1A1916;
+    line-height: 1.15;
+  }
+
+  /* ── PHASES ── */
+  .boxx-con__phases {
+    padding: 80px 0;
+  }
+  .boxx-con__phases-header {
+    display: flex;
+    align-items: baseline;
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+  .boxx-con__phases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #DDD6CC;
+    border: 1px solid #DDD6CC;
+  }
+  .boxx-con__phase-card {
+    background: #F5EFE3;
+    display: flex;
+    flex-direction: column;
+  }
+  .boxx-con__phase-card.is-open {
+    background: #F5EFE3;
+  }
+  .boxx-con__phase-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 32px 32px 28px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+  }
+  .boxx-con__phase-trigger:hover { background: rgba(0,0,0,0.02); }
+  .boxx-con__phase-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #7A7268;
+  }
+  .boxx-con__phase-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: #1A1916;
+    line-height: 1.2;
+    margin: 0;
+    padding-right: 24px;
+  }
+  .boxx-con__phase-icon {
+    position: absolute;
+    top: 32px;
+    right: 32px;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .boxx-con__phase-icon::before,
+  .boxx-con__phase-icon::after {
+    content: '';
+    position: absolute;
+    background: #B8AFA3;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+  .boxx-con__phase-icon::before { width: 12px; height: 1px; }
+  .boxx-con__phase-icon::after  { width: 1px; height: 12px; }
+  .boxx-con__phase-card.is-open .boxx-con__phase-icon::after { transform: rotate(90deg); opacity: 0; }
+  .boxx-con__phase-body {
+    padding: 0 32px 32px;
+    overflow: hidden;
+  }
+  .boxx-con__phase-body[hidden] { display: none; }
+  .boxx-con__phase-tag {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #6B6E4A;
+    border: 1px solid #6B6E4A;
+    padding: 4px 10px;
+  }
+  .boxx-con__phase-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .boxx-con__phase-items li {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 300;
+    color: #3D3A34;
+    line-height: 1.6;
+  }
+
+  /* ── CLIENTS ── */
+  .boxx-con__clients {
+    padding: 80px 0;
+  }
+  .boxx-con__clients-header {
+    display: flex;
+    align-items: baseline;
+    gap: 32px;
+    margin-bottom: 56px;
+  }
+  .boxx-con__logos-row {
+    display: flex;
+    align-items: center;
+    border: 1px solid #DDD6CC;
+  }
+  .boxx-con__logo-slot {
+    flex: 1;
+    padding: 40px 24px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    border-right: 1px solid #DDD6CC;
+    min-height: 120px;
+    transition: background 0.2s ease;
+  }
+  .boxx-con__logo-slot:last-child { border-right: none; }
+  .boxx-con__logo-slot:hover { background: #EDE8DF; }
+  .boxx-con__logo-slot img {
+    max-width: 120px;
+    max-height: 48px;
+    object-fit: contain;
+    filter: grayscale(1) opacity(0.5);
+    transition: filter 0.2s ease;
+  }
+  .boxx-con__logo-slot:hover img { filter: grayscale(1) opacity(0.8); }
+  .boxx-con__logo-placeholder {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #B8AFA3;
+  }
+  .boxx-con__client-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7A7268;
+    text-align: center;
+    margin: 0;
+  }
+  .boxx-con__client-link {
+    color: #7A7268;
+    text-decoration: none;
+    border-bottom: 1px solid #B8AFA3;
+    padding-bottom: 1px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .boxx-con__client-link:hover {
+    color: #1A1916;
+    border-color: #1A1916;
+  }
+
+
+  .boxx-con__form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .boxx-con__form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .boxx-con__form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .boxx-con__form-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(245,239,227,0.4);
+  }
+  .boxx-con__form-input,
+  .boxx-con__form-select,
+  .boxx-con__form-textarea {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 300;
+    color: #F5EFE3;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(184,175,163,0.3);
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color 0.15s ease;
+    width: 100%;
+    border-radius: 0;
+    appearance: none;
+  }
+  .boxx-con__form-input:focus,
+  .boxx-con__form-textarea:focus { border-color: rgba(245,239,227,0.6); }
+  .boxx-con__form-input::placeholder,
+  .boxx-con__form-textarea::placeholder { color: rgba(245,239,227,0.2); }
+  .boxx-con__form-textarea { resize: vertical; min-height: 120px; line-height: 1.7; }
+  .boxx-con__checkboxes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .boxx-con__checkbox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .boxx-con__checkbox input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    accent-color: #F5EFE3;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .boxx-con__checkbox span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(245,239,227,0.7);
+  }
+  .boxx-con__form-submit {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #1A1916;
+    background: #F5EFE3;
+    border: none;
+    padding: 14px 32px;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: background 0.2s ease;
+  }
+  .boxx-con__form-submit:hover { background: #DDD6CC; }
+
+  /* ── INQUIRY FORM ── */
+  .boxx-con__inquiry {
+    padding: 80px 0;
+    background: #1A1916;
+  }
+  .boxx-con__inquiry .boxx-con__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .boxx-con__inq-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(245,239,227,0.4);
+    margin-bottom: 16px;
+  }
+  .boxx-con__inq-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: #F5EFE3;
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+  .boxx-con__inq-body {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: rgba(245,239,227,0.55);
+  }
+  .boxx-con__form-success {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: #F5EFE3;
+    line-height: 1.85;
+    padding: 32px 0;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 989px) {
+    .boxx-con__hero { grid-template-columns: 1fr; min-height: auto; }
+    .boxx-con__hero-right { height: 60vw; }
+    .boxx-con__hero-left { padding: 48px 24px; }
+    .boxx-con__headline { font-size: 36px; }
+    .boxx-con__inner { padding: 0 24px; }
+    .boxx-con__divider { margin: 0 24px; }
+    .boxx-con__phases-grid { grid-template-columns: 1fr; }
+    .boxx-con__logos-row { flex-wrap: wrap; }
+    .boxx-con__logo-slot { flex: 0 0 50%; border-bottom: 1px solid #DDD6CC; }
+    .boxx-con__form-row { grid-template-columns: 1fr; }
+    .boxx-con__inquiry .boxx-con__inner { grid-template-columns: 1fr; gap: 48px; }
+  }
+
+  /* ── ANIMATE ── */
+  .boxx-con__animate {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .boxx-con__animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign hero_image = section.settings.hero_image
+  assign hero_headline = section.settings.hero_headline | default: 'Built from experience, offered with intention.'
+  assign hero_body = section.settings.hero_body | default: 'Having built a brand from scratch — operating across two continents — we know the challenges that arise firsthand. From sourcing the finest green coffee to designing spaces that serve well, we help you offer your customers a better coffee experience.'
+  assign inq_title = section.settings.inquiry_title | default: "Let's talk about your project."
+  assign inq_body = section.settings.inquiry_body | default: "Tell us where you are and where you want to go. We'll be in touch within two business days to set up a discovery call."
+-%}
+
+<div class="boxx-consulting">
+
+  {%- comment -%} HERO {%- endcomment -%}
+  <div class="boxx-con__hero">
+    <div class="boxx-con__hero-left">
+      <p class="boxx-con__eyebrow">Consulting</p>
+      <h1 class="boxx-con__headline">{{ hero_headline }}</h1>
+      <p class="boxx-con__hero-body">{{ hero_body }}</p>
+      <a href="#boxx-con-inquiry" class="boxx-con__cta">Let's Work Together</a>
+    </div>
+    <div class="boxx-con__hero-right">
+      {%- if hero_image != blank -%}
+        <img class="boxx-con__hero-img"
+          src="{{ hero_image | image_url: width: 1400 }}"
+          alt="{{ hero_image.alt | default: 'Boxx Coffee Consulting' | escape }}"
+          width="1400"
+          height="1400">
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag: 'boxx-con__hero-img' }}
+      {%- endif -%}
+    </div>
+  </div>
+
+  <hr class="boxx-con__divider">
+
+  {%- comment -%} PHASES GRID {%- endcomment -%}
+  <div class="boxx-con__inner boxx-con__animate" id="boxx-con-phases">
+    <div class="boxx-con__phases">
+      <div class="boxx-con__phases-header">
+        <span class="boxx-con__section-label">The process</span>
+      </div>
+      <div class="boxx-con__phases-grid">
+
+        <div class="boxx-con__phase-card" data-phase="1">
+          <button class="boxx-con__phase-trigger" aria-expanded="false" aria-controls="phase-body-1">
+            <span class="boxx-con__phase-num">Phase 01</span>
+            <h3 class="boxx-con__phase-title">Pre-Planning</h3>
+            <span class="boxx-con__phase-icon"></span>
+          </button>
+          <div class="boxx-con__phase-body" id="phase-body-1" hidden>
+            <ul class="boxx-con__phase-items">
+              <li>Initial client meeting — vision, goals, and budget</li>
+              <li>Concept development and branding direction</li>
+              <li>Building the full coffee program (drinks, recipes, ingredients)</li>
+              <li>Market research and feasibility analysis</li>
+              <li>Location scouting and evaluation</li>
+              <li>Legal team introduction and lease guidance (optional)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="boxx-con__phase-card" data-phase="2">
+          <button class="boxx-con__phase-trigger" aria-expanded="false" aria-controls="phase-body-2">
+            <span class="boxx-con__phase-num">Phase 02</span>
+            <h3 class="boxx-con__phase-title">Design</h3>
+            <span class="boxx-con__phase-icon"></span>
+          </button>
+          <div class="boxx-con__phase-body" id="phase-body-2" hidden>
+            <ul class="boxx-con__phase-items">
+              <li>Architectural and interior design consultation</li>
+              <li>Aesthetics and functionality balance</li>
+              <li>Coffee equipment selection and vendor negotiation</li>
+              <li>Bar workflow design for maximum efficiency</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="boxx-con__phase-card" data-phase="3">
+          <button class="boxx-con__phase-trigger" aria-expanded="false" aria-controls="phase-body-3">
+            <span class="boxx-con__phase-num">Phase 03</span>
+            <h3 class="boxx-con__phase-title">Planning &amp; Development</h3>
+            <span class="boxx-con__phase-icon"></span>
+          </button>
+          <div class="boxx-con__phase-body" id="phase-body-3" hidden>
+            <ul class="boxx-con__phase-items">
+              <li>Detailed business plan and financial projections</li>
+              <li>Budget establishment for the full project</li>
+              <li>Permit and license assistance via partner network</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="boxx-con__phase-card" data-phase="4">
+          <button class="boxx-con__phase-trigger" aria-expanded="false" aria-controls="phase-body-4">
+            <span class="boxx-con__phase-num">Phase 04</span>
+            <h3 class="boxx-con__phase-title">Build</h3>
+            <span class="boxx-con__phase-icon"></span>
+          </button>
+          <div class="boxx-con__phase-body" id="phase-body-4" hidden>
+            <ul class="boxx-con__phase-items">
+              <li>Coffee bar construction oversight</li>
+              <li>Full-build oversight available with Boxx-recommended partners</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="boxx-con__phase-card" data-phase="5">
+          <button class="boxx-con__phase-trigger" aria-expanded="false" aria-controls="phase-body-5">
+            <span class="boxx-con__phase-num">Phase 05</span>
+            <h3 class="boxx-con__phase-title">Pre-Opening</h3>
+            <span class="boxx-con__phase-icon"></span>
+          </button>
+          <div class="boxx-con__phase-body" id="phase-body-5" hidden>
+            <ul class="boxx-con__phase-items">
+              <li>Management training — pricing, sales tracking, cost analysis</li>
+              <li>Daily, weekly, and monthly manager responsibilities</li>
+              <li>Comprehensive staff training for owner and opening team</li>
+              <li>Customized training programs for consistent, high-quality service</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="boxx-con__phase-card" data-phase="6">
+          <button class="boxx-con__phase-trigger" aria-expanded="false" aria-controls="phase-body-6">
+            <span class="boxx-con__phase-num">Phase 06</span>
+            <h3 class="boxx-con__phase-title">Post-Opening Support</h3>
+            <span class="boxx-con__phase-icon"></span>
+          </button>
+          <div class="boxx-con__phase-body" id="phase-body-6" hidden>
+            <span class="boxx-con__phase-tag">Included</span>
+            <ul class="boxx-con__phase-items">
+              <li>Available to address questions and provide ongoing assistance</li>
+              <li>Up to three staff training sessions per year, free of charge</li>
+              <li>Network and resources to help overcome challenges</li>
+              <li>Additional training sessions available beyond the three-per-year limit</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <hr class="boxx-con__divider">
+
+  {%- comment -%} CLIENTS {%- endcomment -%}
+  <div class="boxx-con__inner boxx-con__animate">
+    <div class="boxx-con__clients">
+      <div class="boxx-con__clients-header">
+        <span class="boxx-con__section-label">Past work</span>
+        <h2 class="boxx-con__section-title">Clients &amp; Partners</h2>
+      </div>
+      <div class="boxx-con__logos-row">
+        {%- for i in (1..5) -%}
+          {%- assign logo_setting  = 'client_logo_'  | append: i -%}
+          {%- assign name_setting  = 'client_name_'  | append: i -%}
+          {%- assign url_setting   = 'client_url_'   | append: i -%}
+          {%- assign logo_img  = section.settings[logo_setting] -%}
+          {%- assign client_name = section.settings[name_setting] -%}
+          {%- assign client_url  = section.settings[url_setting] -%}
+          <div class="boxx-con__logo-slot">
+            {%- if logo_img != blank -%}
+              <img src="{{ logo_img | image_url: width: 240 }}"
+                alt="{{ logo_img.alt | default: client_name | default: 'Client logo' | escape }}"
+                width="120"
+                height="48">
+            {%- else -%}
+              <span class="boxx-con__logo-placeholder">Logo {{ i }}</span>
+            {%- endif -%}
+            {%- if client_name != blank -%}
+              <p class="boxx-con__client-name">
+                {%- if client_url != blank -%}
+                  <a href="{{ client_url }}" class="boxx-con__client-link" target="_blank" rel="noopener">{{ client_name }}</a>
+                {%- else -%}
+                  {{ client_name }}
+                {%- endif -%}
+              </p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+
+  <hr class="boxx-con__divider">
+
+  {%- comment -%} INQUIRY FORM {%- endcomment -%}
+  <div class="boxx-con__inquiry" id="boxx-con-inquiry">
+    <div class="boxx-con__inner boxx-con__animate">
+      <div class="boxx-con__inq-left">
+        <p class="boxx-con__inq-eyebrow">Get in touch</p>
+        <h2 class="boxx-con__inq-title">{{ inq_title }}</h2>
+        <p class="boxx-con__inq-body">{{ inq_body }}</p>
+      </div>
+      <div class="boxx-con__form" id="boxx-con-form">
+        <div id="boxx-con-success" class="boxx-con__form-success" style="display:none;">Thank you. We’ll be in touch within two business days.</div>
+        <div id="boxx-con-fields">
+          <div class="boxx-con__form-row">
+            <div class="boxx-con__form-group">
+              <label class="boxx-con__form-label" for="ContactFirstName">First Name</label>
+              <input type="text" id="ContactFirstName" class="boxx-con__form-input" placeholder="Jane" autocomplete="given-name">
+            </div>
+            <div class="boxx-con__form-group">
+              <label class="boxx-con__form-label" for="ContactLastName">Last Name</label>
+              <input type="text" id="ContactLastName" class="boxx-con__form-input" placeholder="Smith" autocomplete="family-name">
+            </div>
+          </div>
+          <div class="boxx-con__form-group">
+            <label class="boxx-con__form-label" for="ContactEmail">Email</label>
+            <input type="email" id="ContactEmail" class="boxx-con__form-input" placeholder="jane@yourcafe.com" autocomplete="email">
+          </div>
+          <div class="boxx-con__form-group">
+            <label class="boxx-con__form-label" for="ContactBusiness">Business Name</label>
+            <input type="text" id="ContactBusiness" class="boxx-con__form-input" placeholder="Your café or company">
+          </div>
+          <div class="boxx-con__form-group">
+            <label class="boxx-con__form-label">Services of Interest</label>
+            <div class="boxx-con__checkboxes">
+              <label class="boxx-con__checkbox"><input type="checkbox" value="Pre-Planning"><span>Pre-Planning</span></label>
+              <label class="boxx-con__checkbox"><input type="checkbox" value="Design"><span>Design</span></label>
+              <label class="boxx-con__checkbox"><input type="checkbox" value="Planning & Development"><span>Planning &amp; Development</span></label>
+              <label class="boxx-con__checkbox"><input type="checkbox" value="Build"><span>Build</span></label>
+              <label class="boxx-con__checkbox"><input type="checkbox" value="Pre-Opening"><span>Pre-Opening</span></label>
+              <label class="boxx-con__checkbox"><input type="checkbox" value="Post-Opening Support"><span>Post-Opening Support</span></label>
+            </div>
+          </div>
+          <div class="boxx-con__form-group">
+            <label class="boxx-con__form-label" for="ContactMessage">Tell us about your project</label>
+            <textarea id="ContactMessage" class="boxx-con__form-textarea" placeholder="Where are you in the process? What are you hoping to achieve?"></textarea>
+          </div>
+          <p id="boxx-con-error" style="display:none;font-size:11px;color:#c0392b;margin-bottom:12px;">Please fill in your name and a valid email address.</p>
+          <button class="boxx-con__form-submit" id="boxx-con-submit"
+            data-public-key="{{ settings.klaviyo_public_key }}"
+            data-list-id="{{ section.settings.consulting_klaviyo_list_id }}">
+            Send Inquiry
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  (function() {
+    // Phase expand/collapse
+    document.querySelectorAll('.boxx-con__phase-trigger').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var card = btn.closest('.boxx-con__phase-card');
+        var body = document.getElementById(btn.getAttribute('aria-controls'));
+        var isOpen = card.classList.contains('is-open');
+        if (isOpen) {
+          card.classList.remove('is-open');
+          btn.setAttribute('aria-expanded', 'false');
+          body.hidden = true;
+        } else {
+          card.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+          body.hidden = false;
+        }
+      });
+    });
+
+    // Scroll animate
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.boxx-con__animate').forEach(function(el) {
+      observer.observe(el);
+    });
+
+    // Consulting form — Klaviyo submission
+    var submitBtn = document.getElementById('boxx-con-submit');
+    if (submitBtn) {
+      submitBtn.addEventListener('click', function() {
+        var email    = document.getElementById('ContactEmail').value.trim();
+        var first    = document.getElementById('ContactFirstName').value.trim();
+        var last     = document.getElementById('ContactLastName').value.trim();
+        var business = document.getElementById('ContactBusiness').value.trim();
+        var message  = document.getElementById('ContactMessage').value.trim();
+        var errorEl  = document.getElementById('boxx-con-error');
+        var successEl = document.getElementById('boxx-con-success');
+        var fieldsEl  = document.getElementById('boxx-con-fields');
+        var publicKey = submitBtn.dataset.publicKey;
+        var listId    = submitBtn.dataset.listId;
+        var services  = [];
+
+        document.querySelectorAll('#boxx-con-form input[type="checkbox"]:checked').forEach(function(cb) {
+          services.push(cb.value);
+        });
+
+        if (!email || !first) {
+          errorEl.style.display = 'block';
+          return;
+        }
+        errorEl.style.display = 'none';
+        submitBtn.textContent = 'Sending...';
+        submitBtn.disabled = true;
+
+        fetch('https://a.klaviyo.com/api/profile-subscription-bulk-create-jobs/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'revision': '2024-02-15',
+            'Authorization': 'Klaviyo-API-Key ' + publicKey
+          },
+          body: JSON.stringify({
+            data: {
+              type: 'profile-subscription-bulk-create-job',
+              attributes: {
+                profiles: {
+                  data: [{
+                    type: 'profile',
+                    attributes: {
+                      email: email,
+                      first_name: first,
+                      last_name: last,
+                      properties: {
+                        business_name: business,
+                        services: services.join(', '),
+                        message: message,
+                        source: 'Consulting Inquiry Form'
+                      }
+                    }
+                  }]
+                }
+              },
+              relationships: {
+                list: {
+                  data: { type: 'list', id: listId }
+                }
+              }
+            }
+          })
+        })
+        .then(function() {
+          fieldsEl.style.display = 'none';
+          successEl.style.display = 'block';
+        })
+        .catch(function() {
+          submitBtn.textContent = 'Send Inquiry';
+          submitBtn.disabled = false;
+          errorEl.textContent = 'Something went wrong. Please try again.';
+          errorEl.style.display = 'block';
+        });
+      });
+    }
+
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Boxx Consulting",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "text",
+      "id": "hero_headline",
+      "label": "Headline",
+      "default": "Built from experience, offered with intention."
+    },
+    {
+      "type": "textarea",
+      "id": "hero_body",
+      "label": "Body text",
+      "default": "Having built a brand from scratch — operating across two continents — we know the challenges that arise firsthand. From sourcing the finest green coffee to designing spaces that serve well, we help you offer your customers a better coffee experience."
+    },
+    {
+      "type": "header",
+      "content": "Inquiry Form"
+    },
+    {
+      "type": "text",
+      "id": "inquiry_title",
+      "label": "Form title",
+      "default": "Let's talk about your project."
+    },
+    {
+      "type": "textarea",
+      "id": "inquiry_body",
+      "label": "Form body text",
+      "default": "Tell us where you are and where you want to go. We'll be in touch within two business days to set up a discovery call."
+    },
+    {
+      "type": "header",
+      "content": "Client Logos"
+    },
+    {
+      "type": "image_picker",
+      "id": "client_logo_1",
+      "label": "Client logo 1"
+    },
+    {
+      "type": "text",
+      "id": "client_name_1",
+      "label": "Client 1 name"
+    },
+    {
+      "type": "url",
+      "id": "client_url_1",
+      "label": "Client 1 link"
+    },
+    {
+      "type": "image_picker",
+      "id": "client_logo_2",
+      "label": "Client logo 2"
+    },
+    {
+      "type": "text",
+      "id": "client_name_2",
+      "label": "Client 2 name"
+    },
+    {
+      "type": "url",
+      "id": "client_url_2",
+      "label": "Client 2 link"
+    },
+    {
+      "type": "image_picker",
+      "id": "client_logo_3",
+      "label": "Client logo 3"
+    },
+    {
+      "type": "text",
+      "id": "client_name_3",
+      "label": "Client 3 name"
+    },
+    {
+      "type": "url",
+      "id": "client_url_3",
+      "label": "Client 3 link"
+    },
+    {
+      "type": "image_picker",
+      "id": "client_logo_4",
+      "label": "Client logo 4"
+    },
+    {
+      "type": "text",
+      "id": "client_name_4",
+      "label": "Client 4 name"
+    },
+    {
+      "type": "url",
+      "id": "client_url_4",
+      "label": "Client 4 link"
+    },
+    {
+      "type": "image_picker",
+      "id": "client_logo_5",
+      "label": "Client logo 5"
+    },
+    {
+      "type": "text",
+      "id": "client_name_5",
+      "label": "Client 5 name"
+    },
+    {
+      "type": "url",
+      "id": "client_url_5",
+      "label": "Client 5 link"
+    },
+    {
+      "type": "text",
+      "id": "consulting_klaviyo_list_id",
+      "label": "Klaviyo list ID (Consulting Enquiries)",
+      "default": "TN8eFK"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Boxx Consulting"
+    }
+  ]
+}
+{% endschema %}

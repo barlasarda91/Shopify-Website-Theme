@@ -1,0 +1,824 @@
+
+
+{%- style -%}
+  .boxx-ws { background: #F5EFE3; color: #1A1916; }
+  .boxx-ws__inner { max-width: 1280px; margin: 0 auto; padding: 0 56px; }
+  .boxx-ws__divider { border: none; border-top: 1px solid #DDD6CC; margin: 0; }
+  .boxx-ws__section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; font-weight: 400; letter-spacing: 0.22em;
+    text-transform: uppercase; color: #7A7268; white-space: nowrap;
+  }
+  .boxx-ws__animate { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .boxx-ws__animate.visible { opacity: 1; transform: translateY(0); }
+
+  /* HERO */
+  .boxx-ws__hero { display: grid; grid-template-columns: 1fr 1fr; height: calc(100vh - 60px); max-height: 800px; }
+  .boxx-ws__hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 48px 56px; border-right: 1px solid #DDD6CC;
+  }
+  .boxx-ws__eyebrow {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 400;
+    letter-spacing: 0.22em; text-transform: uppercase; color: #6B6E4A; margin-bottom: 16px;
+  }
+  .boxx-ws__headline {
+    font-family: 'Libre Baskerville', serif; font-size: 44px; font-weight: 400;
+    line-height: 1.1; letter-spacing: -0.01em; color: #1A1916; margin-bottom: 24px;
+  }
+  .boxx-ws__hero-body {
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 300;
+    line-height: 1.85; color: #3D3A34; max-width: 420px; margin-bottom: 36px;
+  }
+  .boxx-ws__cta {
+    display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase;
+    color: #F5EFE3; background: #1A1916; padding: 14px 32px;
+    text-decoration: none; transition: background 0.2s ease; align-self: flex-start;
+  }
+  .boxx-ws__cta:hover { background: #3D3A34; }
+  .boxx-ws__hero-right { position: relative; overflow: hidden; background: #DDD6CC; }
+  .boxx-ws__hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* OFFER */
+  .boxx-ws__offer { padding: 80px 0; }
+  .boxx-ws__offer-header { display: flex; align-items: baseline; gap: 32px; margin-bottom: 0; }
+  .boxx-ws__offer-row {
+    display: grid; grid-template-columns: 280px 1fr; gap: 64px;
+    padding: 48px 0; border-top: 1px solid #DDD6CC; align-items: start;
+  }
+  .boxx-ws__offer-row:last-child { border-bottom: 1px solid #DDD6CC; }
+  .boxx-ws__offer-num {
+    display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase;
+    color: #7A7268; margin-bottom: 12px;
+  }
+  .boxx-ws__offer-title {
+    font-family: 'Libre Baskerville', serif; font-size: 24px; font-weight: 400;
+    color: #1A1916; line-height: 1.2; margin: 0;
+  }
+  .boxx-ws__offer-body {
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 300;
+    color: #3D3A34; line-height: 1.85; padding-top: 4px; max-width: 600px;
+  }
+
+  /* PARTNERS MAP */
+  .boxx-ws__partners { background: #F5EFE3; }
+  .boxx-ws__partners-header {
+    max-width: 1280px; margin: 0 auto; padding: 48px 56px 32px;
+    display: flex; align-items: baseline; gap: 32px;
+    border-top: 1px solid #DDD6CC; border-bottom: 1px solid #DDD6CC;
+  }
+  .boxx-ws__partners-title {
+    font-family: 'Libre Baskerville', serif; font-size: 32px; font-weight: 400; color: #1A1916;
+  }
+  .boxx-ws__map-body {
+    display: flex; height: 620px; max-width: 1280px; margin: 0 auto;
+  }
+
+  /* Sidebar */
+  .boxx-ws__map-sidebar {
+    width: 320px; flex-shrink: 0; border-right: 1px solid #DDD6CC;
+    display: flex; flex-direction: column; background: #F5EFE3;
+  }
+  .boxx-ws__map-filters {
+    padding: 14px 20px; border-bottom: 1px solid #DDD6CC;
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .boxx-ws__map-fbtn {
+    font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 400;
+    letter-spacing: 0.18em; text-transform: uppercase; padding: 4px 10px;
+    border: 1px solid #B8AFA3; background: transparent; color: #7A7268;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .boxx-ws__map-fbtn:hover { border-color: #3D3A34; color: #3D3A34; }
+  .boxx-ws__map-fbtn.active { background: #1A1916; color: #F5EFE3; border-color: #1A1916; }
+  .boxx-ws__map-list {
+    overflow-y: auto; flex: 1;
+    scrollbar-width: thin; scrollbar-color: #DDD6CC transparent;
+  }
+  .boxx-ws__map-list::-webkit-scrollbar { width: 4px; }
+  .boxx-ws__map-list::-webkit-scrollbar-thumb { background: #DDD6CC; }
+
+  /* List items */
+  .boxx-ws__map-item {
+    padding: 14px 20px; border-bottom: 1px solid #DDD6CC;
+    cursor: pointer; transition: background 0.15s ease;
+  }
+  .boxx-ws__map-item:hover { background: #EDE7D8; }
+  .boxx-ws__map-item.active { background: #1A1916; }
+  .boxx-ws__map-item.active .boxx-ws__map-iname { color: #F5EFE3; }
+  .boxx-ws__map-item.active .boxx-ws__map-iloc  { color: #B8AFA3; }
+  .boxx-ws__map-item.active .boxx-ws__map-itag  { background: #2E3022; border-color: #4A4D34; color: #9B9E7A; }
+  .boxx-ws__map-item.no-pin { cursor: pointer; }
+  .boxx-ws__map-iname {
+    font-family: 'Libre Baskerville', serif; font-size: 13px; font-weight: 400;
+    color: #1A1916; margin-bottom: 4px;
+  }
+  .boxx-ws__map-iloc { font-size: 11px; color: #7A7268; margin-bottom: 8px; }
+  .boxx-ws__map-itag {
+    display: inline-block; font-size: 9px; font-weight: 400; letter-spacing: 0.16em;
+    text-transform: uppercase; color: #4A4D34; border: 1px solid #B8B9A0;
+    background: #E2E4D6; padding: 3px 8px;
+  }
+  .boxx-ws__map-idetail { display: none; padding-top: 12px; }
+  .boxx-ws__map-item.active .boxx-ws__map-idetail { display: block; }
+  .boxx-ws__map-iaddr { font-size: 11px; color: rgba(184,175,163,0.85); line-height: 1.6; margin-bottom: 10px; }
+  .boxx-ws__map-ibtns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .boxx-ws__map-ibtns a {
+    font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 400;
+    letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 12px;
+    border: 1px solid rgba(255,255,255,0.2); color: #F5EFE3; text-decoration: none;
+    background: rgba(245,239,227,0.08); transition: all 0.15s ease; display: inline-block;
+  }
+  .boxx-ws__map-ibtns a:hover { background: rgba(245,239,227,0.2); }
+  .boxx-ws__map-inote { font-size: 10px; color: #7A7268; letter-spacing: 0.08em; font-style: italic; margin-top: 4px; }
+
+  /* Map container */
+  .boxx-ws__map-canvas { flex: 1; position: relative; }
+  #boxx-ws-map { width: 100%; height: 100%; }
+  .boxx-ws__map-count {
+    position: absolute; bottom: 16px; right: 16px; z-index: 2;
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #7A7268;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    background: #F5EFE3; padding: 6px 12px; border: 1px solid #DDD6CC;
+    pointer-events: none;
+  }
+
+  /* INQUIRY */
+  .boxx-ws__inquiry { padding: 80px 0; background: #1A1916; }
+  .boxx-ws__inquiry .boxx-ws__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .boxx-ws__inq-eyebrow {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: rgba(245,239,227,0.4); margin-bottom: 16px;
+  }
+  .boxx-ws__inq-title {
+    font-family: 'Libre Baskerville', serif; font-size: 36px; font-weight: 400;
+    color: #F5EFE3; line-height: 1.15; margin-bottom: 24px;
+  }
+  .boxx-ws__inq-body {
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 300;
+    line-height: 1.85; color: rgba(245,239,227,0.55);
+  }
+  .boxx-ws__form { display: flex; flex-direction: column; gap: 20px; }
+  .boxx-ws__form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .boxx-ws__form-group { display: flex; flex-direction: column; gap: 8px; }
+  .boxx-ws__form-label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 400;
+    letter-spacing: 0.16em; text-transform: uppercase; color: rgba(245,239,227,0.5);
+  }
+  .boxx-ws__form-input,
+  .boxx-ws__form-select,
+  .boxx-ws__form-textarea {
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 300;
+    color: #F5EFE3; background: transparent; border: none;
+    border-bottom: 1px solid rgba(245,239,227,0.2); padding: 10px 0;
+    outline: none; transition: border-color 0.2s ease; width: 100%;
+  }
+  .boxx-ws__form-select {
+    -webkit-appearance: none; appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='rgba(245,239,227,0.4)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 4px center; padding-right: 24px;
+  }
+  .boxx-ws__form-select option { background: #1A1916; color: #F5EFE3; }
+  .boxx-ws__form-input:focus, .boxx-ws__form-textarea:focus { border-color: rgba(245,239,227,0.6); }
+  .boxx-ws__form-input::placeholder, .boxx-ws__form-textarea::placeholder { color: rgba(245,239,227,0.2); }
+  .boxx-ws__form-textarea { resize: vertical; min-height: 120px; line-height: 1.7; }
+  .boxx-ws__form-req {
+    font-size: 9px; letter-spacing: 0; text-transform: none; font-weight: 300;
+    color: rgba(245,239,227,0.25);
+  }
+  .boxx-ws__form-opt {
+    font-size: 9px; letter-spacing: 0; text-transform: none; font-weight: 300;
+    font-style: italic; color: rgba(245,239,227,0.2);
+  }
+  .boxx-ws__form-note {
+    font-size: 10px; color: rgba(245,239,227,0.25); letter-spacing: 0.04em;
+    line-height: 1.7; margin-top: -4px;
+  }
+  .boxx-ws__form-submit {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 400;
+    letter-spacing: 0.2em; text-transform: uppercase; color: #1A1916;
+    background: #F5EFE3; border: none; padding: 14px 32px; cursor: pointer;
+    align-self: flex-start; transition: background 0.2s ease; margin-top: 8px;
+  }
+  .boxx-ws__form-submit:hover { background: #DDD6CC; }
+  .boxx-ws__form-success {
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px;
+    color: #F5EFE3; line-height: 1.85; padding: 32px 0;
+  }
+
+  /* MOBILE */
+  @media (max-width: 989px) {
+    .boxx-ws__hero { grid-template-columns: 1fr; height: auto; max-height: none; }
+    .boxx-ws__hero-right { height: 60vw; }
+    .boxx-ws__hero-left { padding: 48px 24px; }
+    .boxx-ws__headline { font-size: 32px; }
+    .boxx-ws__inner { padding: 0 24px; }
+    .boxx-ws__offer-row { grid-template-columns: 1fr; gap: 16px; }
+    .boxx-ws__inquiry .boxx-ws__inner { grid-template-columns: 1fr; gap: 48px; }
+    .boxx-ws__form-row { grid-template-columns: 1fr; }
+    .boxx-ws__partners-header { padding: 32px 24px 24px; flex-direction: column; gap: 8px; }
+    .boxx-ws__map-body { flex-direction: column; height: auto; }
+    .boxx-ws__map-sidebar { width: 100%; border-right: none; border-bottom: 1px solid #DDD6CC; max-height: 320px; }
+    .boxx-ws__map-canvas { height: 400px; }
+  }
+{%- endstyle -%}
+
+<div class="boxx-ws">
+
+  {%- comment -%} HERO {%- endcomment -%}
+  <div class="boxx-ws__hero">
+    <div class="boxx-ws__hero-left">
+      <p class="boxx-ws__eyebrow">Wholesale</p>
+      <h1 class="boxx-ws__headline">{{ section.settings.hero_headline | default: "Let's Brew Better Coffee Together." }}</h1>
+      <p class="boxx-ws__hero-body">{{ section.settings.hero_body | default: "We built a brand from the ground up, roasted our way across two continents, and learned what it actually takes to run a great coffee program. What we offer our wholesale partners is everything we wish we had when we started." }}</p>
+      <a href="#boxx-ws-inquiry" class="boxx-ws__cta">Work With Us</a>
+    </div>
+    <div class="boxx-ws__hero-right">
+      {%- if section.settings.hero_image != blank -%}
+        <img class="boxx-ws__hero-img"
+          src="{{ section.settings.hero_image | image_url: width: 1400 }}"
+          alt="{{ section.settings.hero_image.alt | default: 'Boxx Coffee Wholesale' | escape }}"
+          width="1400"
+          height="1400">
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag: 'boxx-ws__hero-img' }}
+      {%- endif -%}
+    </div>
+  </div>
+
+  <hr class="boxx-ws__divider">
+
+  {%- comment -%} WHAT WE OFFER {%- endcomment -%}
+  <div class="boxx-ws__inner boxx-ws__animate">
+    <div class="boxx-ws__offer">
+      <div class="boxx-ws__offer-header">
+        <span class="boxx-ws__section-label">What we offer</span>
+      </div>
+
+      <div class="boxx-ws__offer-row">
+        <div>
+          <span class="boxx-ws__offer-num">01</span>
+          <h3 class="boxx-ws__offer-title">Training</h3>
+        </div>
+        <p class="boxx-ws__offer-body">Every wholesale partner gets hands-on training from our team. We cover palate development, dialing in your equipment, and building a workflow that holds up during a real rush. This isn't a one-time handoff — it's an ongoing relationship.</p>
+      </div>
+
+      <div class="boxx-ws__offer-row">
+        <div>
+          <span class="boxx-ws__offer-num">02</span>
+          <h3 class="boxx-ws__offer-title">Coffee Selection</h3>
+        </div>
+        <p class="boxx-ws__offer-body">Choosing the right coffee for your program takes more than picking a roast level. We work through your menu, your equipment, and your customer profile to match you with coffees that perform — and that your guests will come back for.</p>
+      </div>
+
+      <div class="boxx-ws__offer-row">
+        <div>
+          <span class="boxx-ws__offer-num">03</span>
+          <h3 class="boxx-ws__offer-title">Customer Service</h3>
+        </div>
+        <p class="boxx-ws__offer-body">When something comes up — and it will — you have a direct line to us. Our roastery and management team are reachable by phone or email during business hours. Your operations running smoothly is not a courtesy, it's the whole point.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="boxx-ws__divider">
+
+  {%- comment -%} PARTNERS MAP {%- endcomment -%}
+  <div class="boxx-ws__partners boxx-ws__animate">
+    <div class="boxx-ws__partners-header">
+      <span class="boxx-ws__section-label">Our partners</span>
+      <h2 class="boxx-ws__partners-title">Where to find us</h2>
+    </div>
+    <div class="boxx-ws__map-body">
+
+      <div class="boxx-ws__map-sidebar">
+        <div class="boxx-ws__map-filters">
+          <button class="boxx-ws__map-fbtn active" data-filter="all">All</button>
+          <button class="boxx-ws__map-fbtn" data-filter="coffee shop">Coffee Shop</button>
+          <button class="boxx-ws__map-fbtn" data-filter="coffee cart">Coffee Cart</button>
+          <button class="boxx-ws__map-fbtn" data-filter="coffee truck">Coffee Truck</button>
+          <button class="boxx-ws__map-fbtn" data-filter="cafe">Cafe</button>
+          <button class="boxx-ws__map-fbtn" data-filter="restaurant">Restaurant</button>
+          <button class="boxx-ws__map-fbtn" data-filter="chocolatier">Chocolatier</button>
+          <button class="boxx-ws__map-fbtn" data-filter="hotel">Hotel</button>
+          <button class="boxx-ws__map-fbtn" data-filter="retail">Retail</button>
+        </div>
+        <div class="boxx-ws__map-list" id="boxx-ws-partner-list"></div>
+      </div>
+
+      <div class="boxx-ws__map-canvas">
+        <div id="boxx-ws-map"></div>
+        <div class="boxx-ws__map-count" id="boxx-ws-map-count"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="boxx-ws__divider">
+
+  {%- comment -%} INQUIRY FORM {%- endcomment -%}
+  <div class="boxx-ws__inquiry boxx-ws__animate" id="boxx-ws-inquiry">
+    <div class="boxx-ws__inner">
+      <div class="boxx-ws__inq-left">
+        <p class="boxx-ws__inq-eyebrow">Get in touch</p>
+        <h2 class="boxx-ws__inq-title">{{ section.settings.inq_title | default: "Ready to serve better coffee?" }}</h2>
+        <p class="boxx-ws__inq-body">{{ section.settings.inq_body | default: "Fill out the form and someone from our team will follow up within two business days." }}</p>
+      </div>
+      <div class="boxx-ws__form" id="boxx-ws-form">
+        <div id="boxx-ws-success" class="boxx-ws__form-success" style="display:none;">Thank you. We'll be in touch within two business days.</div>
+        <div id="boxx-ws-fields">
+          <div class="boxx-ws__form-row">
+            <div class="boxx-ws__form-group">
+              <label class="boxx-ws__form-label" for="WsFirstName">First Name <span class="boxx-ws__form-req">Required</span></label>
+              <input type="text" id="WsFirstName" class="boxx-ws__form-input" placeholder="Jane" autocomplete="given-name">
+            </div>
+            <div class="boxx-ws__form-group">
+              <label class="boxx-ws__form-label" for="WsLastName">Last Name <span class="boxx-ws__form-req">Required</span></label>
+              <input type="text" id="WsLastName" class="boxx-ws__form-input" placeholder="Smith" autocomplete="family-name">
+            </div>
+          </div>
+          <div class="boxx-ws__form-group">
+            <label class="boxx-ws__form-label" for="WsEmail">Email <span class="boxx-ws__form-req">Required</span></label>
+            <input type="email" id="WsEmail" class="boxx-ws__form-input" placeholder="jane@yourcafe.com" autocomplete="email">
+          </div>
+          <div class="boxx-ws__form-row">
+            <div class="boxx-ws__form-group">
+              <label class="boxx-ws__form-label" for="WsBusiness">Business Name <span class="boxx-ws__form-req">Required</span></label>
+              <input type="text" id="WsBusiness" class="boxx-ws__form-input" placeholder="Your café or company">
+            </div>
+            <div class="boxx-ws__form-group">
+              <label class="boxx-ws__form-label" for="WsPhone">Phone <span class="boxx-ws__form-opt">Optional</span></label>
+              <input type="tel" id="WsPhone" class="boxx-ws__form-input" placeholder="+1 (213) 000 0000" autocomplete="tel">
+            </div>
+          </div>
+          <div class="boxx-ws__form-row">
+            <div class="boxx-ws__form-group">
+              <label class="boxx-ws__form-label" for="WsType">Business Type</label>
+              <select id="WsType" class="boxx-ws__form-select">
+                <option value="" disabled selected>Select one</option>
+                <option value="Cafe / Coffee Bar">Cafe / Coffee Bar</option>
+                <option value="Restaurant">Restaurant</option>
+                <option value="Hotel / Hospitality">Hotel / Hospitality</option>
+                <option value="Office">Office</option>
+                <option value="Retail">Retail</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="boxx-ws__form-group">
+              <label class="boxx-ws__form-label" for="WsVolume">Estimated Weekly Volume</label>
+              <select id="WsVolume" class="boxx-ws__form-select">
+                <option value="" disabled selected>Select one</option>
+                <option value="Under 5 lbs">Under 5 lbs</option>
+                <option value="5-15 lbs">5 to 15 lbs</option>
+                <option value="15-30 lbs">15 to 30 lbs</option>
+                <option value="30+ lbs">30 lbs or more</option>
+              </select>
+            </div>
+          </div>
+          <div class="boxx-ws__form-group">
+            <label class="boxx-ws__form-label" for="WsMessage">Anything else we should know?</label>
+            <textarea id="WsMessage" class="boxx-ws__form-textarea" placeholder="Equipment, timeline, current supplier — whatever helps us come prepared."></textarea>
+          </div>
+          <p class="boxx-ws__form-note">Fields marked Required must be completed before submitting.</p>
+          <p id="boxx-ws-error" style="display:none;font-size:11px;color:#c0392b;margin-bottom:12px;">Please fill in your name, business name, and a valid email address.</p>
+          <button class="boxx-ws__form-submit" id="boxx-ws-submit"
+            data-public-key="{{ settings.klaviyo_public_key | default: 'UG6XDY' }}"
+            data-list-id="{{ section.settings.wholesale_klaviyo_list_id }}">
+            Send Inquiry
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{%- comment -%} Mapbox GL JS {%- endcomment -%}
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.css" rel="stylesheet">
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.js" defer></script>
+
+<script>
+(function() {
+
+
+  /* ── Partner data ── */
+  var PARTNERS = [
+    {id:0,  name:"Basecamp Dinette",          loc:"Burbank",           addr:"1221 W Riverside Dr, Burbank, CA 91506",                    cat:"cafe",  lng:-118.313937, lat:34.158812,  pin:true,  ig:"basecampdinette"},
+    {id:1,  name:"BrewJoy",                   loc:"Los Angeles",       addr:null, note:"Events & pop-ups",                               cat:"coffee cart", pin:false, ig:"brewjoycoffee"},
+    {id:2,  name:"Butterfly Pea Cafe",        loc:"Los Angeles",       addr:"9354 Burnet Ave Unit 107, Los Angeles, CA 91343",           cat:"cafe",        lng:-118.284937, lat:34.095562,  pin:true,  ig:"butterflypeacafe"},
+    {id:3,  name:"Camphor",                   loc:"Arts District",     addr:"923 E 3rd St Suite 109, Los Angeles, CA 90013",             cat:"restaurant",  lng:-118.234188, lat:34.046688,  pin:true,  ig:"camphorla"},
+    {id:4,  name:"Canan's Kitchen",           loc:"Fountain Valley",   addr:"16937 Bushard St, Fountain Valley, CA 92708",               cat:"cafe",  lng:-117.963562, lat:33.716938,  pin:true,  ig:"canansktchen"},
+    {id:5,  name:"Canani Coffee",             loc:"Pomona",            addr:"101 W Mission Blvd Suite 106, Pomona, CA 91766",            cat:"coffee shop", lng:-117.750313, lat:34.055437,  pin:true,  ig:"cananicoffee"},
+    {id:6,  name:"Civilization Cafe",         loc:"Downtown LA",       addr:"306 W 2nd St, Los Angeles, CA 90012",                       cat:"cafe", lng:-118.247062, lat:34.052563,  pin:true,  ig:"civilizationcafe"},
+    {id:7,  name:"Coffee Trunk",              loc:"Omaha, NE",         addr:"6129 S 189th St, Omaha, NE 68135",                          cat:"coffee truck", lng:-95.931188,  lat:41.258437,  pin:true},
+    {id:8,  name:"Cold Brew Lou",             loc:"Los Angeles",       addr:null, note:"Farmers markets",                                cat:"coffee cart", pin:false, ig:"coldbrewlou"},
+    {id:9,  name:"Cortado",                   loc:"Silver Lake",       addr:"Coming soon",                                               cat:"coffee shop", lng:-118.2615,   lat:34.0832,    pin:false},
+    {id:10, name:"Duchess",                   loc:"Downtown LA",       addr:"312 W Olympic Blvd, Los Angeles, CA 90015",                 cat:"restaurant",        lng:-118.259062, lat:34.041812,  pin:true,  ig:"duchessdtla"},
+    {id:11, name:"Espressoteric Coffee",      loc:"Westwood",          addr:"1311 Westwood Blvd, Los Angeles, CA 90024",                 cat:"coffee shop", lng:-118.442937, lat:34.056687,  pin:true,  ig:"espressotericcoffeco"},
+    {id:12, name:"Fellow Products",           loc:"Venice",            addr:"1342 1/2 Abbot Kinney Blvd, Venice, CA 90291",              cat:"retail",      lng:-118.466813, lat:33.990562,  pin:true,  ig:"fellowproducts"},
+    {id:13, name:"Ferlini Coffee",            loc:"La Jolla",          addr:"La Jolla, San Diego, CA",                                   cat:"coffee shop", lng:-117.277062, lat:32.839312,  pin:true},
+    {id:14, name:"Happier Camp",              loc:"Los Angeles",       addr:"Los Angeles, CA",                                           cat:"cafe",        lng:-118.247438, lat:34.107563,  pin:true,  ig:"happiercafe.la"},
+    {id:15, name:"Highborn & Proues",         loc:"Santa Monica",      addr:"Santa Monica, CA",                                          cat:"coffee cart",        lng:-118.290312, lat:34.036187,  pin:true,  ig:"highbornproues"},
+    {id:16, name:"Honey Cafe",                loc:"La Jolla",          addr:"5544 La Jolla Blvd, La Jolla, CA 92037",                    cat:"cafe",        lng:-117.269312, lat:32.813063,  pin:true},
+    {id:17, name:"House Coffee Co.",          loc:"Los Angeles",       addr:"5162 W Jefferson Blvd, Los Angeles, CA 90016",              cat:"coffee shop", lng:-118.357313, lat:34.025312,  pin:true,  ig:"housecoffeeco.la"},
+    {id:18, name:"Ilcaffe",                   loc:"Downtown LA",       addr:"855 S Broadway, Los Angeles, CA 90014",                     cat:"coffee shop", lng:-118.256062, lat:34.042812,  pin:true,  ig:"ilcaffe.la"},
+    {id:19, name:"Immersion Coffee",          loc:"La Jolla",          addr:"6905 La Jolla Blvd, San Diego, CA 92037",                   cat:"coffee shop", lng:-117.276562, lat:32.832062,  pin:true,  ig:"immersionsd"},
+    {id:20, name:"Immersion Coffee",          loc:"Little Italy",      addr:"2100 Kettner Blvd Suite 1500, San Diego, CA 92101",         cat:"coffee shop", lng:-117.170563, lat:32.726562,  pin:true,  ig:"immersionsd"},
+    {id:21, name:"Immersion Coffee",          loc:"Carlsbad",          addr:"890 Palomar Airport Rd, Carlsbad, CA 92011",                cat:"coffee shop", lng:-117.320688, lat:33.123312,  pin:true,  ig:"immersionsd"},
+    {id:22, name:"Jurassic Magic",            loc:"Mid-City",          addr:"1865 Mansfield Ave, Los Angeles, CA 90019",                 cat:"coffee shop", lng:-118.348562, lat:34.040937,  pin:true,  ig:"jurassicmagiccoffee"},
+    {id:23, name:"Magic Pond",                loc:"Westlake",          addr:"2500 W 7th Street, Los Angeles, CA 90057",                  cat:"coffee shop", lng:-118.281312, lat:34.058312,  pin:true,  ig:"jurassicmagiccoffee"},
+    {id:24, name:"Mama Fontana",              loc:"Houston, TX",       addr:"14779 Memorial Dr, Houston, TX 77079",                      cat:"restaurant",  lng:-95.612063,  lat:29.770938,  pin:true,  ig:"mamafontanausa"},
+    {id:25, name:"Tresemia Works",            loc:"Long Beach",        addr:"6081 Olive Ave, Long Beach, CA 90805",                      cat:"coffee cart", lng:-118.1853,   lat:33.8744,    pin:true,  ig:"tresemia_works"},
+    {id:26, name:"Muri Coffee",               loc:"San Diego",         addr:"2528 University Ave, San Diego, CA 92104",                  cat:"coffee shop", lng:-117.136813, lat:32.748687,  pin:true,  ig:"muri.cafe"},
+    {id:27, name:"Oh La La",                  loc:"Pasadena",          addr:"921 E Colorado Blvd, Pasadena, CA 91106",                   cat:"cafe",        lng:-118.131438, lat:34.146187,  pin:true,  ig:"ohlalalosangeles"},
+    {id:28, name:"Omomo Tea Shoppe",          loc:"Aliso Viejo",       addr:"26507 Aliso Creek Rd, Aliso Viejo, CA 92656",               cat:"cafe",        lng:-117.7270,   lat:33.5756,    pin:true,  ig:"omomoteashop"},
+    {id:29, name:"Omomo Tea Shoppe",          loc:"Brea",              addr:"391 S State College Blvd Suite U, Brea, CA 92821",          cat:"cafe",        lng:-117.8985,   lat:33.9174,    pin:true,  ig:"omomoteashop"},
+    {id:30, name:"Omomo Tea Shoppe",          loc:"Chino Hills",       addr:"2983 Chino Ave Unit A8, Chino Hills, CA 91709",             cat:"cafe",        lng:-117.7326,   lat:33.9738,    pin:true,  ig:"omomoteashop"},
+    {id:31, name:"Omomo Tea Shoppe",          loc:"Del Mar",           addr:"3435 Del Mar Heights Rd Suite 200, San Diego, CA 92130",    cat:"cafe",        lng:-117.2417,   lat:32.9495,    pin:true,  ig:"omomoteashop"},
+    {id:32, name:"Omomo Tea Shoppe",          loc:"Irvine",            addr:"14433 Culver Dr, Irvine, CA 92604",                         cat:"cafe",        lng:-117.8060,   lat:33.6971,    pin:true,  ig:"omomoteashop"},
+    {id:33, name:"Omomo Tea Shoppe",          loc:"Tustin",            addr:"554 E 1st St, Tustin, CA 92780",                            cat:"cafe",        lng:-117.8169,   lat:33.7456,    pin:true,  ig:"omomoteashop"},
+    {id:34, name:"Satori Coffee Project",     loc:"Los Angeles",       addr:null, note:"Events & pop-ups",                               cat:"coffee cart", pin:false, ig:"satoricoffeeproject"},
+    {id:35, name:"Sora Craft Kitchen",        loc:"Arts District",     addr:"1109 E 12th St, Los Angeles, CA 90021",                     cat:"restaurant",  lng:-118.247438, lat:34.031188,  pin:true,  ig:"soracraftkitchen"},
+    {id:36, name:"Tabac+",                   loc:"San Diego",         addr:"San Diego, CA 92101",                                       cat:"cafe",        lng:-117.170687, lat:32.727438,  pin:true,  ig:"tabacplus.sd"},
+    {id:37, name:"The Chocolate Dispensary",  loc:"Silver Lake",       addr:"2208 Lake Shore Ave, Los Angeles, CA 90039",                cat:"chocolatier",        lng:-118.255063, lat:34.080813,  pin:true,  ig:"chocolatedispensary"},
+    {id:38, name:"The Good House",            loc:"Desert Hot Springs",addr:"Desert Hot Springs, CA 92240",                              cat:"hotel",       lng:-116.483187, lat:33.954937,  pin:true,  ig:"welcometothegoodhouse"},
+    {id:39, name:"The Latte Shop",            loc:"Little Tokyo",      addr:"228 E 1st St, Los Angeles, CA 90012",                       cat:"coffee shop", lng:-118.241812, lat:34.050687,  pin:true},
+  ];
+
+  var MAPBOX_TOKEN = 'pk.eyJ1IjoiYm94eGNvZmVlIiwiYSI6ImNtbjlodXA2ODA5dTMycXByNHQ4Y3g3OTAifQ.hziDZ5DCufYlofntTEoLaQ';
+
+  var activeFilter = 'all';
+  var activeId     = null;
+  var map;
+
+  /* ── Build GeoJSON from active filter ── */
+  function buildGeoJSON() {
+    return {
+      type: 'FeatureCollection',
+      features: PARTNERS.filter(function(p) {
+        return p.pin && (activeFilter === 'all' || p.cat === activeFilter);
+      }).map(function(p) {
+        return {
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: [p.lng, p.lat] },
+          properties: { id: p.id, name: p.name, loc: p.loc, addr: p.addr, cat: p.cat }
+        };
+      })
+    };
+  }
+
+  /* ── Render list ── */
+  function renderList() {
+    var listEl  = document.getElementById('boxx-ws-partner-list');
+    var countEl = document.getElementById('boxx-ws-map-count');
+    var filtered = PARTNERS.filter(function(p) { return activeFilter === 'all' || p.cat === activeFilter; });
+    filtered.sort(function(a, b) { return a.name.localeCompare(b.name); });
+    var pinned = filtered.filter(function(p) { return p.pin; });
+
+    countEl.textContent = pinned.length + ' partner' + (pinned.length !== 1 ? 's' : '');
+    listEl.innerHTML = '';
+
+    filtered.forEach(function(p) {
+      var sel = p.id === activeId;
+      var div = document.createElement('div');
+      div.className = 'boxx-ws__map-item' + (sel ? ' active' : '') + (!p.pin ? ' no-pin' : '');
+
+      var detail = '';
+      if (sel && p.pin) {
+        detail = '<div class="boxx-ws__map-idetail">'
+          + '<div class="boxx-ws__map-iaddr">' + p.addr + '</div>'
+          + '<div class="boxx-ws__map-ibtns">'
+          + '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + p.addr) + '" target="_blank">Directions</a>'
+          + (p.ig ? '<a href="https://www.instagram.com/' + p.ig + '/" target="_blank">Instagram</a>' : '')
+          + '</div></div>';
+      } else if (sel && !p.pin) {
+        detail = '<div class="boxx-ws__map-idetail">'
+          + (p.note ? '<p class="boxx-ws__map-inote">' + p.note + '</p>' : '')
+          + (p.ig ? '<div class="boxx-ws__map-ibtns"><a href="https://www.instagram.com/' + p.ig + '/" target="_blank">Instagram</a></div>' : '')
+          + '</div>';
+      }
+
+      div.innerHTML = '<div class="boxx-ws__map-iname">' + p.name + '</div>'
+        + '<div class="boxx-ws__map-iloc">' + p.loc + '</div>'
+        + '<span class="boxx-ws__map-itag">' + p.cat + '</span>'
+        + detail;
+
+      div.addEventListener('click', function() {
+        activeId = sel ? null : p.id;
+        renderList();
+        updateActiveState();
+        if (!sel && p.pin) {
+          div.scrollIntoView({ block: 'nearest' });
+          map.flyTo({ center: [p.lng, p.lat], zoom: Math.max(map.getZoom(), 13), speed: 1.2 });
+        }
+      });
+      listEl.appendChild(div);
+    });
+  }
+
+  /* ── Update active dot color without full re-render ── */
+  function updateActiveState() {
+    if (!map || !map.getLayer('boxx-unclustered')) return;
+    map.setPaintProperty('boxx-unclustered', 'circle-color', [
+      'case', ['==', ['get', 'id'], activeId === null ? -1 : activeId],
+      '#6B6E4A', '#1A1916'
+    ]);
+  }
+
+  /* ── Update GeoJSON source when filter changes ── */
+  function updateSource() {
+    if (!map || !map.getSource('partners')) return;
+    map.getSource('partners').setData(buildGeoJSON());
+    updateActiveState();
+  }
+
+  /* ── Init map with native clustering ── */
+  function initMap() {
+    mapboxgl.accessToken = MAPBOX_TOKEN;
+
+    map = new mapboxgl.Map({
+      container: 'boxx-ws-map',
+      style: 'mapbox://styles/mapbox/light-v11',
+      center: [-118.2437, 34.0522],
+      zoom: 10,
+      attributionControl: false
+    });
+
+    map.addControl(new mapboxgl.AttributionControl({ compact: true }), 'bottom-right');
+    map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'bottom-right');
+
+    /* Restore brand palette */
+    map.on('style.load', function() {
+      var layers = map.getStyle().layers;
+      layers.forEach(function(layer) {
+        if (layer.type === 'background') {
+          map.setPaintProperty(layer.id, 'background-color', '#EEE8DE');
+        }
+        if (layer.type === 'fill' && layer.id.indexOf('land') > -1) {
+          map.setPaintProperty(layer.id, 'fill-color', '#EEE8DE');
+        }
+        if (layer.type === 'line' && (layer.id.indexOf('road') > -1 || layer.id.indexOf('street') > -1)) {
+          map.setPaintProperty(layer.id, 'line-color', '#DDD6CA');
+        }
+        if (layer.type === 'line' && (layer.id.indexOf('motorway') > -1 || layer.id.indexOf('trunk') > -1)) {
+          map.setPaintProperty(layer.id, 'line-color', '#D0C9BF');
+        }
+      });
+    });
+
+    /* Geolocate: fly to user on load */
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function(pos) {
+        map.flyTo({ center: [pos.coords.longitude, pos.coords.latitude], zoom: 11, speed: 1.4 });
+      }, function() {});
+    }
+
+    map.on('load', function() {
+
+      /* Add clustered GeoJSON source */
+      map.addSource('partners', {
+        type: 'geojson',
+        data: buildGeoJSON(),
+        cluster: true,
+        clusterMaxZoom: 12,
+        clusterRadius: 40
+      });
+
+      /* Cluster circles */
+      map.addLayer({
+        id: 'boxx-clusters',
+        type: 'circle',
+        source: 'partners',
+        filter: ['has', 'point_count'],
+        paint: {
+          'circle-color': '#1A1916',
+          'circle-radius': 13,
+          'circle-stroke-width': 2,
+          'circle-stroke-color': '#EEE8DE'
+        }
+      });
+
+      /* Cluster count labels */
+      map.addLayer({
+        id: 'boxx-cluster-count',
+        type: 'symbol',
+        source: 'partners',
+        filter: ['has', 'point_count'],
+        layout: {
+          'text-field': '{point_count_abbreviated}',
+          'text-font': ['DIN Offc Pro Medium', 'Arial Unicode MS Bold'],
+          'text-size': 11
+        },
+        paint: { 'text-color': '#F5EFE3' }
+      });
+
+      /* Individual pins */
+      map.addLayer({
+        id: 'boxx-unclustered',
+        type: 'circle',
+        source: 'partners',
+        filter: ['!', ['has', 'point_count']],
+        paint: {
+          'circle-color': ['case', ['==', ['get', 'id'], -1], '#6B6E4A', '#1A1916'],
+          'circle-radius': 6,
+          'circle-stroke-width': 2,
+          'circle-stroke-color': '#EEE8DE'
+        }
+      });
+
+      /* Click cluster — zoom in */
+      map.on('click', 'boxx-clusters', function(e) {
+        var features = map.queryRenderedFeatures(e.point, { layers: ['boxx-clusters'] });
+        var clusterId = features[0].properties.cluster_id;
+        map.getSource('partners').getClusterExpansionZoom(clusterId, function(err, zoom) {
+          if (err) return;
+          map.flyTo({ center: features[0].geometry.coordinates, zoom: zoom, speed: 1.2 });
+        });
+      });
+
+      /* Click individual pin */
+      map.on('click', 'boxx-unclustered', function(e) {
+        var props = e.features[0].properties;
+        var sel   = props.id === activeId;
+        activeId  = sel ? null : props.id;
+        renderList();
+        updateActiveState();
+        if (!sel) {
+          map.flyTo({ center: e.features[0].geometry.coordinates, zoom: Math.max(map.getZoom(), 13), speed: 1.2 });
+          var items = document.querySelectorAll('.boxx-ws__map-item');
+          items.forEach(function(item) {
+            var nameEl = item.querySelector('.boxx-ws__map-iname');
+            if (nameEl && nameEl.textContent === props.name) item.scrollIntoView({ block: 'nearest' });
+          });
+        }
+      });
+
+      /* Hover cursors */
+      map.on('mouseenter', 'boxx-clusters',    function() { map.getCanvas().style.cursor = 'pointer'; });
+      map.on('mouseleave', 'boxx-clusters',    function() { map.getCanvas().style.cursor = ''; });
+      map.on('mouseenter', 'boxx-unclustered', function() { map.getCanvas().style.cursor = 'pointer'; });
+      map.on('mouseleave', 'boxx-unclustered', function() { map.getCanvas().style.cursor = ''; });
+
+      /* Hover color on individual pins */
+      var hoveredId = null;
+      map.on('mousemove', 'boxx-unclustered', function(e) {
+        if (e.features.length > 0) {
+          hoveredId = e.features[0].properties.id;
+          map.setPaintProperty('boxx-unclustered', 'circle-color', [
+            'case',
+            ['==', ['get', 'id'], activeId === null ? -1 : activeId], '#6B6E4A',
+            ['==', ['get', 'id'], hoveredId], '#6B6E4A',
+            '#1A1916'
+          ]);
+        }
+      });
+      map.on('mouseleave', 'boxx-unclustered', function() {
+        hoveredId = null;
+        updateActiveState();
+      });
+
+      renderList();
+    });
+  }
+
+  /* ── Filter buttons ── */
+  document.querySelectorAll('.boxx-ws__map-fbtn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      activeFilter = btn.dataset.filter;
+      activeId     = null;
+      document.querySelectorAll('.boxx-ws__map-fbtn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      renderList();
+      if (map) updateSource();
+    });
+  });
+
+  /* ── Scroll-to-form CTA ── */
+  var cta = document.querySelector('.boxx-ws__cta[href^="#"]');
+  if (cta) {
+    cta.addEventListener('click', function(e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  }
+
+  /* ── Intersection observer ── */
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.boxx-ws__animate').forEach(function(el) { observer.observe(el); });
+
+  /* ── Boot ── */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMap);
+  } else {
+    initMap();
+  }
+
+  /* ── Wholesale form — Klaviyo submission ── */
+  var submitBtn = document.getElementById('boxx-ws-submit');
+  if (submitBtn) {
+    submitBtn.addEventListener('click', function() {
+      var email    = document.getElementById('WsEmail').value.trim();
+      var first    = document.getElementById('WsFirstName').value.trim();
+      var last     = document.getElementById('WsLastName').value.trim();
+      var business = document.getElementById('WsBusiness').value.trim();
+      var phone    = document.getElementById('WsPhone').value.trim();
+      var type     = document.getElementById('WsType').value;
+      var volume   = document.getElementById('WsVolume').value;
+      var message  = document.getElementById('WsMessage').value.trim();
+      var errorEl  = document.getElementById('boxx-ws-error');
+      var successEl = document.getElementById('boxx-ws-success');
+      var fieldsEl = document.getElementById('boxx-ws-fields');
+      var publicKey = submitBtn.dataset.publicKey || 'UG6XDY';
+      var listId    = submitBtn.dataset.listId;
+
+      if (!email || !first || !last || !business) { errorEl.style.display = 'block'; return; }
+      errorEl.style.display = 'none';
+      submitBtn.textContent = 'Sending...';
+      submitBtn.disabled = true;
+
+      fetch('https://a.klaviyo.com/client/subscriptions/?company_id=' + publicKey, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'revision': '2024-02-15' },
+        body: JSON.stringify({
+          data: {
+            type: 'subscription',
+            attributes: {
+              profile: {
+                data: {
+                  type: 'profile',
+                  attributes: {
+                    email: email, first_name: first, last_name: last,
+                    properties: { business_name: business, business_type: type, phone: phone, volume: volume, message: message, source: 'Wholesale Inquiry Form' }
+                  }
+                }
+              }
+            },
+            relationships: { list: { data: { type: 'list', id: listId } } }
+          }
+        })
+      })
+      .then(function() { fieldsEl.style.display = 'none'; successEl.style.display = 'block'; })
+      .catch(function() {
+        submitBtn.textContent = 'Send Inquiry'; submitBtn.disabled = false;
+        errorEl.textContent = 'Something went wrong. Please try again.'; errorEl.style.display = 'block';
+      });
+    });
+  }
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Boxx — Wholesale",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "text",
+      "id": "hero_headline",
+      "label": "Hero headline",
+      "default": "Let's Brew Better Coffee Together."
+    },
+    {
+      "type": "textarea",
+      "id": "hero_body",
+      "label": "Hero body text",
+      "default": "We built a brand from the ground up, roasted our way across two continents, and learned what it actually takes to run a great coffee program. What we offer our wholesale partners is everything we wish we had when we started."
+    },
+    {
+      "type": "text",
+      "id": "inq_title",
+      "label": "Inquiry section title",
+      "default": "Ready to serve better coffee?"
+    },
+    {
+      "type": "textarea",
+      "id": "inq_body",
+      "label": "Inquiry section body",
+      "default": "Fill out the form and someone from our team will follow up within two business days."
+    },
+    {
+      "type": "text",
+      "id": "wholesale_klaviyo_list_id",
+      "label": "Klaviyo list ID (Wholesale Enquiries)",
+      "default": "RcehM9"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Boxx — Wholesale"
+    }
+  ]
+}
+{% endschema %}

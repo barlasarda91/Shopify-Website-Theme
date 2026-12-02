@@ -1,0 +1,1139 @@
+{%- liquid
+  assign current_collection = collections['coffee']
+  assign archive_collection = collections['archive']
+  assign brew_collection    = collections['brew-gear']
+
+  assign exclude_handles = ''
+  for p in collections['featured-roasts-test'].products
+    assign exclude_handles = exclude_handles | append: p.handle | append: '||'
+  endfor
+
+  capture rc_handles_raw
+    render 'boxx-rc-meta', field: 'handles'
+  endcapture
+  assign rc_exclude = rc_handles_raw | split: ','
+  for h in rc_exclude
+    assign exclude_handles = exclude_handles | append: h | append: '||'
+  endfor
+
+  assign archive_handles = ''
+  for p in archive_collection.products
+    assign archive_handles = archive_handles | append: p.handle | append: '||'
+  endfor
+
+  assign process_groups = 'Washed,Natural,Alternative Process' | split: ','
+  assign brew_types = 'Brewer,Dripper,Grinder,Filter,Merch,Gift Card' | split: ','
+-%}
+
+{%- style -%}
+  .boxx-collection {
+    background: #F5EFE3;
+    min-height: 80vh;
+  }
+
+  /* ── Tab Strip ── */
+  .boxx-collection__tabstrip-outer {
+    border-bottom: 1px solid #B8AFA3;
+    background: #F5EFE3;
+  }
+  .boxx-collection__tabstrip {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    box-sizing: border-box;
+  }
+  .boxx-collection__tab {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7A7268;
+    padding: 14px 18px 12px;
+    cursor: pointer;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: none;
+    margin-bottom: -1px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .boxx-collection__tab.active {
+    color: #1A1916;
+    border-bottom: 2px solid #1A1916;
+  }
+  .boxx-collection__tab:hover { color: #1A1916; }
+
+  /* ── Page Header ── */
+  .boxx-collection__header {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 64px 24px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    border-bottom: 1px solid #B8AFA3;
+  }
+  .boxx-collection__header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .boxx-collection__eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #6B6E4A;
+    margin: 0 0 12px;
+  }
+  .boxx-collection__title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: #1A1916;
+    margin: 0 0 40px;
+  }
+
+  /* ── Process / Category Summary ── */
+  .boxx-collection__process-summary {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid #B8AFA3;
+  }
+  .boxx-collection__process-item {
+    padding: 16px 0;
+    border-bottom: 1px solid #B8AFA3;
+    display: grid;
+    grid-template-columns: 24px 1fr auto;
+    gap: 16px;
+    align-items: baseline;
+    cursor: pointer;
+    background: none;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    width: 100%;
+    text-align: left;
+    transition: opacity 0.15s ease;
+  }
+  .boxx-collection__process-item:hover { opacity: 0.7; }
+  .boxx-collection__process-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    color: #B8AFA3;
+  }
+  .boxx-collection__process-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #1A1916;
+  }
+  .boxx-collection__process-count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: #B8AFA3;
+  }
+
+  /* ── Filter Bar ── */
+  .boxx-collection__filters {
+    border-bottom: 1px solid #B8AFA3;
+    margin: 0;
+    position: sticky;
+    top: 60px;
+    background: #F5EFE3;
+    z-index: 10;
+  }
+  .boxx-collection__filters-inner {
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    height: 44px;
+    box-sizing: border-box;
+  }
+  .boxx-filter-left {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .boxx-filter-origins,
+  .boxx-filter-categories {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .boxx-filter-origins::-webkit-scrollbar,
+  .boxx-filter-categories::-webkit-scrollbar { display: none; }
+
+  .boxx-filter-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #B8AFA3;
+    margin-right: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .boxx-filter-divider {
+    width: 1px;
+    height: 20px;
+    background: #B8AFA3;
+    margin: 0 20px;
+    flex-shrink: 0;
+  }
+  .boxx-filter-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7A7268;
+    background: none;
+    border: none;
+    padding: 4px 10px;
+    margin-right: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.15s ease, background 0.15s ease;
+    display: inline-block;
+    border-radius: 0;
+  }
+  .boxx-filter-btn:hover { color: #1A1916; }
+
+  .boxx-filter-status {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .boxx-filter-status .boxx-filter-btn {
+    padding: 3px 10px;
+    margin-right: 0;
+    border: 1px solid transparent;
+    background: none;
+    color: #B8AFA3;
+  }
+  .boxx-filter-status .boxx-filter-btn.active[data-filter-value="current"] {
+    background: #1A1916;
+    color: #F5EFE3;
+    border-color: #1A1916;
+  }
+  .boxx-filter-status .boxx-filter-btn.active[data-filter-value="coming-soon"] {
+    background: #6B6E4A;
+    color: #F5EFE3;
+    border-color: #6B6E4A;
+  }
+  .boxx-filter-status .boxx-filter-btn.active[data-filter-value="archive"] {
+    background: transparent;
+    color: #7A7268;
+    border-color: #B8AFA3;
+  }
+  .boxx-filter-origins .boxx-filter-btn.active,
+  .boxx-filter-categories .boxx-filter-btn.active {
+    color: #1A1916;
+    border-bottom: 1px solid #1A1916;
+    padding-bottom: 3px;
+  }
+
+  /* ── Coffee Grid ── */
+  .boxx-collection__body {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  .boxx-process-group { margin-bottom: 64px; }
+  .boxx-process-group__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #B8AFA3;
+    margin-bottom: 24px;
+  }
+  .boxx-process-group__title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1A1916;
+    margin: 0;
+  }
+  .boxx-process-group__desc {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 300;
+    color: #7A7268;
+    margin: 0;
+    letter-spacing: 0.01em;
+  }
+  .boxx-process-group__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  /* Coffee card */
+  .boxx-col-card-wrap {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .boxx-col-card,
+  .boxx-col-card:is(a) {
+    background: #F5EFE3;
+    border: none;
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1;
+    min-width: 0;
+    text-decoration: none;
+    color: inherit;
+  }
+  .boxx-col-card__new-tag {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #F5EFE3;
+    background: #6B6E4A;
+    padding: 5px 12px;
+    margin-bottom: 8px;
+    align-self: flex-start;
+  }
+  .boxx-col-card__new-tag--placeholder {
+    display: block;
+    visibility: hidden;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    padding: 5px 12px;
+    margin-bottom: 8px;
+  }
+  .boxx-col-card__image-wrap {
+    width: 100%;
+    height: 320px;
+    background: #F5EFE3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .boxx-col-card__flag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #F5EFE3;
+    background: #1A1916;
+    padding: 6px 12px;
+  }
+  .boxx-col-card__image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+  .boxx-col-card__info {
+    padding: 16px 0 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    border-top: 1px solid #B8AFA3;
+  }
+  .boxx-col-card__origin {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: #6B6E4A;
+    margin: 0 0 6px;
+  }
+  .boxx-col-card__name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: #1A1916;
+    margin: 0 0 8px;
+    line-height: 1.2;
+  }
+  .boxx-col-card__notes {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 300;
+    font-style: italic;
+    color: #7A7268;
+    margin: 0 0 12px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+  .boxx-col-card__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .boxx-col-card__chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #3D3A34;
+    border: 1px solid #B8AFA3;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+  .boxx-col-card__footer {
+    border-top: 1px solid #B8AFA3;
+    padding-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+  }
+  .boxx-col-card__price {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 300;
+    color: #1A1916;
+    margin: 0;
+  }
+  .boxx-col-card__coming-soon-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #6B6E4A;
+    margin: 0;
+  }
+  .boxx-col-card__archive-note {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 11px;
+    font-weight: 400;
+    font-style: italic;
+    color: #7A7268;
+    margin: 0;
+  }
+  .boxx-col-card__btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+  }
+  .boxx-col-card__btn--primary { background: #1A1916; color: #F5EFE3; border: none; }
+  .boxx-col-card__btn--primary:hover { background: #3D3A34; color: #F5EFE3; }
+  .boxx-col-card__btn--ghost { background: transparent; color: #1A1916; border: 1px solid #B8AFA3; }
+  .boxx-col-card__btn--ghost:hover { background: #1A1916; color: #F5EFE3; }
+  .boxx-col-card--archive .boxx-col-card__image-wrap img { filter: grayscale(60%); opacity: 0.8; }
+  .boxx-col-card--archive .boxx-col-card__name,
+  .boxx-col-card--archive .boxx-col-card__origin { color: #7A7268; }
+
+  /* ── Brew Gear Grid ── */
+  .boxx-brew__body {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  .boxx-brew-group { margin-bottom: 56px; }
+  .boxx-brew-group__header {
+    padding-bottom: 16px;
+    border-bottom: 1px solid #B8AFA3;
+    margin-bottom: 24px;
+  }
+  .boxx-brew-group__title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1A1916;
+    margin: 0;
+  }
+  .boxx-brew-group__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    align-items: stretch;
+  }
+  .boxx-brew-card-wrap {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .boxx-brew-card {
+    background: #F5EFE3;
+    border: 1px solid #B8AFA3;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.2s ease;
+  }
+  .boxx-brew-card:hover { box-shadow: 0 4px 16px rgba(26,25,22,0.08); }
+  .boxx-brew-card__image-wrap {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #F5EFE3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .boxx-brew-card__image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .boxx-brew-card__info {
+    padding: 14px 14px 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 4px;
+    border-top: 1px solid #B8AFA3;
+  }
+  .boxx-brew-card__type {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #7A7268;
+    margin: 0;
+  }
+  .boxx-brew-card__name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #1A1916;
+    margin: 0;
+    line-height: 1.25;
+  }
+  .boxx-brew-card__options {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: #B8AFA3;
+    margin: 4px 0 0;
+  }
+  .boxx-brew-card__footer {
+    border-top: 1px solid #B8AFA3;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+  }
+  .boxx-brew-card__price {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 300;
+    color: #1A1916;
+    margin: 0;
+  }
+  .boxx-brew-card__btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    background: #1A1916;
+    color: #F5EFE3;
+    border: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .boxx-brew-card__btn:hover { background: #3D3A34; color: #F5EFE3; }
+
+  /* Empty state */
+  .boxx-collection__empty {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 300;
+    color: #7A7268;
+    padding: 48px 0;
+  }
+
+  @media screen and (max-width: 989px) {
+    .boxx-collection__header { padding: 40px 20px 0; grid-template-columns: 1fr; gap: 32px; }
+    .boxx-collection__title { font-size: 32px; }
+    .boxx-collection__filters-inner { padding: 0 20px; }
+    .boxx-collection__body { padding: 32px 20px 60px; }
+    .boxx-brew__body { padding: 32px 20px 60px; }
+    .boxx-process-group__grid { grid-template-columns: repeat(2, 1fr); }
+    .boxx-brew-group__grid { grid-template-columns: repeat(2, 1fr); }
+    .boxx-collection__tabstrip { padding: 0 20px; }
+    .boxx-col-card__image-wrap { height: 220px; }
+  }
+{%- endstyle -%}
+
+
+<div class="boxx-collection">
+
+  {%- comment -%} ── Tab Strip ── {%- endcomment -%}
+  <div class="boxx-collection__tabstrip-outer">
+    <div class="boxx-collection__tabstrip">
+      <button class="boxx-collection__tab active" id="boxx-tab-coffee" onclick="boxxShowTab('coffee')">Coffee</button>
+      <button class="boxx-collection__tab" id="boxx-tab-brew" onclick="boxxShowTab('brew')">Brew Gear &amp; Merch</button>
+      <button class="boxx-collection__tab" id="boxx-tab-rc" onclick="boxxShowTab('rc')">Roaster's Choice</button>
+    </div>
+  </div>
+
+
+  {%- comment -%} ══════════ COFFEE MODE ══════════ {%- endcomment -%}
+  <div id="boxx-mode-coffee">
+
+    <div class="boxx-collection__header">
+      <div class="boxx-collection__header-left">
+        <p class="boxx-collection__eyebrow">{{ section.settings.eyebrow }}</p>
+        <h1 class="boxx-collection__title">{{ section.settings.title }}</h1>
+      </div>
+
+      {%- liquid
+        assign w_count = 0
+        assign n_count = 0
+        assign a_count = 0
+        assign seen_for_count = ''
+        for p in current_collection.products
+          if exclude_handles contains p.handle
+            continue
+          endif
+          if archive_handles contains p.handle
+            continue
+          endif
+          if p.tags contains 'Coming Soon' or p.tags contains 'notify-pending'
+            unless p.tags contains 'Pre-Order'
+              continue
+            endunless
+          endif
+          assign base = p.title | split: ' — ' | first | strip
+          if seen_for_count contains base
+            continue
+          endif
+          assign seen_for_count = seen_for_count | append: base | append: '||'
+          assign proc = p.metafields.custom.process_coffee_product_page_.value | downcase
+          assign proc_clean = proc | strip
+          if proc_clean == 'washed' or proc_clean == 'fully washed' or proc_clean == 'fully-washed'
+            assign w_count = w_count | plus: 1
+          elsif proc_clean == 'natural' or proc_clean == 'dry' or proc_clean == 'natural depulped'
+            assign n_count = n_count | plus: 1
+          else
+            assign a_count = a_count | plus: 1
+          endif
+        endfor
+      -%}
+
+      <div class="boxx-collection__process-summary">
+        <button class="boxx-collection__process-item" data-process-filter="washed" onclick="boxxFilterProcess('washed', this)">
+          <span class="boxx-collection__process-num">01</span>
+          <span class="boxx-collection__process-name">Washed</span>
+          <span class="boxx-collection__process-count">{{ w_count }} coffee{% if w_count != 1 %}s{% endif %}</span>
+        </button>
+        <button class="boxx-collection__process-item" data-process-filter="natural" onclick="boxxFilterProcess('natural', this)">
+          <span class="boxx-collection__process-num">02</span>
+          <span class="boxx-collection__process-name">Natural</span>
+          <span class="boxx-collection__process-count">{{ n_count }} coffee{% if n_count != 1 %}s{% endif %}</span>
+        </button>
+        <button class="boxx-collection__process-item" data-process-filter="alternative" onclick="boxxFilterProcess('alternative', this)">
+          <span class="boxx-collection__process-num">03</span>
+          <span class="boxx-collection__process-name">Alternative Process</span>
+          <span class="boxx-collection__process-count">{{ a_count }} coffee{% if a_count != 1 %}s{% endif %}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="boxx-collection__filters" id="boxx-filter-bar">
+      <div class="boxx-collection__filters-inner">
+        <div class="boxx-filter-left">
+          <span class="boxx-filter-label">Status</span>
+          <div class="boxx-filter-status">
+            <button class="boxx-filter-btn active" data-filter-type="status" data-filter-value="current" onclick="boxxSetFilter('status','current',this)">Current</button>
+            <button class="boxx-filter-btn" data-filter-type="status" data-filter-value="coming-soon" onclick="boxxSetFilter('status','coming-soon',this)">Coming Soon</button>
+            <button class="boxx-filter-btn" data-filter-type="status" data-filter-value="archive" onclick="boxxSetFilter('status','archive',this)">Archive</button>
+          </div>
+          <div class="boxx-filter-divider"></div>
+          <span class="boxx-filter-label" style="margin-right: 12px;">Origins</span>
+        </div>
+
+        <div class="boxx-filter-origins">
+          <button class="boxx-filter-btn active" data-filter-type="origin" data-filter-value="all" onclick="boxxSetFilter('origin','all',this)">All Origins</button>
+          {%- assign seen_origins = '' -%}
+          {%- for p in current_collection.products -%}
+            {%- if exclude_handles contains p.handle -%}{%- continue -%}{%- endif -%}
+            {%- assign country_raw = p.metafields.custom.country_coffee_product_page_.value -%}
+            {%- if country_raw != blank -%}
+              {%- assign country_parts = country_raw | replace: ' & ', '|' | replace: ', ', '|' | split: '|' -%}
+              {%- for country in country_parts -%}
+                {%- assign country = country | strip -%}
+                {%- unless seen_origins contains country -%}
+                  {%- assign seen_origins = seen_origins | append: country | append: '||' -%}
+                  {%- assign origin_slug = country | downcase | replace: ' ', '-' -%}
+                  <button class="boxx-filter-btn" data-filter-type="origin" data-filter-value="{{ origin_slug }}" onclick="boxxSetFilter('origin','{{ origin_slug }}',this)">{{ country }}</button>
+                {%- endunless -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- for p in archive_collection.products -%}
+            {%- if exclude_handles contains p.handle -%}{%- continue -%}{%- endif -%}
+            {%- assign country_raw = p.metafields.custom.country_coffee_product_page_.value -%}
+            {%- if country_raw != blank -%}
+              {%- assign country_parts = country_raw | replace: ' & ', '|' | replace: ', ', '|' | split: '|' -%}
+              {%- for country in country_parts -%}
+                {%- assign country = country | strip -%}
+                {%- unless seen_origins contains country -%}
+                  {%- assign seen_origins = seen_origins | append: country | append: '||' -%}
+                  {%- assign origin_slug = country | downcase | replace: ' ', '-' -%}
+                  <button class="boxx-filter-btn" data-filter-type="origin" data-filter-value="{{ origin_slug }}" onclick="boxxSetFilter('origin','{{ origin_slug }}',this)">{{ country }}</button>
+                {%- endunless -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    <div class="boxx-collection__body">
+      {%- for group_name in process_groups -%}
+        {%- liquid
+          assign group_lower = group_name | downcase
+          assign group_id = group_lower | replace: ' ', '-'
+          case group_lower
+            when 'washed'
+              assign group_desc = 'Fruit removed before drying. The bean speaks for the terroir it came from.'
+            when 'natural'
+              assign group_desc = 'Dried whole. Fruit-forward, complex, layered.'
+            else
+              assign group_desc = 'Honey, thermal shock, anaerobic and beyond.'
+          endcase
+        -%}
+
+        <div class="boxx-process-group animate-in" id="boxx-group-{{ group_id }}" data-group="{{ group_id }}">
+          <div class="boxx-process-group__header">
+            <h2 class="boxx-process-group__title">{{ group_name }}</h2>
+            <p class="boxx-process-group__desc">{{ group_desc }}</p>
+          </div>
+          <div class="boxx-process-group__grid">
+            {%- assign seen_in_group = '' -%}
+
+            {%- for product in current_collection.products -%}
+              {%- if exclude_handles contains product.handle -%}{%- continue -%}{%- endif -%}
+              {%- if archive_handles contains product.handle -%}{%- continue -%}{%- endif -%}
+              {%- assign proc = product.metafields.custom.process_coffee_product_page_.value | downcase -%}
+              {%- liquid
+                assign proc_clean = proc | strip
+                case group_lower
+                  when 'washed'
+                    unless proc_clean == 'washed' or proc_clean == 'fully washed' or proc_clean == 'fully-washed'
+                      continue
+                    endunless
+                  when 'natural'
+                    unless proc_clean == 'natural' or proc_clean == 'dry' or proc_clean == 'natural depulped'
+                      continue
+                    endunless
+                  else
+                    if proc_clean == 'washed' or proc_clean == 'fully washed' or proc_clean == 'fully-washed' or proc_clean == 'natural' or proc_clean == 'dry' or proc_clean == 'natural depulped'
+                      continue
+                    endif
+                endcase
+              -%}
+              {%- assign base_title = product.title | split: ' — ' | first | strip -%}
+              {%- unless seen_in_group contains base_title -%}
+                {%- assign seen_in_group = seen_in_group | append: base_title | append: '||' -%}
+                {%- render 'boxx-coffee-card', product: product, group_id: group_id, base_title: base_title -%}
+              {%- endunless -%}
+            {%- endfor -%}
+
+            {%- for product in archive_collection.products -%}
+              {%- if exclude_handles contains product.handle -%}{%- continue -%}{%- endif -%}
+              {%- assign proc = product.metafields.custom.process_coffee_product_page_.value | downcase -%}
+              {%- liquid
+                assign proc_clean = proc | strip
+                case group_lower
+                  when 'washed'
+                    unless proc_clean == 'washed' or proc_clean == 'fully washed' or proc_clean == 'fully-washed'
+                      continue
+                    endunless
+                  when 'natural'
+                    unless proc_clean == 'natural' or proc_clean == 'dry' or proc_clean == 'natural depulped'
+                      continue
+                    endunless
+                  else
+                    if proc_clean == 'washed' or proc_clean == 'fully washed' or proc_clean == 'fully-washed' or proc_clean == 'natural' or proc_clean == 'dry' or proc_clean == 'natural depulped'
+                      continue
+                    endif
+                endcase
+              -%}
+              {%- assign base_title = product.title | split: ' — ' | first | strip -%}
+              {%- unless seen_in_group contains base_title -%}
+                {%- assign seen_in_group = seen_in_group | append: base_title | append: '||' -%}
+                {%- render 'boxx-coffee-card', product: product, group_id: group_id, base_title: base_title, variant: 'archive' -%}
+              {%- endunless -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endfor -%}
+
+      <p class="boxx-collection__empty" id="boxx-no-results" style="display:none;">No coffees found.</p>
+    </div>
+
+  </div>
+
+
+  {%- comment -%} ══════════ BREW GEAR MODE ══════════ {%- endcomment -%}
+  <div id="boxx-mode-brew" style="display:none;">
+
+    <div class="boxx-collection__header">
+      <div class="boxx-collection__header-left">
+        <h2 class="boxx-collection__title" style="margin: 0;">Brew Gear &amp; Merch</h2>
+      </div>
+
+      {%- liquid
+        assign brewer_count  = 0
+        assign dripper_count = 0
+        assign grinder_count = 0
+        assign filter_count  = 0
+        assign merch_count   = 0
+        assign gift_count    = 0
+        for p in brew_collection.products
+          assign ptype = p.type | strip
+          if ptype == 'Brewer'
+            assign brewer_count = brewer_count | plus: 1
+          elsif ptype == 'Dripper'
+            assign dripper_count = dripper_count | plus: 1
+          elsif ptype == 'Grinder'
+            assign grinder_count = grinder_count | plus: 1
+          elsif ptype == 'Filter'
+            assign filter_count = filter_count | plus: 1
+          elsif ptype == 'Merch'
+            assign merch_count = merch_count | plus: 1
+          elsif ptype == 'Gift Card'
+            assign gift_count = gift_count | plus: 1
+          endif
+        endfor
+        assign brew_row_index = 0
+      -%}
+
+      <div class="boxx-collection__process-summary">
+        {%- if brewer_count > 0 -%}
+          {%- assign brew_row_index = brew_row_index | plus: 1 -%}
+          <button class="boxx-collection__process-item" onclick="boxxScrollToBrewGroup('brewer')">
+            <span class="boxx-collection__process-num">0{{ brew_row_index }}</span>
+            <span class="boxx-collection__process-name">Brewers</span>
+            <span class="boxx-collection__process-count">{{ brewer_count }} item{% if brewer_count != 1 %}s{% endif %}</span>
+          </button>
+        {%- endif -%}
+        {%- if dripper_count > 0 -%}
+          {%- assign brew_row_index = brew_row_index | plus: 1 -%}
+          <button class="boxx-collection__process-item" onclick="boxxScrollToBrewGroup('dripper')">
+            <span class="boxx-collection__process-num">0{{ brew_row_index }}</span>
+            <span class="boxx-collection__process-name">Drippers</span>
+            <span class="boxx-collection__process-count">{{ dripper_count }} item{% if dripper_count != 1 %}s{% endif %}</span>
+          </button>
+        {%- endif -%}
+        {%- if grinder_count > 0 -%}
+          {%- assign brew_row_index = brew_row_index | plus: 1 -%}
+          <button class="boxx-collection__process-item" onclick="boxxScrollToBrewGroup('grinder')">
+            <span class="boxx-collection__process-num">0{{ brew_row_index }}</span>
+            <span class="boxx-collection__process-name">Grinders</span>
+            <span class="boxx-collection__process-count">{{ grinder_count }} item{% if grinder_count != 1 %}s{% endif %}</span>
+          </button>
+        {%- endif -%}
+        {%- if filter_count > 0 -%}
+          {%- assign brew_row_index = brew_row_index | plus: 1 -%}
+          <button class="boxx-collection__process-item" onclick="boxxScrollToBrewGroup('filter')">
+            <span class="boxx-collection__process-num">0{{ brew_row_index }}</span>
+            <span class="boxx-collection__process-name">Filters</span>
+            <span class="boxx-collection__process-count">{{ filter_count }} item{% if filter_count != 1 %}s{% endif %}</span>
+          </button>
+        {%- endif -%}
+        {%- if merch_count > 0 -%}
+          {%- assign brew_row_index = brew_row_index | plus: 1 -%}
+          <button class="boxx-collection__process-item" onclick="boxxScrollToBrewGroup('merch')">
+            <span class="boxx-collection__process-num">0{{ brew_row_index }}</span>
+            <span class="boxx-collection__process-name">Merch</span>
+            <span class="boxx-collection__process-count">{{ merch_count }} item{% if merch_count != 1 %}s{% endif %}</span>
+          </button>
+        {%- endif -%}
+        {%- if gift_count > 0 -%}
+          {%- assign brew_row_index = brew_row_index | plus: 1 -%}
+          <button class="boxx-collection__process-item" onclick="boxxScrollToBrewGroup('gift-card')">
+            <span class="boxx-collection__process-num">0{{ brew_row_index }}</span>
+            <span class="boxx-collection__process-name">Gift Cards</span>
+            <span class="boxx-collection__process-count">{{ gift_count }} item{% if gift_count != 1 %}s{% endif %}</span>
+          </button>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="boxx-collection__filters">
+      <div class="boxx-collection__filters-inner">
+        <div class="boxx-filter-left">
+          <span class="boxx-filter-label">Category</span>
+        </div>
+        <div class="boxx-filter-categories">
+          <button class="boxx-filter-btn active" data-brew-filter="all" onclick="boxxSetBrewFilter('all', this)">All</button>
+          {%- if brewer_count > 0 -%}<button class="boxx-filter-btn" data-brew-filter="Brewer" onclick="boxxSetBrewFilter('Brewer', this)">Brewers</button>{%- endif -%}
+          {%- if dripper_count > 0 -%}<button class="boxx-filter-btn" data-brew-filter="Dripper" onclick="boxxSetBrewFilter('Dripper', this)">Drippers</button>{%- endif -%}
+          {%- if grinder_count > 0 -%}<button class="boxx-filter-btn" data-brew-filter="Grinder" onclick="boxxSetBrewFilter('Grinder', this)">Grinders</button>{%- endif -%}
+          {%- if filter_count > 0 -%}<button class="boxx-filter-btn" data-brew-filter="Filter" onclick="boxxSetBrewFilter('Filter', this)">Filters</button>{%- endif -%}
+          {%- if merch_count > 0 -%}<button class="boxx-filter-btn" data-brew-filter="Merch" onclick="boxxSetBrewFilter('Merch', this)">Merch</button>{%- endif -%}
+          {%- if gift_count > 0 -%}<button class="boxx-filter-btn" data-brew-filter="Gift Card" onclick="boxxSetBrewFilter('Gift Card', this)">Gift Cards</button>{%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <div class="boxx-brew__body">
+      {%- for brew_type in brew_types -%}
+        {%- liquid
+          assign type_count = 0
+          case brew_type
+            when 'Brewer'
+              assign type_count = brewer_count
+            when 'Dripper'
+              assign type_count = dripper_count
+            when 'Grinder'
+              assign type_count = grinder_count
+            when 'Filter'
+              assign type_count = filter_count
+            when 'Merch'
+              assign type_count = merch_count
+            when 'Gift Card'
+              assign type_count = gift_count
+          endcase
+        -%}
+        {%- if type_count == 0 -%}{%- continue -%}{%- endif -%}
+
+        {%- assign brew_type_slug = brew_type | downcase | replace: ' ', '-' -%}
+        <div class="boxx-brew-group" id="boxx-brew-group-{{ brew_type_slug }}" data-brew-type="{{ brew_type }}">
+          <div class="boxx-brew-group__header">
+            <h2 class="boxx-brew-group__title">
+              {%- case brew_type -%}
+                {%- when 'Brewer' -%}Brewers
+                {%- when 'Dripper' -%}Drippers
+                {%- when 'Grinder' -%}Grinders
+                {%- when 'Filter' -%}Filters
+                {%- when 'Gift Card' -%}Gift Cards
+                {%- else -%}{{ brew_type }}
+              {%- endcase -%}
+            </h2>
+          </div>
+          <div class="boxx-brew-group__grid">
+            {%- for product in brew_collection.products -%}
+              {%- unless product.type == brew_type -%}{%- continue -%}{%- endunless -%}
+              <div class="boxx-brew-card-wrap">
+                <a href="{{ product.url }}" class="boxx-brew-card">
+                  <div class="boxx-brew-card__image-wrap">
+                    {%- if product.featured_image -%}
+                      <img src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="800" height="800" loading="lazy">
+                    {%- endif -%}
+                  </div>
+                  <div class="boxx-brew-card__info">
+                    <p class="boxx-brew-card__type">{{ product.type }}</p>
+                    <p class="boxx-brew-card__name">{{ product.title }}</p>
+                    {%- if product.variants.size > 1 -%}
+                      <p class="boxx-brew-card__options">{{ product.variants.size }} options</p>
+                    {%- endif -%}
+                  </div>
+                  <div class="boxx-brew-card__footer">
+                    <p class="boxx-brew-card__price">
+                      {%- if product.price_varies -%}From {{ product.price_min | money }}{%- else -%}{{ product.price_min | money }}{%- endif -%}
+                    </p>
+                    <span class="boxx-brew-card__btn">Add to Cart</span>
+                  </div>
+                </a>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+
+
+  {%- comment -%} ══════════ ROASTER'S CHOICE MODE ══════════ {%- endcomment -%}
+  <div id="boxx-mode-rc" style="display:none;">
+    {%- render 'boxx-rc-tab' -%}
+  </div>
+
+</div>
+
+<script>
+(function() {
+
+  window.boxxShowTab = function(tab, noScroll) {
+    ['coffee', 'brew', 'rc'].forEach(function(t) {
+      var mode = document.getElementById('boxx-mode-' + t);
+      var btn = document.getElementById('boxx-tab-' + t);
+      if (mode) mode.style.display = t === tab ? '' : 'none';
+      if (btn) btn.classList.toggle('active', t === tab);
+    });
+    if (!noScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  var activeFilters = { status: 'current', origin: 'all' };
+
+  function boxxApplyFilters() {
+    var cards = document.querySelectorAll('.boxx-col-card');
+    cards.forEach(function(card) {
+      var cardOrigins = (card.dataset.origin || '').toLowerCase().split(' ');
+      var statusMatch =
+        activeFilters.status === null ||
+        (activeFilters.status === 'current'     && card.dataset.status === 'current') ||
+        (activeFilters.status === 'coming-soon' && card.dataset.status === 'coming-soon') ||
+        (activeFilters.status === 'archive'     && card.dataset.status === 'archive');
+      var originMatch = activeFilters.origin === 'all' || cardOrigins.indexOf(activeFilters.origin) !== -1;
+      var wrap = card.closest('.boxx-col-card-wrap') || card;
+      wrap.style.display = (statusMatch && originMatch) ? '' : 'none';
+    });
+    document.querySelectorAll('.boxx-process-group').forEach(function(group) {
+      var hasVisible = Array.from(group.querySelectorAll('.boxx-col-card-wrap')).some(function(w) {
+        return w.style.display !== 'none';
+      });
+      group.style.display = hasVisible ? '' : 'none';
+    });
+    var noResults = document.getElementById('boxx-no-results');
+    var anyVisible = Array.from(document.querySelectorAll('.boxx-col-card-wrap')).some(function(w) { return w.style.display !== 'none'; });
+    if (noResults) noResults.style.display = anyVisible ? 'none' : '';
+  }
+
+  window.boxxSetFilter = function(type, value, btn) {
+    if (type === 'status' && activeFilters.status === value) {
+      activeFilters.status = null;
+      btn.classList.remove('active');
+      var wrapper = document.querySelector('.boxx-collection');
+      if (wrapper) wrapper.classList.remove('boxx-status-current', 'boxx-status-archive', 'boxx-status-coming-soon');
+      boxxApplyFilters();
+      return;
+    }
+    activeFilters[type] = value;
+    var group = btn.parentElement;
+    group.querySelectorAll('.boxx-filter-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    if (type === 'status') {
+      var wrapper = document.querySelector('.boxx-collection');
+      if (wrapper) {
+        wrapper.classList.remove('boxx-status-current', 'boxx-status-archive', 'boxx-status-coming-soon');
+        wrapper.classList.add('boxx-status-' + value);
+      }
+    }
+    boxxApplyFilters();
+  };
+
+  window.boxxFilterProcess = function(process, btn) {
+    var bar = document.getElementById('boxx-filter-bar');
+    if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var group = document.getElementById('boxx-group-' + process);
+    if (group) {
+      setTimeout(function() {
+        group.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 400);
+    }
+  };
+
+  window.boxxScrollToBrewGroup = function(slug) {
+    var group = document.getElementById('boxx-brew-group-' + slug);
+    if (group) group.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  window.boxxSetBrewFilter = function(value, btn) {
+    var bar = btn.closest('.boxx-collection__filters-inner');
+    // Toggle: clicking active deselects to all
+    if (btn.classList.contains('active') && value !== 'all') {
+      bar.querySelectorAll('.boxx-filter-btn').forEach(function(b) { b.classList.remove('active'); });
+      bar.querySelector('[data-brew-filter="all"]').classList.add('active');
+      document.querySelectorAll('.boxx-brew-group').forEach(function(g) { g.style.display = ''; });
+      return;
+    }
+    bar.querySelectorAll('.boxx-filter-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelectorAll('.boxx-brew-group').forEach(function(group) {
+      group.style.display = (value === 'all' || group.dataset.brewType === value) ? '' : 'none';
+    });
+  };
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var wrapper = document.querySelector('.boxx-collection');
+    if (wrapper) wrapper.classList.add('boxx-status-current');
+    boxxApplyFilters();
+    if (window.location.hash === '#roasters-choice') window.boxxShowTab('rc', true);
+    if (window.location.hash === '#brew-gear') window.boxxShowTab('brew', true);
+  });
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Boxx Collection",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "IT'S A FRUIT"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Page title",
+      "default": "Coffee"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Boxx Collection"
+    }
+  ]
+}
+{% endschema %}

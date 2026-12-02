@@ -1,0 +1,2162 @@
+{%- style -%}
+
+  /* ── About Page ── */
+  .boxx-about {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #1A1916;
+    background: #F5EFE3;
+  }
+
+  /* ── HERO ── */
+  .boxx-about__hero {
+    background: #1A1916;
+    padding: 72px 56px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .boxx-about__hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(107,110,74,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .boxx-about__hero-inner { position: relative; z-index: 1; }
+  .boxx-about__hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #6B6E4A;
+    margin-bottom: 18px;
+  }
+  .boxx-about__hero-headline {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 56px;
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    color: #F5EFE3;
+    margin-bottom: 24px;
+    max-width: 640px;
+  }
+  .boxx-about__hero-sub {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: rgba(245,239,227,0.5);
+    max-width: 460px;
+  }
+
+  /* ── TAB NAV — matches collection filter bar ── */
+  .boxx-about__tabnav {
+    border-bottom: 1px solid #B8AFA3;
+    position: sticky;
+    top: 60px;
+    background: #F5EFE3;
+    z-index: 10;
+  }
+  .boxx-about__tabnav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    height: 44px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .boxx-about__tabnav-inner::-webkit-scrollbar { display: none; }
+  .boxx-about__tab {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7A7268;
+    background: none;
+    border: none;
+    padding: 4px 10px;
+    margin-right: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.15s ease;
+  }
+  .boxx-about__tab:hover { color: #1A1916; }
+  .boxx-about__tab.active {
+    color: #1A1916;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* ── PANELS ── */
+  .boxx-about__panel { display: none; }
+  .boxx-about__panel.active { display: block; }
+
+  /* ── SHARED ── */
+  .boxx-about__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 56px;
+  }
+  .boxx-about__divider {
+    border: none;
+    border-top: 1px solid #DDD6CC;
+    margin: 0 56px;
+  }
+  .boxx-about__eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #7A7268;
+  }
+  .boxx-about__section-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: #1A1916;
+    line-height: 1.15;
+  }
+  .boxx-about__section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+  .boxx-about__cta {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #F5EFE3;
+    background: #1A1916;
+    padding: 14px 32px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s ease;
+  }
+  .boxx-about__cta:hover { background: #3D3A34; }
+  .boxx-about__cta--inv {
+    color: #1A1916;
+    background: #F5EFE3;
+  }
+  .boxx-about__cta--inv:hover { background: #DDD6CC; }
+
+  /* ── ABOUT TAB: VALUES ── */
+  .boxx-about__values { padding: 72px 0; }
+  .boxx-about__values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #DDD6CC;
+    border: 1px solid #DDD6CC;
+  }
+  .boxx-about__value-card { background: #F5EFE3; padding: 40px 36px; }
+  .boxx-about__value-num {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #7A7268;
+    margin-bottom: 16px;
+  }
+  .boxx-about__value-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: #1A1916;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .boxx-about__value-body {
+    font-size: 13px;
+    font-weight: 300;
+    color: #3D3A34;
+    line-height: 1.85;
+  }
+
+  /* ── ABOUT TAB: STORY ── */
+  .boxx-about__story { padding: 80px 0; }
+  .boxx-about__story-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .boxx-about__story-meta { margin-top: 40px; display: flex; flex-direction: column; gap: 24px; }
+  .boxx-about__story-meta-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #7A7268;
+    margin-bottom: 4px;
+  }
+  .boxx-about__story-meta-value { font-size: 13px; color: #1A1916; }
+  .boxx-about__story-pull {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 21px;
+    font-weight: 400;
+    font-style: italic;
+    color: #1A1916;
+    line-height: 1.5;
+    border-left: 2px solid #6B6E4A;
+    padding-left: 28px;
+    margin-bottom: 32px;
+  }
+  .boxx-about__story-body {
+    font-size: 13px;
+    font-weight: 300;
+    color: #3D3A34;
+    line-height: 1.9;
+  }
+  .boxx-about__story-body p { margin-bottom: 20px; }
+  .boxx-about__story-body p:last-child { margin-bottom: 0; }
+
+  /* ── ABOUT TAB: TEAM ── */
+  .boxx-about__team { padding: 80px 0; background: #1A1916; }
+  .boxx-about__team .boxx-about__eyebrow { color: rgba(245,239,227,0.35); }
+  .boxx-about__team .boxx-about__section-title { color: #F5EFE3; }
+  .boxx-about__team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(245,239,227,0.07);
+  }
+  .boxx-about__team-card { background: #1A1916; }
+  .boxx-about__team-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: #272522;
+  }
+  .boxx-about__team-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .boxx-about__team-info { padding: 18px 0 28px; }
+  .boxx-about__team-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #F5EFE3;
+    margin-bottom: 6px;
+  }
+  .boxx-about__team-role {
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(245,239,227,0.32);
+  }
+
+  /* ── PARTNERS TAB ── */
+  .boxx-about__partners-intro { padding: 72px 0 56px; border-bottom: 1px solid #DDD6CC; }
+  .boxx-about__partners-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+  }
+  .boxx-about__partners-body {
+    font-size: 13px;
+    font-weight: 300;
+    color: #3D3A34;
+    line-height: 1.85;
+    margin-top: 16px;
+  }
+  .boxx-about__partners-list-section { padding: 64px 0 80px; }
+  .boxx-about__partners-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: #DDD6CC;
+    border: 1px solid #DDD6CC;
+  }
+  .boxx-about__partner-group { background: #F5EFE3; padding: 48px 40px; }
+  .boxx-about__partner-group-label {
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #6B6E4A;
+    margin-bottom: 28px;
+    display: block;
+  }
+  .boxx-about__partner-list { display: flex; flex-direction: column; }
+  .boxx-about__partner-entry {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid #DDD6CC;
+  }
+  .boxx-about__partner-entry:last-child { border-bottom: 1px solid #DDD6CC; }
+  .boxx-about__partner-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #1A1916;
+  }
+  .boxx-about__partner-region {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #7A7268;
+    white-space: nowrap;
+  }
+
+  /* ── JOIN TAB ── */
+  .boxx-about__join-hero { padding: 72px 0 64px; border-bottom: 1px solid #DDD6CC; }
+  .boxx-about__join-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .boxx-about__join-body {
+    font-size: 13px;
+    font-weight: 300;
+    color: #3D3A34;
+    line-height: 1.85;
+    margin-top: 16px;
+    max-width: 440px;
+    margin-bottom: 32px;
+  }
+  .boxx-about__join-stats { display: flex; flex-direction: column; }
+  .boxx-about__join-stat { padding: 20px 0; border-top: 1px solid #DDD6CC; }
+  .boxx-about__join-stat:last-child { border-bottom: 1px solid #DDD6CC; }
+  .boxx-about__join-stat-num {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: #1A1916;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .boxx-about__join-stat-label {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7A7268;
+  }
+
+  /* Intro form */
+  .boxx-about__intro-form {
+    display: none;
+    margin-top: 28px;
+    border-top: 1px solid #DDD6CC;
+    padding-top: 28px;
+  }
+  .boxx-about__intro-form.active { display: block; }
+  .boxx-about__form-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #7A7268;
+    margin-bottom: 28px;
+  }
+  .boxx-about__form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .boxx-about__form-group { display: flex; flex-direction: column; gap: 8px; }
+  .boxx-about__form-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7A7268;
+  }
+  .boxx-about__form-input,
+  .boxx-about__form-select,
+  .boxx-about__form-textarea {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 300;
+    color: #1A1916;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #B8AFA3;
+    padding: 10px 0;
+    outline: none;
+    transition: border-color 0.2s ease;
+    width: 100%;
+    -webkit-appearance: none;
+    border-radius: 0;
+  }
+  .boxx-about__form-input:focus,
+  .boxx-about__form-textarea:focus,
+  .boxx-about__form-select:focus { border-color: #1A1916; }
+  .boxx-about__form-input::placeholder,
+  .boxx-about__form-textarea::placeholder { color: #B8AFA3; }
+  .boxx-about__form-textarea { resize: vertical; min-height: 96px; line-height: 1.7; }
+  .boxx-about__form-select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237A7268' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+    padding-right: 24px;
+  }
+  .boxx-about__form-select option { background: #F5EFE3; color: #1A1916; }
+  .boxx-about__form-actions { display: flex; align-items: center; gap: 24px; margin-top: 28px; }
+  .boxx-about__form-cancel {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7A7268;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.15s ease;
+  }
+  .boxx-about__form-cancel:hover { color: #1A1916; }
+  .boxx-about__form-success {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 300;
+    color: #1A1916;
+    line-height: 1.85;
+    padding: 24px 0;
+  }
+  .boxx-about__form-error {
+    font-size: 11px;
+    color: #c0392b;
+    margin-top: 8px;
+    display: none;
+  }
+
+  /* Roles */
+  .boxx-about__roles { padding: 64px 0 0; }
+  .boxx-about__roles-list { display: flex; flex-direction: column; }
+  .boxx-about__role-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 32px;
+    padding: 26px 0;
+    border-top: 1px solid #DDD6CC;
+  }
+  .boxx-about__role-row:last-child { border-bottom: 1px solid #DDD6CC; }
+  .boxx-about__role-left { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; }
+  .boxx-about__role-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: #1A1916;
+  }
+  .boxx-about__role-location {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #7A7268;
+  }
+  .boxx-about__role-type {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #6B6E4A;
+    white-space: nowrap;
+  }
+
+  .boxx-about__join-footer { padding: 56px 0; background: #1A1916; margin-top: 64px; }
+  .boxx-about__join-footer .boxx-about__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .boxx-about__join-footer-text {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: #F5EFE3;
+    max-width: 400px;
+    line-height: 1.3;
+  }
+
+  /* ── LOCATIONS TAB ── */
+  .boxx-about__locations { padding: 72px 0 80px; }
+
+  /* Single wrapper — outer border + pseudo-element center line */
+  .boxx-about__loc-block {
+    border: 1px solid #DDD6CC;
+    margin-bottom: 64px;
+    position: relative;
+  }
+  .boxx-about__loc-block::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: #DDD6CC;
+    pointer-events: none;
+  }
+
+  /* Both grids — identical columns, no gap, no child borders */
+  .boxx-about__loc-grid,
+  .boxx-about__loc-maps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .boxx-about__loc-divider { height: 1px; background: #DDD6CC; position: relative; z-index: 1; }
+
+  .boxx-about__loc-card {
+    background: #F5EFE3;
+    padding: 40px 36px 36px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .boxx-about__loc-card:hover { background: #6B6E4A; }
+
+  .boxx-about__loc-city-label {
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #6B6E4A;
+    margin-bottom: 16px;
+    display: block;
+    transition: color 0.2s ease;
+  }
+  .boxx-about__loc-card:hover .boxx-about__loc-city-label { color: rgba(245,239,227,0.55); }
+
+  .boxx-about__loc-city {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: #1A1916;
+    line-height: 1.1;
+    margin: 0 0 28px;
+    transition: color 0.2s ease;
+  }
+  .boxx-about__loc-card:hover .boxx-about__loc-city { color: #F5EFE3; }
+
+  .boxx-about__loc-details {
+    border-top: 1px solid #DDD6CC;
+    align-self: start;
+    transition: border-color 0.2s ease;
+  }
+  .boxx-about__loc-card:hover .boxx-about__loc-details { border-top-color: rgba(245,239,227,0.2); }
+
+  .boxx-about__loc-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #DDD6CC;
+    align-items: start;
+    transition: border-color 0.2s ease;
+  }
+  .boxx-about__loc-card:hover .boxx-about__loc-row { border-bottom-color: rgba(245,239,227,0.2); }
+
+  .boxx-about__loc-row-label {
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7A7268;
+    padding-top: 2px;
+    transition: color 0.2s ease;
+  }
+  .boxx-about__loc-card:hover .boxx-about__loc-row-label { color: rgba(245,239,227,0.45); }
+
+  .boxx-about__loc-row-value {
+    font-size: 12px;
+    font-weight: 300;
+    color: #1A1916;
+    line-height: 1.65;
+    transition: color 0.2s ease;
+  }
+  .boxx-about__loc-card:hover .boxx-about__loc-row-value { color: rgba(245,239,227,0.85); }
+  .boxx-about__loc-row-value a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid #B8AFA3;
+    transition: border-color 0.15s ease;
+  }
+  .boxx-about__loc-row-value a:hover { border-bottom-color: #1A1916; }
+  .boxx-about__loc-card:hover .boxx-about__loc-row-value a { border-bottom-color: rgba(245,239,227,0.3); }
+
+  .boxx-about__loc-map-btn {
+    display: inline-block;
+    margin-top: 24px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #1A1916;
+    background: transparent;
+    border: 1px solid #1A1916;
+    padding: 9px 18px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    align-self: end;
+  }
+  .boxx-about__loc-card:hover .boxx-about__loc-map-btn {
+    color: #6B6E4A;
+    border-color: #F5EFE3;
+    background: #F5EFE3;
+  }
+
+  /* Maps row */
+  .boxx-about__loc-map-wrap {
+    position: relative;
+    overflow: hidden;
+  }
+  .boxx-about__loc-map-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #1A1916;
+    background: #F5EFE3;
+    padding: 5px 10px;
+  }
+  .boxx-about__loc-map-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 340px;
+    border: none;
+    filter: grayscale(1) contrast(0.9) brightness(1.05);
+  }
+
+  /* Menu section inside locations */
+  .boxx-about__loc-menu-section {
+    border-top: 1px solid #DDD6CC;
+    padding-top: 64px;
+  }
+  .boxx-about__loc-menu-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .boxx-about__loc-menu-link {
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7A7268;
+    text-decoration: none;
+    border-bottom: 1px solid #B8AFA3;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .boxx-about__loc-menu-link:hover { color: #1A1916; border-bottom-color: #1A1916; }
+
+  /* Embedded menu styles — scoped to avoid collision with the drink menu HTML */
+  .boxx-menu-embed {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .boxx-menu-embed .menu-signature {
+    background: #6B6E4A;
+    padding: 20px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1px;
+  }
+  .boxx-menu-embed .menu-sig-eyebrow {
+    font-size: 6.5px;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(245,239,227,0.55);
+    margin-bottom: 4px;
+  }
+  .boxx-menu-embed .menu-sig-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: #F5EFE3;
+    margin-bottom: 6px;
+    letter-spacing: 0.04em;
+  }
+  .boxx-menu-embed .menu-sig-desc {
+    font-size: 7.5px;
+    font-weight: 300;
+    color: rgba(245,239,227,0.7);
+    line-height: 1.85;
+    text-align: center;
+    letter-spacing: 0.02em;
+    max-width: 480px;
+  }
+  .boxx-menu-embed .menu-sig-price {
+    font-size: 9px;
+    font-weight: 400;
+    color: rgba(245,239,227,0.55);
+    margin-top: 8px;
+  }
+  .boxx-menu-embed .menu-cols {
+    display: grid;
+    gap: 1px;
+    background: #DDD6CC;
+    border: 1px solid #DDD6CC;
+    margin-bottom: 1px;
+  }
+  .boxx-menu-embed .menu-cols-2 { grid-template-columns: 1fr 1fr; }
+  .boxx-menu-embed .menu-cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .boxx-menu-embed .menu-col {
+    padding: 20px 24px 22px;
+  }
+  .boxx-menu-embed .menu-col--stone { background: #DDD6CC; }
+  .boxx-menu-embed .menu-col--olive { background: #6B6E4A; }
+  .boxx-menu-embed .menu-col-label {
+    font-size: 7px;
+    font-weight: 400;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: #7A7268;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 0.5px solid #B8AFA3;
+  }
+  .boxx-menu-embed .menu-col--olive .menu-col-label {
+    color: rgba(245,239,227,0.55);
+    border-bottom-color: rgba(245,239,227,0.2);
+  }
+  .boxx-menu-embed .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 0.5px solid rgba(26,25,22,0.1);
+  }
+  .boxx-menu-embed .menu-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .boxx-menu-embed .menu-col--olive .menu-item { border-bottom-color: rgba(245,239,227,0.1); }
+  .boxx-menu-embed .menu-item-left { flex: 1; min-width: 0; }
+  .boxx-menu-embed .menu-item-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 11px;
+    font-weight: 400;
+    color: #1A1916;
+    margin-bottom: 2px;
+    line-height: 1.3;
+  }
+  .boxx-menu-embed .menu-col--olive .menu-item-name { color: #F5EFE3; }
+  .boxx-menu-embed .menu-item-desc {
+    font-size: 7px;
+    font-weight: 300;
+    color: #3D3A34;
+    line-height: 1.65;
+  }
+  .boxx-menu-embed .menu-col--olive .menu-item-desc { color: rgba(245,239,227,0.6); }
+  .boxx-menu-embed .menu-item-price {
+    font-size: 8.5px;
+    font-weight: 400;
+    color: #3D3A34;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .boxx-menu-embed .menu-col--olive .menu-item-price { color: rgba(245,239,227,0.7); }
+  .boxx-menu-embed .menu-simple-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 0.5px solid rgba(245,239,227,0.12);
+  }
+  .boxx-menu-embed .menu-simple-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .boxx-menu-embed .menu-simple-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 10.5px;
+    color: #F5EFE3;
+  }
+  .boxx-menu-embed .menu-simple-price { font-size: 8.5px; color: rgba(245,239,227,0.7); }
+  .boxx-menu-embed .menu-milks {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 0.5px solid #B8AFA3;
+  }
+  .boxx-menu-embed .menu-milks-label {
+    font-size: 7px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #7A7268;
+    margin-bottom: 6px;
+  }
+  .boxx-menu-embed .menu-milks-list {
+    font-size: 8px;
+    font-weight: 300;
+    color: #3D3A34;
+    line-height: 2;
+  }
+
+  /* ── ANIMATE ── */
+  .boxx-about__animate {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .boxx-about__animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 989px) {
+    .boxx-about__hero { padding: 48px 24px; }
+    .boxx-about__hero-headline { font-size: 36px; }
+    .boxx-about__inner { padding: 0 24px; }
+    .boxx-about__divider { margin: 0 24px; }
+    .boxx-about__story-grid,
+    .boxx-about__partners-intro-grid,
+    .boxx-about__join-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .boxx-about__values-grid { grid-template-columns: 1fr 1fr; }
+    .boxx-about__team-grid { grid-template-columns: 1fr 1fr; }
+    .boxx-about__partners-grid { grid-template-columns: 1fr; }
+    .boxx-about__form-row { grid-template-columns: 1fr; }
+    .boxx-about__join-footer .boxx-about__inner { flex-direction: column; align-items: flex-start; }
+    .boxx-about__loc-grid,
+    .boxx-about__loc-maps { grid-template-columns: 1fr; }
+    .boxx-about__loc-block::after { display: none; }
+    .boxx-menu-embed .menu-cols-2,
+    .boxx-menu-embed .menu-cols-3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .boxx-about__values-grid,
+    .boxx-about__team-grid { grid-template-columns: 1fr; }
+  }
+
+  .boxx-about__tabnav--night {
+    background: #1A1916;
+    border-bottom-color: #3D3A34;
+  }
+  .boxx-about__tabnav--night .boxx-about__tab {
+    color: #7A7268;
+  }
+  .boxx-about__tabnav--night .boxx-about__tab:hover {
+    color: #F5EFE3;
+  }
+  .boxx-about__tabnav--night .boxx-about__tab.active {
+    color: #F5EFE3;
+  }
+
+  /* ── NIGHT AT BOXX PANEL ── */
+  #boxx-panel-night {
+    background: #1A1916;
+  }
+
+  .bn-panel-header {
+    padding: 72px 56px 64px;
+    border-bottom: 1px solid #3D3A34;
+  }
+
+  .bn-panel-hero__title {
+    font-family: 'Libre Baskerville', serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    color: #F5EFE3;
+    margin-bottom: 16px;
+  }
+
+  .bn-panel-hero__sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: #B8AFA3;
+  }
+
+  .bn-panel-about {
+    padding: 64px 56px;
+    border-top: 1px solid #3D3A34;
+    border-bottom: 1px solid #3D3A34;
+  }
+  .bn-panel-about p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.85;
+    letter-spacing: 0.01em;
+    color: rgba(184,175,163,0.85);
+    max-width: 600px;
+  }
+
+  .bn-panel-three {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    padding-left: 56px;
+    border-bottom: 1px solid #3D3A34;
+    min-height: 300px;
+  }
+  .bn-panel-col {
+    padding: 56px 40px 56px 0;
+    border-right: 1px solid #3D3A34;
+  }
+  .bn-panel-col--address { padding-left: 40px; }
+  .bn-panel-col--map {
+    padding: 0;
+    border-right: none;
+    overflow: hidden;
+  }
+  .bn-panel-col__label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 400;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #7A7268;
+    margin-bottom: 24px;
+  }
+  .bn-panel-btn {
+    display: block;
+    width: 100%;
+    padding: 13px 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 400;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 0;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .bn-panel-btn--primary {
+    background: #F5EFE3;
+    color: #1A1916;
+    border: none;
+    margin-bottom: 10px;
+  }
+  .bn-panel-btn--primary:hover { background: #DDD6CC; color: #1A1916; }
+  .bn-panel-btn--ghost {
+    background: transparent;
+    color: #F5EFE3;
+    border: 1px solid #F5EFE3;
+  }
+  .bn-panel-btn--ghost:hover { background: #F5EFE3; color: #1A1916; }
+
+  .bn-panel-address {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 300;
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(184,175,163,0.85);
+  }
+  .bn-panel-address-hours { margin-top: 28px; }
+
+  .bn-panel-col--map iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    display: block;
+    border: 0;
+    filter: grayscale(100%) contrast(0.85) brightness(0.6);
+  }
+
+  @media screen and (max-width: 767px) {
+    .bn-panel-header { padding: 48px 20px 40px; }
+    .bn-panel-hero__title { font-size: 38px; }
+    .bn-panel-about { padding: 40px 20px; }
+    .bn-panel-three {
+      grid-template-columns: 1fr;
+      padding-left: 0;
+    }
+    .bn-panel-col {
+      padding: 40px 20px;
+      border-right: none;
+      border-bottom: 1px solid #3D3A34;
+    }
+    .bn-panel-col--address { padding-left: 20px; }
+    .bn-panel-col--map { padding: 0; border-bottom: none; }
+    .bn-panel-col--map iframe { min-height: 260px; }
+  }
+
+{%- endstyle -%}
+
+{%- comment -%} ── PARTNERS PAGE CONTENT ── {%- endcomment -%}
+{%- assign partners_page = pages[section.settings.partners_page] -%}
+
+<div class="boxx-about">
+
+  {%- comment -%} HERO {%- endcomment -%}
+  <div class="boxx-about__hero">
+    <div class="boxx-about__hero-inner">
+      <p class="boxx-about__hero-eyebrow">{{ section.settings.hero_eyebrow | default: 'About Us' }}</p>
+      <h1 class="boxx-about__hero-headline">{{ section.settings.hero_headline | default: 'Better Coffee, Every Day.' }}</h1>
+      <p class="boxx-about__hero-sub">{{ section.settings.hero_sub | default: 'Founded in Istanbul in 2015. Established in Los Angeles in 2021. We source from trusted producers and long-time partners around the world.' }}</p>
+    </div>
+  </div>
+
+  {%- comment -%} STICKY TAB NAV {%- endcomment -%}
+  <div class="boxx-about__tabnav">
+    <div class="boxx-about__tabnav-inner">
+      <button class="boxx-about__tab active" data-tab="about">About</button>
+      <button class="boxx-about__tab" data-tab="locations">Locations</button>
+      <button class="boxx-about__tab" data-tab="partners">Partners</button>
+      <button class="boxx-about__tab" data-tab="join">Join the Team</button>
+      <button class="boxx-about__tab" data-tab="night">Night at Boxx</button>
+    </div>
+  </div>
+
+  {%- comment -%} ── ABOUT PANEL ── {%- endcomment -%}
+  <div class="boxx-about__panel active" id="boxx-panel-about">
+
+    {%- comment -%} VALUES {%- endcomment -%}
+    <section class="boxx-about__values boxx-about__animate">
+      <div class="boxx-about__inner">
+        <div class="boxx-about__section-header">
+          <span class="boxx-about__eyebrow">{{ section.settings.values_eyebrow | default: 'What We Stand For' }}</span>
+          <h2 class="boxx-about__section-title">{{ section.settings.values_title | default: 'Our Philosophy' }}</h2>
+        </div>
+        <div class="boxx-about__values-grid">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'value' -%}
+              <div class="boxx-about__value-card" {{ block.shopify_attributes }}>
+                <span class="boxx-about__value-num">0{{ forloop.index }}</span>
+                <h3 class="boxx-about__value-title">{{ block.settings.title }}</h3>
+                <p class="boxx-about__value-body">{{ block.settings.body }}</p>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+
+    <hr class="boxx-about__divider">
+
+    {%- comment -%} STORY {%- endcomment -%}
+    <section class="boxx-about__story boxx-about__animate">
+      <div class="boxx-about__inner">
+        <div class="boxx-about__story-grid">
+          <div>
+            <span class="boxx-about__eyebrow">{{ section.settings.story_eyebrow | default: 'Our Story' }}</span>
+            <div class="boxx-about__story-meta">
+              {%- if section.settings.story_meta_1_label != blank -%}
+                <div>
+                  <p class="boxx-about__story-meta-label">{{ section.settings.story_meta_1_label }}</p>
+                  <p class="boxx-about__story-meta-value">{{ section.settings.story_meta_1_value }}</p>
+                </div>
+              {%- endif -%}
+              {%- if section.settings.story_meta_2_label != blank -%}
+                <div>
+                  <p class="boxx-about__story-meta-label">{{ section.settings.story_meta_2_label }}</p>
+                  <p class="boxx-about__story-meta-value">{{ section.settings.story_meta_2_value }}</p>
+                </div>
+              {%- endif -%}
+              {%- if section.settings.story_meta_3_label != blank -%}
+                <div>
+                  <p class="boxx-about__story-meta-label">{{ section.settings.story_meta_3_label }}</p>
+                  <p class="boxx-about__story-meta-value">{{ section.settings.story_meta_3_value }}</p>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+          <div>
+            {%- if section.settings.story_pull != blank -%}
+              <blockquote class="boxx-about__story-pull">{{ section.settings.story_pull }}</blockquote>
+            {%- endif -%}
+            <div class="boxx-about__story-body">
+              {{ section.settings.story_body }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="boxx-about__divider" style="margin:0;">
+
+    {%- comment -%} TEAM {%- endcomment -%}
+    <section class="boxx-about__team boxx-about__animate">
+      <div class="boxx-about__inner">
+        <div class="boxx-about__section-header">
+          <span class="boxx-about__eyebrow">{{ section.settings.team_eyebrow | default: 'The People' }}</span>
+          <h2 class="boxx-about__section-title">{{ section.settings.team_title | default: 'Our Team' }}</h2>
+        </div>
+        <div class="boxx-about__team-grid">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'team_member' -%}
+              <div class="boxx-about__team-card" {{ block.shopify_attributes }}>
+                <div class="boxx-about__team-img">
+                  {%- if block.settings.photo != blank -%}
+                    <img
+                      src="{{ block.settings.photo | image_url: width: 600 }}"
+                      alt="{{ block.settings.photo.alt | default: block.settings.name | escape }}"
+                      width="600"
+                      height="800">
+                  {%- endif -%}
+                </div>
+                <div class="boxx-about__team-info">
+                  <p class="boxx-about__team-name">{{ block.settings.name }}</p>
+                  <p class="boxx-about__team-role">{{ block.settings.role }}</p>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  {%- comment -%} ── LOCATIONS PANEL ── {%- endcomment -%}
+  <div class="boxx-about__panel" id="boxx-panel-locations">
+
+    <section class="boxx-about__locations boxx-about__animate">
+      <div class="boxx-about__inner">
+
+        <div class="boxx-about__section-header">
+          <span class="boxx-about__eyebrow">{{ section.settings.locations_eyebrow | default: 'Find Us' }}</span>
+          <h2 class="boxx-about__section-title">{{ section.settings.locations_title | default: 'Our Locations' }}</h2>
+        </div>
+
+        {%- comment -%} LOCATION CARDS + MAPS — single border wrapper {%- endcomment -%}
+        <div class="boxx-about__loc-block">
+
+          {%- comment -%} DETAIL CARDS {%- endcomment -%}
+          <div class="boxx-about__loc-grid">
+
+            {%- comment -%} LOS ANGELES {%- endcomment -%}
+            <div class="boxx-about__loc-card">
+              <span class="boxx-about__loc-city-label">{{ section.settings.la_eyebrow | default: 'Los Angeles · Arts District' }}</span>
+              <h3 class="boxx-about__loc-city">{{ section.settings.la_city | default: 'Los Angeles' }}</h3>
+              <div class="boxx-about__loc-details">
+                <div class="boxx-about__loc-row">
+                  <span class="boxx-about__loc-row-label">Address</span>
+                  <span class="boxx-about__loc-row-value">
+                    <a href="https://maps.google.com/?q=950+E+3rd+St+Ste+102+Los+Angeles+CA+90013" target="_blank" rel="noopener">
+                      {{ section.settings.la_address | default: '950 E 3rd St, Ste 102' }}<br>
+                      {{ section.settings.la_city_state | default: 'Los Angeles, CA 90013' }}
+                    </a>
+                  </span>
+                </div>
+                <div class="boxx-about__loc-row">
+                  <span class="boxx-about__loc-row-label">Hours</span>
+                  <span class="boxx-about__loc-row-value">{{ section.settings.la_hours | default: 'Everyday · 7am – 6pm' }}</span>
+                </div>
+                <div class="boxx-about__loc-row">
+                  <span class="boxx-about__loc-row-label">Email</span>
+                  <span class="boxx-about__loc-row-value">
+                    <a href="mailto:{{ section.settings.la_email | default: 'hello@boxxcoffee.com' }}">{{ section.settings.la_email | default: 'hello@boxxcoffee.com' }}</a>
+                  </span>
+                </div>
+                {%- if section.settings.la_phone != blank -%}
+                <div class="boxx-about__loc-row">
+                  <span class="boxx-about__loc-row-label">Phone</span>
+                  <span class="boxx-about__loc-row-value">
+                    <a href="tel:{{ section.settings.la_phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')' }}">{{ section.settings.la_phone }}</a>
+                  </span>
+                </div>
+                {%- endif -%}
+              </div>
+              <a class="boxx-about__loc-map-btn" href="https://maps.google.com/?q=950+E+3rd+St+Ste+102+Los+Angeles+CA+90013" target="_blank" rel="noopener">Open in Maps</a>
+            </div>
+
+            {%- comment -%} ISTANBUL {%- endcomment -%}
+            <div class="boxx-about__loc-card">
+              <span class="boxx-about__loc-city-label">{{ section.settings.ist_eyebrow | default: 'Istanbul · Maslak' }}</span>
+              <h3 class="boxx-about__loc-city">{{ section.settings.ist_city | default: 'Istanbul' }}</h3>
+              <div class="boxx-about__loc-details">
+                <div class="boxx-about__loc-row">
+                  <span class="boxx-about__loc-row-label">Address</span>
+                  <span class="boxx-about__loc-row-value">
+                    <a href="https://maps.google.com/?q=Maslak+Ataturk+Oto+Sanayi+Sit+2+Kisim+14+Sok+No+469+Sariyer+Istanbul" target="_blank" rel="noopener">
+                      {{ section.settings.ist_address | default: 'Maslak Atatürk Oto Sanayi Sit. 2. Kısım 14. Sok. No: 469' }}<br>
+                      {{ section.settings.ist_city_district | default: 'Sarıyer / Istanbul' }}
+                    </a>
+                  </span>
+                </div>
+                <div class="boxx-about__loc-row">
+                  <span class="boxx-about__loc-row-label">Hours</span>
+                  <span class="boxx-about__loc-row-value">{{ section.settings.ist_hours | default: 'Mon – Fri · 10am – 6pm' }}</span>
+                </div>
+                <div class="boxx-about__loc-row">
+                  <span class="boxx-about__loc-row-label">Email</span>
+                  <span class="boxx-about__loc-row-value">
+                    <a href="mailto:{{ section.settings.ist_email | default: 'coffee@boxxcoffee.com' }}">{{ section.settings.ist_email | default: 'coffee@boxxcoffee.com' }}</a>
+                  </span>
+                </div>
+              </div>
+              <a class="boxx-about__loc-map-btn" href="https://maps.google.com/?q=Maslak+Ataturk+Oto+Sanayi+Sit+2+Kisim+14+Sok+No+469+Sariyer+Istanbul" target="_blank" rel="noopener">Open in Maps</a>
+            </div>
+
+          </div>{%- comment -%} end .boxx-about__loc-grid {%- endcomment -%}
+
+          <div class="boxx-about__loc-divider"></div>
+
+          {%- comment -%} MAPS ROW {%- endcomment -%}
+          <div class="boxx-about__loc-maps">
+            <div class="boxx-about__loc-map-wrap">
+              <span class="boxx-about__loc-map-label">Los Angeles</span>
+              <iframe
+                title="Boxx Coffee Roasters — Los Angeles"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6611.850633502803!2d-118.23843227418922!3d34.04578680374146!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2c7ac177ca8f3%3A0xd7799b09c87532b!2sBoxx%20Coffee%20Roasters%20Co.!5e0!3m2!1sen!2sus!4v1774388342553!5m2!1sen!2sus"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen></iframe>
+            </div>
+            <div class="boxx-about__loc-map-wrap">
+              <span class="boxx-about__loc-map-label">Istanbul</span>
+              <iframe
+                title="Boxx Coffee Roasters — Istanbul"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1000!2d29.0158404!3d41.1161311!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab5b8d8aa8567%3A0xc4d92b0957079545!2sBoxx%20Coffee%20Roasters!5e0!3m2!1sen!2str!4v1711000000001"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen></iframe>
+            </div>
+          </div>{%- comment -%} end .boxx-about__loc-maps {%- endcomment -%}
+
+        </div>{%- comment -%} end .boxx-about__loc-block {%- endcomment -%}
+
+        {%- comment -%} EMBEDDED MENU {%- endcomment -%}
+        <div class="boxx-about__loc-menu-section">
+          <div class="boxx-about__loc-menu-header">
+            <div>
+              <span class="boxx-about__eyebrow" style="display:block; margin-bottom:12px;">{{ section.settings.menu_eyebrow | default: 'What We Serve' }}</span>
+              <h2 class="boxx-about__section-title">{{ section.settings.menu_title | default: 'Drink Menu' }}</h2>
+            </div>
+            <a class="boxx-about__loc-menu-link" href="/pages/menu" target="_blank">Full menu at boxxcoffee.la/pages/menu &rarr;</a>
+          </div>
+
+          <div class="boxx-menu-embed">
+
+            {%- comment -%} SIGNATURE DRINK {%- endcomment -%}
+            <div class="menu-signature">
+              <span class="menu-sig-eyebrow">{{ section.settings.sig_eyebrow | default: 'Monthly Signature Drink' }}</span>
+              <span class="menu-sig-name">{{ section.settings.sig_name | default: 'Deep Purple' }}</span>
+              <span class="menu-sig-desc">{{ section.settings.sig_desc | default: 'Our iteration of a hot chocolate. Comprised of 100% single origin cocoa from Uganda and steamed milk that is freeze-distilled to half its volume. Rich, decadent, and yes — it is purple.' }}</span>
+              <span class="menu-sig-price">{{ section.settings.sig_price | default: '$6.50' }}</span>
+            </div>
+
+            {%- comment -%} BLACK + WHITE COFFEE {%- endcomment -%}
+            <div class="menu-cols menu-cols-2">
+              <div class="menu-col menu-col--stone">
+                <div class="menu-col-label">Black Coffee</div>
+                <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">House Espresso</div><div class="menu-item-desc">Double shot. Daily selection.</div></div><div class="menu-item-price">$5.00</div></div>
+                <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Seasonal Espressos</div><div class="menu-item-desc">Single origin espresso of choice.</div></div><div class="menu-item-price">$5.50</div></div>
+                <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Americano</div><div class="menu-item-desc">Espresso with 1:3 water ratio.</div></div><div class="menu-item-price">$5.50</div></div>
+                <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Batch Brew</div><div class="menu-item-desc">Drip coffee, Moccamaster. Daily selection.</div></div><div class="menu-item-price">$6.50</div></div>
+                <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Pour Over</div><div class="menu-item-desc">Hand brewed, April brewer. Please ask about selection.</div></div><div class="menu-item-price">MP</div></div>
+                <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Cold Brew</div><div class="menu-item-desc">Large volume percolation. Daily selection.</div></div><div class="menu-item-price">$5.50</div></div>
+                <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Turkish Coffee</div><div class="menu-item-desc">Roasted for filter, ground fine, brewed in cezve at 1:9.5. Served black, hot, for here.</div></div><div class="menu-item-price">$7.00</div></div>
+              </div>
+              <div class="menu-col menu-col--stone">
+                <div class="menu-col-label">White Coffee</div>
+                <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Espresso Macchiato</div><div class="menu-item-desc">Espresso with a dollop of microfoam.</div></div><div class="menu-item-price">$6.00</div></div>
+                <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Cortado</div><div class="menu-item-desc">Equal parts espresso and milk.</div></div><div class="menu-item-price">$6.00</div></div>
+                <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Cappuccino</div><div class="menu-item-desc">Espresso with 1:4 milk ratio, thicker microfoam.</div></div><div class="menu-item-price">$6.50</div></div>
+                <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Flat White</div><div class="menu-item-desc">Espresso with 1:4 milk ratio, lighter microfoam.</div></div><div class="menu-item-price">$6.50</div></div>
+                <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Cafe Latte</div><div class="menu-item-desc">Espresso with 1:6 milk ratio, medium microfoam.</div></div><div class="menu-item-price">$7.50</div></div>
+                <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Cafe Au Lait</div><div class="menu-item-desc">Batch Brew with 2:1 milk ratio.</div></div><div class="menu-item-price">$6.00</div></div>
+                <div class="menu-milks">
+                  <div class="menu-milks-label">House Dairy &amp; Alternative Milks</div>
+                  <div class="menu-milks-list">Whole Milk — Clover<br>Half &amp; Half — Clover<br>Oat — Numilk<br>Almond — Numilk</div>
+                </div>
+              </div>
+            </div>
+
+            {%- comment -%} MATCHA + TEA + ADDITIONAL {%- endcomment -%}
+            <div class="menu-cols menu-cols-3">
+              <div class="menu-col menu-col--olive">
+                <div class="menu-col-label">Matcha</div>
+                <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Matcha</div><div class="menu-item-desc">Ujihikari Single Origin, Matcha Direct. Made to order.</div></div><div class="menu-item-price">$7.00</div></div>
+                <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Matcha Cortado</div><div class="menu-item-desc">#003 Ceremonial, Matcha Direct. Equal part steamed milk.</div></div><div class="menu-item-price">$7.50</div></div>
+                <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Matcha Latte</div><div class="menu-item-desc">#003 Ceremonial, Matcha Direct. 1:3 part steamed milk.</div></div><div class="menu-item-price">$8.00</div></div>
+              </div>
+              <div class="menu-col menu-col--olive">
+                <div class="menu-col-label">Tea</div>
+                <div class="menu-simple-item"><span class="menu-simple-name">Bao Zhong</span><span class="menu-simple-price">$7.00</span></div>
+                <div class="menu-simple-item"><span class="menu-simple-name">Blue Jasmine</span><span class="menu-simple-price">$7.75</span></div>
+                <div class="menu-simple-item"><span class="menu-simple-name">Earl Grey</span><span class="menu-simple-price">$6.75</span></div>
+                <div class="menu-simple-item"><span class="menu-simple-name">Jade Cloud</span><span class="menu-simple-price">$7.00</span></div>
+                <div class="menu-simple-item"><span class="menu-simple-name">Peach Blossom</span><span class="menu-simple-price">$6.50</span></div>
+                <div class="menu-simple-item"><span class="menu-simple-name">Rooibos</span><span class="menu-simple-price">$6.00</span></div>
+              </div>
+              <div class="menu-col menu-col--olive">
+                <div class="menu-col-label">Additional</div>
+                <div class="menu-simple-item"><span class="menu-simple-name">Extra Milk</span><span class="menu-simple-price">$0.75</span></div>
+                <div class="menu-simple-item"><span class="menu-simple-name">Extra Shot</span><span class="menu-simple-price">$2.50</span></div>
+                <div class="menu-simple-item"><span class="menu-simple-name">Extra Matcha</span><span class="menu-simple-price">$3.00</span></div>
+              </div>
+            </div>
+
+          </div>{%- comment -%} end .boxx-menu-embed {%- endcomment -%}
+        </div>{%- comment -%} end .boxx-about__loc-menu-section {%- endcomment -%}
+
+      </div>{%- comment -%} end .boxx-about__inner {%- endcomment -%}
+    </section>
+
+  </div>{%- comment -%} end #boxx-panel-locations {%- endcomment -%}
+
+  {%- comment -%} ── PARTNERS PANEL ── {%- endcomment -%}
+  <div class="boxx-about__panel" id="boxx-panel-partners">
+
+    <section class="boxx-about__partners-intro">
+      <div class="boxx-about__inner">
+        <div class="boxx-about__partners-intro-grid">
+          <div>
+            <span class="boxx-about__eyebrow">{{ section.settings.partners_eyebrow | default: 'Who We Work With' }}</span>
+            <h2 class="boxx-about__section-title" style="margin-top:16px;">{{ section.settings.partners_title | default: 'Our Partners' }}</h2>
+            <p class="boxx-about__partners-body">{{ section.settings.partners_intro }}</p>
+          </div>
+          <div>
+            <p class="boxx-about__partners-body">{{ section.settings.partners_sub }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {%- comment -%}
+      Partners list is driven by a Shopify page (Online Store > Pages > Partners).
+      Format the page content as:
+        <h3>Origin Partners</h3>
+        <ul>
+          <li>Partner Name | Region</li>
+        </ul>
+      The Liquid below parses each list item splitting on " | " for name and region.
+      If no " | " separator is present the full text renders as the name with no region.
+    {%- endcomment -%}
+
+    {%- if partners_page != blank and partners_page.content != blank -%}
+      <section class="boxx-about__partners-list-section">
+        <div class="boxx-about__inner">
+          {%- assign content_sections = partners_page.content | split: '<h3>' -%}
+          <div class="boxx-about__partners-grid">
+            {%- for content_section in content_sections -%}
+              {%- if content_section == blank -%}{%- continue -%}{%- endif -%}
+              {%- assign parts = content_section | split: '</h3>' -%}
+              {%- assign group_label = parts[0] | strip_html | strip -%}
+              {%- assign group_body  = parts[1] -%}
+              {%- if group_label == blank -%}{%- continue -%}{%- endif -%}
+              <div class="boxx-about__partner-group">
+                <span class="boxx-about__partner-group-label">{{ group_label }}</span>
+                {%- assign list_items = group_body | split: '<li>' -%}
+                <div class="boxx-about__partner-list">
+                  {%- for item in list_items -%}
+                    {%- assign clean = item | split: '</li>' | first | strip_html | strip -%}
+                    {%- if clean == blank -%}{%- continue -%}{%- endif -%}
+                    {%- assign entry_parts = clean | split: ' | ' -%}
+                    <div class="boxx-about__partner-entry">
+                      <span class="boxx-about__partner-name">{{ entry_parts[0] | strip }}</span>
+                      {%- if entry_parts[1] != blank -%}
+                        <span class="boxx-about__partner-region">{{ entry_parts[1] | strip }}</span>
+                      {%- endif -%}
+                    </div>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      </section>
+    {%- endif -%}
+
+  </div>
+
+  {%- comment -%} ── JOIN THE TEAM PANEL ── {%- endcomment -%}
+  <div class="boxx-about__panel" id="boxx-panel-join">
+
+    <section class="boxx-about__join-hero">
+      <div class="boxx-about__inner">
+        <div class="boxx-about__join-hero-grid">
+          <div>
+            <span class="boxx-about__eyebrow">{{ section.settings.join_eyebrow | default: 'Careers' }}</span>
+            <h2 class="boxx-about__section-title" style="margin-top:16px;">{{ section.settings.join_title | default: 'Join the Team' }}</h2>
+            <p class="boxx-about__join-body">{{ section.settings.join_body }}</p>
+
+            <div>
+              <button class="boxx-about__cta" id="boxx-intro-btn">
+                {{ section.settings.join_cta_label | default: 'Send an Introduction' }}
+              </button>
+
+              <div class="boxx-about__intro-form" id="boxx-intro-form">
+                <p class="boxx-about__form-eyebrow">Say Hello</p>
+                <div class="boxx-about__form-row">
+                  <div class="boxx-about__form-group">
+                    <label class="boxx-about__form-label" for="boxx-intro-first">First Name</label>
+                    <input class="boxx-about__form-input" type="text" id="boxx-intro-first" placeholder="Jane" autocomplete="given-name">
+                  </div>
+                  <div class="boxx-about__form-group">
+                    <label class="boxx-about__form-label" for="boxx-intro-last">Last Name</label>
+                    <input class="boxx-about__form-input" type="text" id="boxx-intro-last" placeholder="Smith" autocomplete="family-name">
+                  </div>
+                </div>
+                <div class="boxx-about__form-row">
+                  <div class="boxx-about__form-group">
+                    <label class="boxx-about__form-label" for="boxx-intro-email">Email</label>
+                    <input class="boxx-about__form-input" type="email" id="boxx-intro-email" placeholder="you@email.com" autocomplete="email">
+                  </div>
+                  <div class="boxx-about__form-group">
+                    <label class="boxx-about__form-label" for="boxx-intro-area">Area of Interest</label>
+                    <select class="boxx-about__form-select" id="boxx-intro-area">
+                      <option value="" disabled selected>Select one</option>
+                      <option value="Roastery">Roastery</option>
+                      <option value="Wholesale">Wholesale</option>
+                      <option value="Consulting">Consulting</option>
+                      <option value="Events">Events</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="boxx-about__form-group" style="margin-bottom:0;">
+                  <label class="boxx-about__form-label" for="boxx-intro-message">Tell Us About Yourself</label>
+                  <textarea class="boxx-about__form-textarea" id="boxx-intro-message" placeholder="A few lines about your background and why you'd like to work with Boxx."></textarea>
+                </div>
+                <p class="boxx-about__form-error" id="boxx-intro-error">Please fill in all required fields.</p>
+                <div class="boxx-about__form-actions">
+                  <button class="boxx-about__cta" id="boxx-intro-submit">Submit</button>
+                  <button class="boxx-about__form-cancel" id="boxx-intro-cancel">Cancel</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="boxx-about__join-stats">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'join_stat' -%}
+                <div class="boxx-about__join-stat" {{ block.shopify_attributes }}>
+                  <p class="boxx-about__join-stat-num">{{ block.settings.number }}</p>
+                  <p class="boxx-about__join-stat-label">{{ block.settings.label }}</p>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {%- comment -%} CURRENT OPENINGS {%- endcomment -%}
+    <section class="boxx-about__roles">
+      <div class="boxx-about__inner">
+        <div class="boxx-about__section-header">
+          <span class="boxx-about__eyebrow">{{ section.settings.roles_eyebrow | default: 'Open Positions' }}</span>
+          <h2 class="boxx-about__section-title">{{ section.settings.roles_title | default: 'Current Openings' }}</h2>
+        </div>
+        <div class="boxx-about__roles-list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'role' -%}
+              <div class="boxx-about__role-row" {{ block.shopify_attributes }}>
+                <div class="boxx-about__role-left">
+                  <span class="boxx-about__role-title">{{ block.settings.title }}</span>
+                  <span class="boxx-about__role-location">{{ block.settings.location }}</span>
+                </div>
+                <span class="boxx-about__role-type">{{ block.settings.type }}</span>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+
+    <div class="boxx-about__join-footer">
+      <div class="boxx-about__inner">
+        <p class="boxx-about__join-footer-text">{{ section.settings.join_footer_text | default: "Don't see a role that fits? We're always open to hearing from good people." }}</p>
+        <button class="boxx-about__cta boxx-about__cta--inv" id="boxx-getintouch-btn">
+          {{ section.settings.join_footer_cta | default: 'Get in Touch' }}
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="boxx-about__panel" id="boxx-panel-night">
+
+    {%- comment -%} HEADER {%- endcomment -%}
+    <div class="bn-panel-header">
+      <h2 class="bn-panel-hero__title">Night at Boxx</h2>
+      <p class="bn-panel-hero__sub">Thursday – Saturday &nbsp;·&nbsp; 6–11PM</p>
+    </div>
+
+    {%- comment -%} ABOUT {%- endcomment -%}
+    <div class="bn-panel-about">
+      <p>Coffee is best shared. We built Night at Boxx to extend that; a space for the community to explore coffee and tea mocktails after dark. This is an expression of our learnings from our shop and our work in competition seasons past, translated into something you can drink at night. Come and grab a drink with us.</p>
+    </div>
+
+    {%- comment -%} THREE-COL: CTAs / Address / Map {%- endcomment -%}
+    <div class="bn-panel-three">
+
+      <div class="bn-panel-col bn-panel-col--cta">
+        <p class="bn-panel-col__label">Reserve</p>
+        <a
+          class="bn-panel-btn bn-panel-btn--primary"
+          id="night-resy-cta"
+          href="https://resy.com/cities/los-angeles-ca/venues/boxx-coffee-roasters-co"
+          target="_blank"
+          rel="noopener"
+        >Reserve a Table</a>
+        <a
+          class="bn-panel-btn bn-panel-btn--ghost"
+          id="night-directions-cta"
+          href="https://www.google.com/maps/place/Boxx+Coffee+Roasters+Co./@34.0448445,-118.2362834,17z/data=!4m15!1m8!3m7!1s0x80c2c63e9fa15da1:0xa7282d3f0ccbc0b8!2s950+E+3rd+St,+Los+Angeles,+CA+90013!3b1!8m2!3d34.045035!4d-118.2334745!16s%2Fg%2F11m5hpd5rx!3m5!1s0x80c2c7ac177ca8f3:0xd7799b09c87532b!8m2!3d34.0457869!4d-118.233556!16s%2Fg%2F11j2y216pl"
+          target="_blank"
+          rel="noopener"
+        >Get Directions</a>
+      </div>
+
+      <div class="bn-panel-col bn-panel-col--address">
+        <p class="bn-panel-col__label">Location</p>
+        <p class="bn-panel-address">950 E 3rd St<br>Arts District<br>Los Angeles CA 90013</p>
+        <div class="bn-panel-address-hours">
+          <p class="bn-panel-col__label">Hours</p>
+          <p class="bn-panel-address">Thursday – Saturday<br>6PM – 11PM</p>
+        </div>
+      </div>
+
+      <div class="bn-panel-col bn-panel-col--map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6611.850633502803!2d-118.23843227418922!3d34.04578680374146!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2c7ac177ca8f3%3A0xd7799b09c87532b!2sBoxx%20Coffee%20Roasters%20Co.!5e0!3m2!1sen!2sus!4v1774388342553!5m2!1sen!2sus"
+          width="100%"
+          height="100%"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Boxx Coffee Roasters, 950 E 3rd St, Arts District Los Angeles"
+        ></iframe>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  // Tab switching
+  (function() {
+    var tabs = document.querySelectorAll('.boxx-about__tab');
+    var panels = document.querySelectorAll('.boxx-about__panel');
+    var tabnav = document.querySelector('.boxx-about__tabnav');
+
+    tabs.forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        tabs.forEach(function(t) { t.classList.remove('active'); });
+        panels.forEach(function(p) { p.classList.remove('active'); });
+        tab.classList.add('active');
+        var panel = document.getElementById('boxx-panel-' + tab.dataset.tab);
+        if (panel) panel.classList.add('active');
+        if (tab.dataset.tab === 'night') {
+          tabnav.classList.add('boxx-about__tabnav--night');
+        } else {
+          tabnav.classList.remove('boxx-about__tabnav--night');
+        }
+        document.querySelector('.boxx-about__tabnav').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  })();
+
+  // IntersectionObserver animations
+  (function() {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.boxx-about__animate').forEach(function(el) {
+      observer.observe(el);
+    });
+  })();
+
+  // Intro form toggle
+  (function() {
+    var btn = document.getElementById('boxx-intro-btn');
+    var form = document.getElementById('boxx-intro-form');
+    var cancel = document.getElementById('boxx-intro-cancel');
+
+    if (btn) btn.addEventListener('click', function() {
+      form.classList.add('active');
+      btn.style.display = 'none';
+    });
+
+    if (cancel) cancel.addEventListener('click', function() {
+      form.classList.remove('active');
+      btn.style.display = 'inline-block';
+    });
+  })();
+
+  // Intro form Klaviyo submission
+  (function() {
+    var submitBtn = document.getElementById('boxx-intro-submit');
+    if (!submitBtn) return;
+
+    submitBtn.addEventListener('click', function() {
+      var email    = document.getElementById('boxx-intro-email').value.trim();
+      var first    = document.getElementById('boxx-intro-first').value.trim();
+      var last     = document.getElementById('boxx-intro-last').value.trim();
+      var area     = document.getElementById('boxx-intro-area').value;
+      var message  = document.getElementById('boxx-intro-message').value.trim();
+      var errorEl  = document.getElementById('boxx-intro-error');
+      var form     = document.getElementById('boxx-intro-form');
+
+      if (!email || !first || !area) {
+        errorEl.style.display = 'block';
+        return;
+      }
+      errorEl.style.display = 'none';
+
+      var publicKey = {{ settings.klaviyo_public_key | json }};
+      var listId    = {{ section.settings.intro_klaviyo_list_id | json }};
+
+      if (!publicKey || !listId) {
+        console.warn('Boxx: Klaviyo public key or intro list ID not set in theme settings.');
+        return;
+      }
+
+      submitBtn.textContent = 'Sending...';
+      submitBtn.disabled = true;
+
+      fetch('https://a.klaviyo.com/api/profile-subscription-bulk-create-jobs/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'revision': '2024-02-15',
+          'Authorization': 'Klaviyo-API-Key ' + publicKey
+        },
+        body: JSON.stringify({
+          data: {
+            type: 'profile-subscription-bulk-create-job',
+            attributes: {
+              profiles: {
+                data: [{
+                  type: 'profile',
+                  attributes: {
+                    email: email,
+                    first_name: first,
+                    last_name: last,
+                    properties: {
+                      area_of_interest: area,
+                      message: message,
+                      source: 'Team Introduction Form'
+                    }
+                  }
+                }]
+              }
+            },
+            relationships: {
+              list: {
+                data: { type: 'list', id: listId }
+              }
+            }
+          }
+        })
+      })
+      .then(function() {
+        form.innerHTML = '<p class="boxx-about__form-success">Thank you, ' + first + '. We\'ll be in touch.</p>';
+      })
+      .catch(function() {
+        submitBtn.textContent = 'Submit';
+        submitBtn.disabled = false;
+        errorEl.textContent = 'Something went wrong. Please try again.';
+        errorEl.style.display = 'block';
+      });
+    });
+  })();
+
+  // Get in Touch scrolls to intro form and opens it
+  (function() {
+    var gitBtn = document.getElementById('boxx-getintouch-btn');
+    if (!gitBtn) return;
+    gitBtn.addEventListener('click', function() {
+      document.querySelector('.boxx-about__tab[data-tab="join"]').click();
+      setTimeout(function() {
+        var introBtn = document.getElementById('boxx-intro-btn');
+        if (introBtn) introBtn.click();
+        document.getElementById('boxx-intro-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    });
+  })();
+
+  // Night at Boxx — GA4 conversion events
+  (function() {
+    var resyBtn = document.getElementById('night-resy-cta');
+    var directionsBtn = document.getElementById('night-directions-cta');
+    if (resyBtn) {
+      resyBtn.addEventListener('click', function() {
+        if (typeof gtag === 'function') {
+          gtag('event', 'night_resy_click', { event_category: 'Night at Boxx', event_label: 'Resy CTA' });
+        }
+      });
+    }
+    if (directionsBtn) {
+      directionsBtn.addEventListener('click', function() {
+        if (typeof gtag === 'function') {
+          gtag('event', 'night_directions_click', { event_category: 'Night at Boxx', event_label: 'Directions CTA' });
+        }
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "About Page",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "hero_eyebrow",
+      "label": "Eyebrow",
+      "default": "About Us"
+    },
+    {
+      "type": "text",
+      "id": "hero_headline",
+      "label": "Headline",
+      "default": "Better Coffee, Every Day."
+    },
+    {
+      "type": "textarea",
+      "id": "hero_sub",
+      "label": "Subheading",
+      "default": "Founded in Istanbul in 2015. Established in Los Angeles in 2021. We source from trusted producers and long-time partners around the world."
+    },
+    {
+      "type": "header",
+      "content": "Values"
+    },
+    {
+      "type": "text",
+      "id": "values_eyebrow",
+      "label": "Eyebrow",
+      "default": "What We Stand For"
+    },
+    {
+      "type": "text",
+      "id": "values_title",
+      "label": "Title",
+      "default": "Our Philosophy"
+    },
+    {
+      "type": "header",
+      "content": "Story"
+    },
+    {
+      "type": "text",
+      "id": "story_eyebrow",
+      "label": "Eyebrow",
+      "default": "Our Story"
+    },
+    {
+      "type": "text",
+      "id": "story_meta_1_label",
+      "label": "Meta 1 label",
+      "default": "Founded"
+    },
+    {
+      "type": "text",
+      "id": "story_meta_1_value",
+      "label": "Meta 1 value",
+      "default": "Istanbul, 2015"
+    },
+    {
+      "type": "text",
+      "id": "story_meta_2_label",
+      "label": "Meta 2 label",
+      "default": "Established in LA"
+    },
+    {
+      "type": "text",
+      "id": "story_meta_2_value",
+      "label": "Meta 2 value",
+      "default": "Los Angeles, 2021"
+    },
+    {
+      "type": "text",
+      "id": "story_meta_3_label",
+      "label": "Meta 3 label",
+      "default": "Origins"
+    },
+    {
+      "type": "text",
+      "id": "story_meta_3_value",
+      "label": "Meta 3 value",
+      "default": "Africa, Latin America & Asia Pacific"
+    },
+    {
+      "type": "textarea",
+      "id": "story_pull",
+      "label": "Pull quote"
+    },
+    {
+      "type": "richtext",
+      "id": "story_body",
+      "label": "Story body"
+    },
+    {
+      "type": "header",
+      "content": "Team"
+    },
+    {
+      "type": "text",
+      "id": "team_eyebrow",
+      "label": "Eyebrow",
+      "default": "The People"
+    },
+    {
+      "type": "text",
+      "id": "team_title",
+      "label": "Title",
+      "default": "Our Team"
+    },
+    {
+      "type": "header",
+      "content": "Locations Tab"
+    },
+    {
+      "type": "text",
+      "id": "locations_eyebrow",
+      "label": "Eyebrow",
+      "default": "Find Us"
+    },
+    {
+      "type": "text",
+      "id": "locations_title",
+      "label": "Title",
+      "default": "Our Locations"
+    },
+    {
+      "type": "header",
+      "content": "Los Angeles Location"
+    },
+    {
+      "type": "text",
+      "id": "la_eyebrow",
+      "label": "Location eyebrow",
+      "default": "Los Angeles · Arts District"
+    },
+    {
+      "type": "text",
+      "id": "la_city",
+      "label": "City name",
+      "default": "Los Angeles"
+    },
+    {
+      "type": "text",
+      "id": "la_address",
+      "label": "Street address",
+      "default": "950 E 3rd St, Ste 102"
+    },
+    {
+      "type": "text",
+      "id": "la_city_state",
+      "label": "City, state, zip",
+      "default": "Los Angeles, CA 90013"
+    },
+    {
+      "type": "text",
+      "id": "la_hours",
+      "label": "Hours",
+      "default": "Everyday · 7am – 6pm"
+    },
+    {
+      "type": "text",
+      "id": "la_email",
+      "label": "Email",
+      "default": "hello@boxxcoffee.com"
+    },
+    {
+      "type": "text",
+      "id": "la_phone",
+      "label": "Phone (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Istanbul Location"
+    },
+    {
+      "type": "text",
+      "id": "ist_eyebrow",
+      "label": "Location eyebrow",
+      "default": "Istanbul · Maslak"
+    },
+    {
+      "type": "text",
+      "id": "ist_city",
+      "label": "City name",
+      "default": "Istanbul"
+    },
+    {
+      "type": "text",
+      "id": "ist_address",
+      "label": "Street address",
+      "default": "Maslak Atatürk Oto Sanayi Sit. 2. Kısım 14. Sok. No: 469"
+    },
+    {
+      "type": "text",
+      "id": "ist_city_district",
+      "label": "District / city",
+      "default": "Sarıyer / Istanbul"
+    },
+    {
+      "type": "text",
+      "id": "ist_hours",
+      "label": "Hours",
+      "default": "Mon – Fri · 10am – 6pm"
+    },
+    {
+      "type": "text",
+      "id": "ist_email",
+      "label": "Email",
+      "default": "coffee@boxxcoffee.com"
+    },
+    {
+      "type": "header",
+      "content": "Menu (Locations Tab)"
+    },
+    {
+      "type": "text",
+      "id": "menu_eyebrow",
+      "label": "Menu section eyebrow",
+      "default": "What We Serve"
+    },
+    {
+      "type": "text",
+      "id": "menu_title",
+      "label": "Menu section title",
+      "default": "Drink Menu"
+    },
+    {
+      "type": "text",
+      "id": "sig_eyebrow",
+      "label": "Signature drink eyebrow",
+      "default": "Monthly Signature Drink"
+    },
+    {
+      "type": "text",
+      "id": "sig_name",
+      "label": "Signature drink name",
+      "default": "Deep Purple"
+    },
+    {
+      "type": "textarea",
+      "id": "sig_desc",
+      "label": "Signature drink description",
+      "default": "Our iteration of a hot chocolate. Comprised of 100% single origin cocoa from Uganda and steamed milk that is freeze-distilled to half its volume. Rich, decadent, and yes — it is purple."
+    },
+    {
+      "type": "text",
+      "id": "sig_price",
+      "label": "Signature drink price",
+      "default": "$6.50"
+    },
+    {
+      "type": "header",
+      "content": "Partners Tab"
+    },
+    {
+      "type": "page",
+      "id": "partners_page",
+      "label": "Partners content page"
+    },
+    {
+      "type": "text",
+      "id": "partners_eyebrow",
+      "label": "Eyebrow",
+      "default": "Who We Work With"
+    },
+    {
+      "type": "text",
+      "id": "partners_title",
+      "label": "Title",
+      "default": "Our Partners"
+    },
+    {
+      "type": "textarea",
+      "id": "partners_intro",
+      "label": "Intro body left"
+    },
+    {
+      "type": "textarea",
+      "id": "partners_sub",
+      "label": "Intro body right"
+    },
+    {
+      "type": "header",
+      "content": "Join the Team Tab"
+    },
+    {
+      "type": "text",
+      "id": "join_eyebrow",
+      "label": "Eyebrow",
+      "default": "Careers"
+    },
+    {
+      "type": "text",
+      "id": "join_title",
+      "label": "Title",
+      "default": "Join the Team"
+    },
+    {
+      "type": "textarea",
+      "id": "join_body",
+      "label": "Body"
+    },
+    {
+      "type": "text",
+      "id": "join_cta_label",
+      "label": "CTA label",
+      "default": "Send an Introduction"
+    },
+    {
+      "type": "text",
+      "id": "intro_klaviyo_list_id",
+      "label": "Klaviyo list ID (Team Introductions)"
+    },
+    {
+      "type": "text",
+      "id": "roles_eyebrow",
+      "label": "Openings eyebrow",
+      "default": "Open Positions"
+    },
+    {
+      "type": "text",
+      "id": "roles_title",
+      "label": "Openings title",
+      "default": "Current Openings"
+    },
+    {
+      "type": "textarea",
+      "id": "join_footer_text",
+      "label": "Footer text",
+      "default": "Don't see a role that fits? We're always open to hearing from good people."
+    },
+    {
+      "type": "text",
+      "id": "join_footer_cta",
+      "label": "Footer CTA label",
+      "default": "Get in Touch"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Philosophy Value",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Body"
+        }
+      ]
+    },
+    {
+      "type": "team_member",
+      "name": "Team Member",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Role"
+        }
+      ]
+    },
+    {
+      "type": "join_stat",
+      "name": "Join Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number / Year"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        }
+      ]
+    },
+    {
+      "type": "role",
+      "name": "Open Role",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Role title"
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "label": "Location",
+          "default": "Los Angeles"
+        },
+        {
+          "type": "select",
+          "id": "type",
+          "label": "Type",
+          "options": [
+            { "value": "Full Time", "label": "Full Time" },
+            { "value": "Part Time", "label": "Part Time" },
+            { "value": "Contract",  "label": "Contract"  }
+          ],
+          "default": "Full Time"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Page",
+      "blocks": [
+        { "type": "value" },
+        { "type": "value" },
+        { "type": "value" },
+        { "type": "team_member" },
+        { "type": "team_member" },
+        { "type": "team_member" },
+        { "type": "team_member" },
+        { "type": "join_stat" },
+        { "type": "join_stat" },
+        { "type": "join_stat" },
+        { "type": "role" }
+      ]
+    }
+  ]
+}
+{% endschema %}

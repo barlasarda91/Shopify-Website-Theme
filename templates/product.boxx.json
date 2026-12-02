@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "boxx_product": {
+      "type": "boxx-product",
+      "settings": {}
+    }
+  },
+  "order": ["boxx_product"]
+}

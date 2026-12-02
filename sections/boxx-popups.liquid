@@ -1,0 +1,207 @@
+{% comment %}
+  BOXX POP-UPS SECTION
+  Renders upcoming and archive pop-up grids from the `pop_up` metaobject.
+  Includes Collab With Us form (Klaviyo wiring handled in theme.liquid or a separate script).
+
+  Metaobject type handle: pop_up
+  Required fields: title, type, start_date, venue_name, short_description, image
+  See metaobject-setup.md for full field list.
+{% endcomment %}
+
+{{ 'section-boxx-popups.css' | asset_url | stylesheet_tag }}
+
+<div class="boxx-popups">
+
+  {%- comment -%} ---------- HEADER ---------- {%- endcomment -%}
+  <header class="boxx-popups__header">
+    <div class="boxx-popups__header-inner">
+      <div class="boxx-popups__header-text">
+        <div class="boxx-popups__eyebrow">{{ section.settings.eyebrow }}</div>
+        <h1 class="boxx-popups__title">{{ section.settings.title }}</h1>
+        {%- if section.settings.intro != blank -%}
+          <div class="boxx-popups__sub">{{ section.settings.intro }}</div>
+        {%- endif -%}
+      </div>
+      <div class="boxx-popups__header-cta">
+        <a href="#collab" class="boxx-btn boxx-btn--primary">{{ section.settings.cta_label | default: 'Collab With Us' }}</a>
+      </div>
+    </div>
+  </header>
+
+  {%- comment -%} ---------- DATA: split upcoming vs archive ---------- {%- endcomment -%}
+  {%- assign all_popups = shop.metaobjects.pop_up.values -%}
+  {%- comment -%}
+    Use ISO 8601 date strings for comparison. They sort correctly as strings,
+    which sidesteps Liquid's unreliable integer coercion of Unix timestamps.
+  {%- endcomment -%}
+  {%- assign now_iso = 'now' | date: '%Y-%m-%dT%H:%M:%S' -%}
+
+  {%- assign upcoming_count = 0 -%}
+  {%- assign archive_count = 0 -%}
+
+  {%- for popup in all_popups -%}
+    {%- liquid
+      if popup.end_date != blank
+        assign compare_iso = popup.end_date | date: '%Y-%m-%dT%H:%M:%S'
+      else
+        assign compare_iso = popup.start_date | date: '%Y-%m-%dT%H:%M:%S'
+      endif
+
+      if compare_iso >= now_iso
+        assign upcoming_count = upcoming_count | plus: 1
+      else
+        assign archive_count = archive_count | plus: 1
+      endif
+    -%}
+  {%- endfor -%}
+
+  {%- comment -%} ---------- UPCOMING ---------- {%- endcomment -%}
+  {%- if upcoming_count > 0 -%}
+  <section class="boxx-popups__section">
+    <div class="boxx-popups__section-inner">
+      <div class="boxx-popups__section-eyebrow">
+        {{ section.settings.upcoming_eyebrow | default: 'Upcoming' }}
+        <span class="boxx-popups__section-count">{{ upcoming_count }} scheduled</span>
+      </div>
+      <h2 class="boxx-popups__section-title">{{ section.settings.upcoming_title | default: 'On the calendar.' }}</h2>
+
+      <div class="boxx-popups__grid">
+        {%- assign sorted_upcoming = all_popups | sort: 'start_date' -%}
+        {%- for popup in sorted_upcoming -%}
+          {%- liquid
+            if popup.end_date != blank
+              assign compare_iso = popup.end_date | date: '%Y-%m-%dT%H:%M:%S'
+            else
+              assign compare_iso = popup.start_date | date: '%Y-%m-%dT%H:%M:%S'
+            endif
+          -%}
+          {%- if compare_iso >= now_iso -%}
+            {%- render 'boxx-popup-card', popup: popup, variant: 'upcoming' -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- comment -%} ---------- ARCHIVE ---------- {%- endcomment -%}
+  {%- if archive_count > 0 -%}
+  <section class="boxx-popups__section">
+    <div class="boxx-popups__section-inner">
+      <div class="boxx-popups__section-eyebrow">
+        {{ section.settings.archive_eyebrow | default: 'Archive' }}
+        <span class="boxx-popups__section-count">Previous collaborations</span>
+      </div>
+      <h2 class="boxx-popups__section-title">{{ section.settings.archive_title | default: 'What we’ve done.' }}</h2>
+
+      <div class="boxx-popups__grid boxx-popups__grid--archive">
+        {%- assign sorted_archive = all_popups | sort: 'start_date' | reverse -%}
+        {%- for popup in sorted_archive -%}
+          {%- liquid
+            if popup.end_date != blank
+              assign compare_iso = popup.end_date | date: '%Y-%m-%dT%H:%M:%S'
+            else
+              assign compare_iso = popup.start_date | date: '%Y-%m-%dT%H:%M:%S'
+            endif
+          -%}
+          {%- if compare_iso < now_iso -%}
+            {%- render 'boxx-popup-card', popup: popup, variant: 'archive' -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- comment -%} ---------- COLLAB WITH US ---------- {%- endcomment -%}
+  <section class="boxx-popups__collab" id="collab">
+    <div class="boxx-popups__collab-inner">
+      <div class="boxx-popups__collab-text">
+        <div class="boxx-popups__collab-eyebrow">{{ section.settings.collab_eyebrow | default: 'Collab With Us' }}</div>
+        <h2 class="boxx-popups__collab-title">{{ section.settings.collab_title | default: 'Have something in mind?' }}</h2>
+        <div class="boxx-popups__collab-body">
+          {{ section.settings.collab_body }}
+        </div>
+      </div>
+
+      <form class="boxx-popups__form" id="boxx-collab-form" novalidate>
+        <div class="boxx-popups__form-row">
+          <div class="boxx-popups__field">
+            <label class="boxx-popups__field-label" for="collab-name">Your Name</label>
+            <input class="boxx-popups__field-input" type="text" id="collab-name" name="name" required>
+          </div>
+          <div class="boxx-popups__field">
+            <label class="boxx-popups__field-label" for="collab-email">Email</label>
+            <input class="boxx-popups__field-input" type="email" id="collab-email" name="email" required>
+          </div>
+        </div>
+
+        <div class="boxx-popups__field">
+          <label class="boxx-popups__field-label" for="collab-org">Business or Project</label>
+          <input class="boxx-popups__field-input" type="text" id="collab-org" name="organization" placeholder="Optional">
+        </div>
+
+        <div class="boxx-popups__field">
+          <label class="boxx-popups__field-label" for="collab-type">Type of Collab</label>
+          <select class="boxx-popups__field-select" id="collab-type" name="collab_type">
+            <option value="">Select one</option>
+            <option value="host">At Boxx — you come to us</option>
+            <option value="travel">On the Road — we come to you</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+
+        <div class="boxx-popups__field">
+          <label class="boxx-popups__field-label" for="collab-message">What’s the idea</label>
+          <textarea class="boxx-popups__field-textarea" id="collab-message" name="message" placeholder="Dates, format, what you’re hoping for" required></textarea>
+        </div>
+
+        <div class="boxx-popups__form-messages">
+          <div class="boxx-popups__form-error" id="collab-form-error" hidden></div>
+          <div class="boxx-popups__form-success" id="collab-form-success" hidden>Got it. We’ll be in touch.</div>
+        </div>
+
+        <button type="submit" class="boxx-btn boxx-btn--on-dark"
+          data-public-key="{{ settings.klaviyo_public_key | default: 'UG6XDY' }}"
+          data-list-id="{{ section.settings.collab_klaviyo_list_id }}">Send Inquiry</button>
+      </form>
+    </div>
+  </section>
+
+</div>
+
+<script src="{{ 'section-boxx-popups.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Boxx Pop-Ups",
+  "tag": "section",
+  "class": "boxx-popups-wrapper",
+  "settings": [
+    { "type": "header", "content": "Page Header" },
+    { "type": "text",     "id": "eyebrow",  "label": "Eyebrow",  "default": "Pop-Ups" },
+    { "type": "text",     "id": "title",    "label": "Title",    "default": "Where we are. Where we’ll be." },
+    { "type": "textarea", "id": "intro",    "label": "Intro copy",
+      "default": "Collaborations at the bar and appearances off-site. We host guests. We travel. Everything scheduled ahead, everything we’ve already done." },
+    { "type": "text",     "id": "cta_label", "label": "Header CTA label", "default": "Collab With Us" },
+
+    { "type": "header", "content": "Upcoming Section" },
+    { "type": "text", "id": "upcoming_eyebrow", "label": "Eyebrow", "default": "Upcoming" },
+    { "type": "text", "id": "upcoming_title",   "label": "Title",   "default": "On the calendar." },
+
+    { "type": "header", "content": "Archive Section" },
+    { "type": "text", "id": "archive_eyebrow", "label": "Eyebrow", "default": "Archive" },
+    { "type": "text", "id": "archive_title",   "label": "Title",   "default": "What we’ve done." },
+
+    { "type": "header", "content": "Collab With Us Section" },
+    { "type": "text", "id": "collab_eyebrow", "label": "Eyebrow", "default": "Collab With Us" },
+    { "type": "text", "id": "collab_title",   "label": "Title",   "default": "Have something in mind?" },
+    { "type": "richtext", "id": "collab_body", "label": "Body",
+      "default": "<p>We host two to three collaborations a month at the bar and travel when it’s worth the trip. Wine people, chefs, roasters, artists, anyone making something specific.</p><p>Tell us what you have in mind. We read every inquiry.</p>" },
+    { "type": "text", "id": "collab_klaviyo_list_id", "label": "Klaviyo List ID (Collab Enquiries)" }
+  ],
+  "presets": [
+    { "name": "Boxx Pop-Ups" }
+  ]
+}
+{% endschema %}

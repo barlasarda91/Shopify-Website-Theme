@@ -1,0 +1,128 @@
+{% comment %}
+  BOXX POP-UP CARD SNIPPET
+  Used by sections/boxx-popups.liquid.
+
+  Params:
+    popup   — metaobject entry
+    variant — 'upcoming' or 'archive'
+
+  Behavior:
+    - Card itself is not clickable
+    - Hover state adds a subtle lift
+    - The action link (Join Us / Reserve Tickets / Details) is a direct <a> to:
+      1. event_product.url if set
+      2. external_link_url if set
+      3. Otherwise no link rendered
+{% endcomment %}
+
+{%- liquid
+  assign popup_type_lower = popup.type | downcase
+  assign tag_class = 'boxx-popups__tag--travel'
+  assign tag_label = 'On the Road'
+  if popup_type_lower == 'host'
+    assign tag_class = 'boxx-popups__tag--host'
+    assign tag_label = 'At Boxx'
+  endif
+
+  assign start_formatted = popup.start_date | date: '%a, %b %-d'
+  assign end_formatted = ''
+  if popup.end_date != blank
+    assign same_day = popup.start_date | date: '%Y-%m-%d'
+    assign end_day = popup.end_date | date: '%Y-%m-%d'
+    if same_day != end_day
+      assign end_formatted = popup.end_date | date: '%a, %b %-d'
+    endif
+  endif
+
+  if variant == 'archive'
+    assign date_display = popup.start_date | date: '%b %Y'
+  else
+    assign date_display = start_formatted
+    if end_formatted != blank
+      assign date_display = start_formatted | append: ' – ' | append: end_formatted
+    endif
+    if popup.time_label != blank
+      assign date_display = date_display | append: ' · ' | append: popup.time_label
+    endif
+  endif
+
+  assign card_class = 'boxx-popups__card'
+  if variant == 'archive'
+    assign card_class = card_class | append: ' boxx-popups__card--archive'
+  endif
+
+  comment
+    Determine action link:
+    - Event product takes priority (internal Shopify product, same tab)
+    - External link URL is the fallback (opens in new tab)
+
+    Note on field types:
+    - URL fields return URL objects — coerce with | append: '' before blank check
+    - Product reference fields: access the product via .value (Shopify
+      metaobject product references need explicit dereferencing).
+  endcomment
+  assign action_url = ''
+  assign action_label = ''
+  assign action_external = false
+
+  assign ext_url_str = popup.external_link_url | append: ''
+
+  assign event_product_obj = popup.event_product.value
+  if event_product_obj == blank
+    assign event_product_obj = popup.event_product
+  endif
+  assign event_product_url = event_product_obj.url | default: ''
+
+  if event_product_url != blank
+    assign action_url = event_product_url
+    assign action_label = popup.external_link_label | default: 'Reserve Tickets'
+  elsif ext_url_str != blank
+    assign action_url = ext_url_str
+    assign action_label = popup.external_link_label | default: 'Details'
+    assign action_external = true
+  endif
+-%}
+
+<div class="{{ card_class }}">
+  <div class="boxx-popups__card-image">
+    {%- if popup.image != blank -%}
+      {%- if variant == 'archive' -%}
+        {{ popup.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: popup.title, widths: '300,600,900' }}
+      {%- else -%}
+        {{ popup.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: popup.title, widths: '450,900,1200' }}
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+  <div class="boxx-popups__card-body">
+    <div class="boxx-popups__card-meta-row">
+      <span class="boxx-popups__tag {{ tag_class }}">{{ tag_label }}</span>
+      <span class="boxx-popups__card-date">{{ date_display }}</span>
+    </div>
+    <h3 class="boxx-popups__card-title">{{ popup.title }}</h3>
+    <div class="boxx-popups__card-venue">
+      <span class="boxx-popups__card-venue-name">{{ popup.venue_name }}</span>
+      {%- if popup.venue_address != blank and variant != 'archive' -%}
+        <span class="boxx-popups__card-venue-sep"> · </span>{{ popup.venue_address }}
+      {%- endif -%}
+    </div>
+    {%- if variant != 'archive' -%}
+      <p class="boxx-popups__card-description">{{ popup.short_description | newline_to_br }}</p>
+      <div class="boxx-popups__card-footer">
+        <div class="boxx-popups__card-collab">
+          {%- if popup.collaborator_name != blank -%}
+            With <span class="boxx-popups__card-collab-name">{{ popup.collaborator_name }}</span>
+          {%- else -%}
+            {%- if popup_type_lower == 'travel' -%}Appearance{%- else -%}Hosted event{%- endif -%}
+          {%- endif -%}
+        </div>
+        {%- if action_url != blank -%}
+          <a class="boxx-popups__card-link"
+             href="{{ action_url }}"
+             {%- if action_external %} target="_blank" rel="noopener"{%- endif -%}>
+            {{ action_label }} →
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>

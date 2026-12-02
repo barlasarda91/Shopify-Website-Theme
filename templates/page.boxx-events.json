@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "boxx-events": {
+      "type": "boxx-events",
+      "settings": {}
+    }
+  },
+  "order": [
+    "boxx-events"
+  ]
+}

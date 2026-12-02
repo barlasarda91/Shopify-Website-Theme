@@ -1,0 +1,150 @@
+{%- style -%}
+  .boxx-our-story {
+    background: var(--color-ink, #1A1916);
+    padding: 64px 0;
+  }
+  .boxx-our-story__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .boxx-our-story__content {
+    max-width: 640px;
+  }
+  .boxx-our-story__eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(184, 175, 163, 0.50);
+    margin: 0 0 24px;
+  }
+  .boxx-our-story__headline {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: #F5EFE3;
+    margin: 0 0 20px;
+  }
+  .boxx-our-story__body {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.85;
+    letter-spacing: 0.01em;
+    color: rgba(184, 175, 163, 0.75);
+    margin: 0 0 32px;
+  }
+  .boxx-our-story__link {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #F5EFE3;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(184, 175, 163, 0.40);
+    padding-bottom: 2px;
+    display: inline-block;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .boxx-our-story__link:hover {
+    color: rgba(184, 175, 163, 0.75);
+    border-color: rgba(184, 175, 163, 0.20);
+  }
+  @media screen and (max-width: 989px) {
+    .boxx-our-story {
+      padding: 40px 0;
+    }
+    .boxx-our-story__inner {
+      padding: 0 20px;
+    }
+    .boxx-our-story__headline {
+      font-size: 26px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="boxx-our-story animate-in">
+  <div class="boxx-our-story__inner">
+    <div class="boxx-our-story__content">
+
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="boxx-our-story__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.headline != blank -%}
+        <h2 class="boxx-our-story__headline">{{ section.settings.headline }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.body_1 != blank -%}
+        <p class="boxx-our-story__body">{{ section.settings.body_1 }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.body_2 != blank -%}
+        <p class="boxx-our-story__body">{{ section.settings.body_2 }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
+        <a href="{{ section.settings.link_url }}" class="boxx-our-story__link">
+          {{- section.settings.link_label -}}
+        </a>
+      {%- endif -%}
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Our Story",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "OUR STORY"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Founded in Istanbul. Roasting in LA."
+    },
+    {
+      "type": "textarea",
+      "id": "body_1",
+      "label": "First paragraph",
+      "default": "Mert Soley and Altug Baser started roasting because they wanted more from the cup — clarity, complexity, and flavors that speak for themselves. In our coffees we care deeply about the clarity and complexity of the cup and we want the flavors to express themselves in an elegant manner."
+    },
+    {
+      "type": "textarea",
+      "id": "body_2",
+      "label": "Second paragraph",
+      "default": "We brought that pursuit to Los Angeles in 2021. Not to build a chain, but to brew better coffee together."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "READ OUR STORY"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Our Story"
+    }
+  ]
+}
+{% endschema %}

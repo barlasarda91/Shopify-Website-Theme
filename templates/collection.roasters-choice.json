@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "boxx_rc_collection": {
+      "type": "boxx-rc-collection",
+      "settings": {
+        "shop_collection": "coffee"
+      }
+    }
+  },
+  "order": ["boxx_rc_collection"]
+}

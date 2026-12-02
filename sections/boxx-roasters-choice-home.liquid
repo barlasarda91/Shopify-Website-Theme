@@ -1,0 +1,84 @@
+{%- comment -%}
+  Homepage: Roaster's Choice section, placed below the New Arrival carousel.
+{%- endcomment -%}
+{{ 'boxx-rc.css' | asset_url | stylesheet_tag }}
+{%- capture pairs_handle -%}{%- render 'boxx-rc-meta', field: 'pairs_handle' -%}{%- endcapture -%}
+{%- capture rc_handles_raw -%}{%- render 'boxx-rc-meta', field: 'handles' -%}{%- endcapture -%}
+{%- liquid
+  assign rc_handles = rc_handles_raw | split: ','
+  assign shop_url = routes.collections_url | append: '/coffee'
+  if section.settings.shop_collection != blank
+    assign shop_url = section.settings.shop_collection.url
+  endif
+-%}
+
+<section class="boxx-rc-home">
+  <div class="boxx-rc-wrap">
+    <div class="boxx-rc-home__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="boxx-rc-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2>{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.body != blank -%}
+        <p>{{ section.settings.body }}</p>
+      {%- endif -%}
+      <div><a class="boxx-rc-btn" href="{{ shop_url }}#roasters-choice">{{ section.settings.button_label }}</a></div>
+    </div>
+
+    <div class="boxx-rc-cards">
+      {%- for h in rc_handles -%}
+        {%- assign rc_product = all_products[h] -%}
+        {%- if rc_product != blank and rc_product.id != null -%}
+          {%- render 'boxx-rc-card', rc_product: rc_product, pairs_handle: pairs_handle -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Roaster's Choice",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Roaster's Choice"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "We choose the coffee. You choose how much."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Text",
+      "default": "Whether it's your first time trying us or you want more variety in your selection, Roaster's Choice is a good starting point. We send you the coffees we like brewing right now, sometimes ones that aren't on the website yet, so they may arrive with a placeholder label instead of our usual one."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop Roaster's Choice"
+    },
+    {
+      "type": "collection",
+      "id": "shop_collection",
+      "label": "Shop page collection",
+      "info": "The button opens this collection on the Roaster's Choice tab."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Roaster's Choice"
+    }
+  ]
+}
+{% endschema %}

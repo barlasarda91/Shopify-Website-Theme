@@ -1,0 +1,101 @@
+{%- comment -%}
+  Renders one coffee collection card.
+  Params:
+    product   (required) - the product object
+    group_id  (required) - process group slug for data-process
+    base_title(required) - deduped base title (farm name derived from it)
+    variant   (optional) - 'archive' for archived coffees; omitted for current
+{%- endcomment -%}
+{%- liquid
+  assign country_raw  = product.metafields.custom.country_coffee_product_page_.value
+  assign process_raw  = product.metafields.custom.process_coffee_product_page_.value
+  assign altitude_raw = product.metafields.custom.altitude_coffee_product_page_.value
+  assign producer_raw = product.metafields.custom.producer_coffee_product_page_.value
+  assign notes_raw    = product.metafields.custom.cup_notes_coffee_product_page_.value
+
+  assign is_archive = false
+  if variant == 'archive'
+    assign is_archive = true
+  endif
+
+  assign is_new = false
+  assign is_coming_soon = false
+  assign is_preorder = false
+  unless is_archive
+    if product.tags contains 'New Arrivals'
+      assign is_new = true
+    endif
+    if product.tags contains 'Coming Soon' or product.tags contains 'notify-pending'
+      assign is_coming_soon = true
+    endif
+    if product.tags contains 'Pre-Order'
+      assign is_preorder = true
+    endif
+  endunless
+
+  assign origin_parts = country_raw | replace: ' & ', '|' | replace: ', ', '|' | split: '|'
+  assign origin_slugs = ''
+  for origin_part in origin_parts
+    assign origin_slug_temp = origin_part | strip | downcase | replace: ' ', '-'
+    assign origin_slugs = origin_slugs | append: origin_slug_temp | append: ' '
+  endfor
+  assign origin_slugs = origin_slugs | strip
+
+  assign farm_name = base_title | split: ' - ' | last | strip
+
+  if is_archive
+    assign card_status = 'archive'
+  elsif is_coming_soon
+    assign card_status = 'coming-soon'
+  else
+    assign card_status = 'current'
+  endif
+-%}
+<div class="boxx-col-card-wrap">
+  <a href="{{ product.url }}"
+    class="boxx-col-card{% if is_archive %} boxx-col-card--archive{% endif %}"
+    data-status="{{ card_status }}"
+    data-process="{{ group_id }}"
+    data-origin="{{ origin_slugs }}">
+    {%- unless is_archive -%}
+      {%- if is_new -%}
+        <span class="boxx-col-card__new-tag">New Arrival</span>
+      {%- else -%}
+        <span class="boxx-col-card__new-tag--placeholder">New Arrival</span>
+      {%- endif -%}
+    {%- endunless -%}
+    <div class="boxx-col-card__image-wrap">
+      {%- if is_preorder -%}<span class="boxx-col-card__flag">Pre-Order</span>{%- endif -%}
+      {%- if product.featured_image -%}
+        <img src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="800" height="800" loading="lazy">
+      {%- endif -%}
+    </div>
+    <div class="boxx-col-card__info">
+      {%- if country_raw != blank -%}<p class="boxx-col-card__origin">{{ country_raw | upcase }}</p>{%- endif -%}
+      <p class="boxx-col-card__name">{{ farm_name }}</p>
+      {%- if notes_raw != blank -%}
+        {%- assign notes_list = notes_raw | split: ',' -%}
+        <p class="boxx-col-card__notes">{%- for note in notes_list -%}{{ note | strip }}{% unless forloop.last %}.{% endunless %} {%- endfor -%}</p>
+      {%- endif -%}
+      <div class="boxx-col-card__chips">
+        {%- if process_raw != blank -%}<span class="boxx-col-card__chip">{{ process_raw }}</span>{%- endif -%}
+        {%- if altitude_raw != blank -%}<span class="boxx-col-card__chip">{{ altitude_raw }}</span>{%- endif -%}
+        {%- if producer_raw != blank -%}<span class="boxx-col-card__chip">{{ producer_raw }}</span>{%- endif -%}
+      </div>
+      <div class="boxx-col-card__footer">
+        {%- if is_archive -%}
+          <p class="boxx-col-card__price">{{ product.price_min | money }}</p>
+          <p class="boxx-col-card__archive-note">We know. We miss it too.</p>
+        {%- elsif is_preorder -%}
+          <p class="boxx-col-card__price">{{ product.price_min | money }}</p>
+          <a href="{{ product.url }}" class="boxx-col-card__btn boxx-col-card__btn--primary">Pre-Order</a>
+        {%- elsif is_coming_soon -%}
+          <p class="boxx-col-card__coming-soon-label">Coming Soon</p>
+        {%- else -%}
+          <p class="boxx-col-card__price">{{ product.price_min | money }}</p>
+          <a href="{{ product.url }}" class="boxx-col-card__btn boxx-col-card__btn--primary">Add to Cart</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </a>
+</div>

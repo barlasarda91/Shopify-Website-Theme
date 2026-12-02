@@ -1,0 +1,1427 @@
+{%- liquid
+  assign product       = product
+  assign current_var   = product.selected_or_first_available_variant
+  assign is_available  = current_var.available
+  assign is_archive      = false
+  assign is_coming_soon  = false
+  assign is_preorder     = false
+  if product.collections
+    for c in product.collections
+      if c.handle == 'archive'
+        assign is_archive = true
+      endif
+    endfor
+  endif
+  for t in product.tags
+    if t == 'Coming Soon' or t == 'notify-pending'
+      assign is_coming_soon = true
+    endif
+    if t == 'Pre-Order'
+      assign is_preorder = true
+    endif
+  endfor
+
+  assign meta_country   = product.metafields.custom.country_coffee_product_page_.value
+  assign meta_process   = product.metafields.custom.process_coffee_product_page_.value
+  assign meta_altitude  = product.metafields.custom.altitude_coffee_product_page_.value
+  assign meta_varieties = product.metafields.custom.varieties_coffee_product_page_.value
+  assign meta_notes     = product.metafields.custom.cup_notes_coffee_product_page_.value
+  assign meta_producer  = product.metafields.custom.producer_coffee_product_page_.value
+  assign meta_region    = product.metafields.custom.region_coffee_product_page_.value
+  assign meta_type      = product.metafields.custom.type_coffee_product_page_.value
+  assign meta_desc      = product.metafields.custom.short_description_coffee_product_page_.value
+
+  assign farm_name = product.title | split: ' — ' | first | strip | split: ' - ' | last | strip
+-%}
+
+{%- style -%}
+  .boxx-pdp {
+    background: #F5EFE3;
+    min-height: 100vh;
+  }
+
+  /* ── Breadcrumb ── */
+  .boxx-pdp__breadcrumb {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 56px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .boxx-pdp__breadcrumb a,
+  .boxx-pdp__breadcrumb span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7A7268;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .boxx-pdp__breadcrumb a:hover { color: #1A1916; }
+  .boxx-pdp__breadcrumb .sep { color: #B8AFA3; }
+  .boxx-pdp__breadcrumb .current { color: #3D3A34; }
+
+  /* ── Hero ── */
+  .boxx-pdp__hero {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 56px 64px;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  /* ── Purchase column (left) ── */
+  .boxx-pdp__purchase {
+    padding-top: 16px;
+  }
+  .boxx-pdp__eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #6B6E4A;
+    margin-bottom: 8px;
+  }
+  .boxx-pdp__name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: #1A1916;
+    margin-bottom: 16px;
+  }
+  .boxx-pdp__tasting-notes {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    color: #3D3A34;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #B8AFA3;
+  }
+  .boxx-pdp__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .boxx-pdp__tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7A7268;
+    border: 1px solid #B8AFA3;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+  .boxx-pdp__short-desc {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: #3D3A34;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #B8AFA3;
+  }
+
+  /* ── Variant selectors ── */
+  .boxx-pdp__variant-group {
+    margin-bottom: 20px;
+  }
+  .boxx-pdp__variant-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7A7268;
+    display: block;
+    margin-bottom: 12px;
+  }
+  .boxx-pdp__variant-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .boxx-pdp__variant-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #1A1916;
+    background: transparent;
+    border: 1px solid #B8AFA3;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .boxx-pdp__variant-btn:hover { border-color: #3D3A34; }
+  .boxx-pdp__variant-btn.active {
+    background: #1A1916;
+    color: #F5EFE3;
+    border-color: #1A1916;
+  }
+  .boxx-pdp__variant-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    border-color: #B8AFA3;
+  }
+
+  /* ── CTA area ── */
+  .boxx-pdp__price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24px;
+    margin-bottom: 12px;
+  }
+  .boxx-pdp__price {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px;
+    font-weight: 300;
+    color: #3D3A34;
+    letter-spacing: 0.04em;
+  }
+  .boxx-pdp__btn-primary {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #F5EFE3;
+    background: #1A1916;
+    border: none;
+    padding: 14px 32px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    width: 100%;
+    display: block;
+    text-align: center;
+  }
+  .boxx-pdp__btn-primary:hover { background: #3D3A34; }
+  .boxx-pdp__shipping-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 300;
+    color: #7A7268;
+    letter-spacing: 0.04em;
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  /* ── Availability badge ── */
+  .boxx-pdp__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    margin-top: 40px;
+  }
+  .boxx-pdp__badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #7A7268;
+  }
+  .boxx-pdp__badge-dot--coming { background: #6B6E4A; }
+  .boxx-pdp__badge-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #7A7268;
+  }
+  .boxx-pdp__badge-text--coming { color: #6B6E4A; }
+
+  /* Coming soon banner */
+  .boxx-pdp__coming-banner {
+    background: #6B6E4A;
+    padding: 24px 32px;
+    margin-bottom: 16px;
+  }
+  .boxx-pdp__coming-banner-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(245,239,227,0.6);
+    margin-bottom: 4px;
+  }
+  .boxx-pdp__coming-banner-text {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: #F5EFE3;
+    line-height: 1.3;
+  }
+
+  /* Notify me button */
+  .boxx-pdp__btn-notify {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #F5EFE3;
+    background: #1A1916;
+    border: none;
+    padding: 14px 32px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    width: 100%;
+    display: block;
+    text-align: center;
+  }
+  .boxx-pdp__btn-notify:hover { background: #3D3A34; }
+  .boxx-pdp__btn-notify--coming {
+    background: #6B6E4A;
+  }
+  .boxx-pdp__btn-notify--coming:hover { background: #575a3a; }
+
+  /* Notify form */
+  .boxx-pdp__notify-wrap {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+  }
+  .boxx-pdp__notify-wrap.open {
+    max-height: 300px;
+    opacity: 1;
+  }
+  .boxx-pdp__notify-inner {
+    border: 1px solid #B8AFA3;
+    padding: 24px;
+    margin-top: 8px;
+    background: #F5EFE3;
+  }
+  .boxx-pdp__notify-inner--coming {
+    border-color: rgba(107,110,74,0.4);
+    background: rgba(107,110,74,0.05);
+  }
+  .boxx-pdp__notify-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7A7268;
+    display: block;
+    margin-bottom: 16px;
+  }
+  .boxx-pdp__notify-label--coming { color: #6B6E4A; }
+  .boxx-pdp__notify-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .boxx-pdp__notify-input {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    font-weight: 300;
+    color: #1A1916;
+    background: transparent;
+    border: 1px solid #B8AFA3;
+    padding: 10px 14px;
+    flex: 1;
+    outline: none;
+    transition: border-color 0.2s ease;
+    letter-spacing: 0.04em;
+  }
+  .boxx-pdp__notify-input:focus { border-color: #3D3A34; }
+  .boxx-pdp__notify-input::placeholder { color: #B8AFA3; }
+  .boxx-pdp__notify-submit {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #F5EFE3;
+    background: #1A1916;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .boxx-pdp__notify-submit:hover { background: #3D3A34; }
+  .boxx-pdp__notify-submit--coming { background: #6B6E4A; }
+  .boxx-pdp__notify-submit--coming:hover { background: #575a3a; }
+  .boxx-pdp__notify-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+  .boxx-pdp__notify-privacy {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 300;
+    color: #7A7268;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+  }
+  .boxx-pdp__notify-error {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 300;
+    color: #8B3A3A;
+    letter-spacing: 0.04em;
+    margin-top: 8px;
+    display: none;
+  }
+  .boxx-pdp__notify-error.visible { display: block; }
+  .boxx-pdp__notify-confirm {
+    display: none;
+    border: 1px solid #B8AFA3;
+    padding: 24px;
+    margin-top: 8px;
+    background: #F5EFE3;
+  }
+  .boxx-pdp__notify-confirm--coming {
+    border-color: rgba(107,110,74,0.4);
+    background: rgba(107,110,74,0.05);
+  }
+  .boxx-pdp__notify-confirm.visible { display: block; }
+  .boxx-pdp__notify-confirm-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #1A1916;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .boxx-pdp__notify-confirm--coming .boxx-pdp__notify-confirm-title { color: #6B6E4A; }
+  .boxx-pdp__notify-confirm-body {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    font-weight: 300;
+    color: #3D3A34;
+    line-height: 1.85;
+  }
+
+  /* Archive state */
+  .boxx-pdp__archive-note {
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid #B8AFA3;
+  }
+  .boxx-pdp__archive-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #B8AFA3;
+    margin-bottom: 8px;
+  }
+  .boxx-pdp__archive-text {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 18px;
+    font-weight: 400;
+    font-style: italic;
+    color: #7A7268;
+  }
+
+  /* ── Coming Soon ── */
+  .boxx-pdp__coming-soon-banner {
+    background: #6B6E4A;
+    padding: 16px 24px;
+    margin-bottom: 24px;
+  }
+  .boxx-pdp__coming-soon-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(245,239,227,0.6);
+    margin-bottom: 4px;
+  }
+  .boxx-pdp__coming-soon-text {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: #F5EFE3;
+    line-height: 1.3;
+  }
+  .boxx-pdp__badge-dot--olive { background: #6B6E4A; }
+  .boxx-pdp__badge-text--olive { color: #6B6E4A; }
+  #boxx-state-coming-soon .boxx-pdp__badge { margin-top: 16px; }
+  .boxx-pdp__btn-notify--olive {
+    background: #6B6E4A;
+  }
+  .boxx-pdp__btn-notify--olive:hover { background: #575a3a; }
+  .boxx-pdp__notify-inner--olive { border-color: #6B6E4A; }
+  .boxx-pdp__notify-label--olive { color: #6B6E4A; }
+  .boxx-pdp__notify-input--olive:focus { border-color: #6B6E4A; }
+  .boxx-pdp__notify-submit--olive { background: #6B6E4A; }
+  .boxx-pdp__notify-submit--olive:hover { background: #575a3a; }
+  .boxx-pdp__notify-confirm--olive { border-color: #6B6E4A; }
+  .boxx-pdp__notify-confirm-title--olive { color: #6B6E4A; }
+
+  /* ── Pre-Order ── */
+  .boxx-pdp__preorder-block {
+    border: 1px solid #1A1916;
+    padding: 22px;
+    margin-bottom: 22px;
+  }
+  .boxx-pdp__preorder-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #B8AFA3;
+    flex-wrap: wrap;
+  }
+  .boxx-pdp__preorder-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: #F5EFE3;
+    background: #1A1916;
+    padding: 6px 13px;
+  }
+  .boxx-pdp__preorder-ship {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: #1A1916;
+  }
+  .boxx-pdp__preorder-body {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: #3D3A34;
+    margin: 0;
+    letter-spacing: 0.01em;
+  }
+  .boxx-pdp__image-flag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #F5EFE3;
+    background: #1A1916;
+    padding: 6px 12px;
+  }
+
+  /* ── Image column (right) ── */
+  .boxx-pdp__images {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    position: sticky;
+    top: 80px;
+  }
+  .boxx-pdp__image-main {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #F5EFE3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .boxx-pdp__image-main img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    display: block;
+    transition: opacity 0.2s ease;
+  }
+  .boxx-pdp__thumbs {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .boxx-pdp__thumb {
+    width: 72px;
+    height: 72px;
+    background: #F5EFE3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+    flex-shrink: 0;
+  }
+  .boxx-pdp__thumb.active { opacity: 0.6; }
+  .boxx-pdp__thumb:hover { opacity: 0.7; }
+  .boxx-pdp__thumb img {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+  }
+
+  /* ── Metadata strip ── */
+  .boxx-pdp__meta {
+    background: #DDD6CC;
+    padding: 64px 0;
+  }
+  .boxx-pdp__meta-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 56px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+  }
+  .boxx-pdp__meta-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #7A7268;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .boxx-pdp__meta-value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    font-weight: 300;
+    color: #3D3A34;
+    line-height: 1.6;
+  }
+
+  /* ── Long-form content ── */
+  .boxx-pdp__content {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 64px 56px;
+  }
+  .boxx-pdp__content-header {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #7A7268;
+    margin-bottom: 48px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #B8AFA3;
+  }
+  .boxx-pdp__content-block {
+    margin-bottom: 64px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid #B8AFA3;
+  }
+  .boxx-pdp__content-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .boxx-pdp__content-label {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1A1916;
+    line-height: 1.3;
+    padding-top: 2px;
+  }
+  .boxx-pdp__content-body {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: #3D3A34;
+  }
+  .boxx-pdp__content-body p { margin-bottom: 24px; }
+  .boxx-pdp__content-body p:last-child { margin-bottom: 0; }
+  .boxx-pdp__content-body ul { margin: 24px 0; padding-left: 24px; }
+  .boxx-pdp__content-body ul li { margin-bottom: 12px; }
+  .boxx-pdp__content-body strong { font-weight: 400; color: #1A1916; }
+  .boxx-pdp__content-body em { font-family: 'Libre Baskerville', serif; font-style: italic; }
+  .boxx-pdp__content-body h1,
+  .boxx-pdp__content-body h2,
+  .boxx-pdp__content-body h3,
+  .boxx-pdp__content-body h4 {
+    font-family: 'Libre Baskerville', serif;
+    font-weight: 400;
+    color: #1A1916;
+    line-height: 1.2;
+    margin-top: 40px;
+    margin-bottom: 16px;
+  }
+  .boxx-pdp__content-body h1 { font-size: 36px; }
+  .boxx-pdp__content-body h2 { font-size: 28px; }
+  .boxx-pdp__content-body h3 { font-size: 22px; }
+  .boxx-pdp__content-body h4 { font-size: 18px; }
+  .boxx-pdp__content-body > div { margin-bottom: 48px; }
+  .boxx-pdp__content-body > div:last-child { margin-bottom: 0; }
+  .boxx-pdp__content-body > div > :first-child { margin-top: 0; }
+  .boxx-pdp__content-body > div + div > h4:first-child { margin-top: 0; }
+  .boxx-pdp__content-body img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 32px 0;
+  }
+
+  /* ── Related ── */
+  .boxx-pdp__related {
+    background: #DDD6CC;
+    padding: 64px 0;
+  }
+  .boxx-pdp__related-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 56px;
+  }
+  .boxx-pdp__related-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 40px;
+  }
+  .boxx-pdp__related-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: #1A1916;
+  }
+  .boxx-pdp__related-link {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7A7268;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .boxx-pdp__related-link:hover { color: #1A1916; }
+  .boxx-pdp__related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .boxx-pdp__related-card {
+    background: #F5EFE3;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease;
+  }
+  .boxx-pdp__related-card:hover { box-shadow: 0 4px 16px rgba(26,25,22,0.08); }
+  .boxx-pdp__related-img {
+    aspect-ratio: 1;
+    background: #F5EFE3;
+    border-bottom: 1px solid #B8AFA3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .boxx-pdp__related-img img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+  }
+  .boxx-pdp__related-info {
+    padding: 16px;
+    border: 1px solid #B8AFA3;
+    border-top: none;
+  }
+  .boxx-pdp__related-origin {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #6B6E4A;
+    margin-bottom: 4px;
+  }
+  .boxx-pdp__related-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: #1A1916;
+    margin-bottom: 4px;
+  }
+  .boxx-pdp__related-price {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 300;
+    color: #7A7268;
+  }
+
+  /* ── Mobile ── */
+  @media screen and (max-width: 989px) {
+    .boxx-pdp__breadcrumb { padding: 16px 20px; }
+    .boxx-pdp__hero {
+      grid-template-columns: 1fr;
+      padding: 0 20px 48px;
+      min-height: auto;
+      gap: 40px;
+    }
+    .boxx-pdp__images { position: static; order: -1; }
+    .boxx-pdp__name { font-size: 32px; }
+    .boxx-pdp__tasting-notes { font-size: 20px; }
+    .boxx-pdp__meta-inner { grid-template-columns: repeat(2, 1fr); padding: 0 20px; }
+    .boxx-pdp__content { padding: 48px 20px; }
+    .boxx-pdp__content-block { margin-bottom: 40px; padding-bottom: 40px; }
+    .boxx-pdp__related-inner { padding: 0 20px; }
+    .boxx-pdp__related-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+{%- endstyle -%}
+
+<div class="boxx-pdp">
+
+  {%- comment -%} Breadcrumb {%- endcomment -%}
+  <div class="boxx-pdp__breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>
+    <span class="sep">&nbsp;/&nbsp;</span>
+    <a href="{{ routes.collections_url }}/coffee">Coffee</a>
+    <span class="sep">&nbsp;/&nbsp;</span>
+    <span class="current">{{ farm_name }}</span>
+  </div>
+
+  {%- comment -%} Hero {%- endcomment -%}
+  <div class="boxx-pdp__hero">
+
+    {%- comment -%} Purchase column (left) {%- endcomment -%}
+    <div class="boxx-pdp__purchase">
+
+      {%- comment -%} Eyebrow {%- endcomment -%}
+      {%- assign eyebrow_parts = '' -%}
+      {%- if meta_country != blank -%}{%- assign eyebrow_parts = eyebrow_parts | append: meta_country -%}{%- endif -%}
+      {%- if farm_name != blank -%}{%- assign eyebrow_parts = eyebrow_parts | append: ' · ' | append: farm_name -%}{%- endif -%}
+      {%- if meta_producer != blank -%}{%- assign eyebrow_parts = eyebrow_parts | append: ' · ' | append: meta_producer -%}{%- endif -%}
+      {%- if eyebrow_parts != blank -%}
+        <p class="boxx-pdp__eyebrow">{{ eyebrow_parts }}</p>
+      {%- endif -%}
+
+      <h1 class="boxx-pdp__name">{{ farm_name }}</h1>
+
+      {%- if meta_notes != blank -%}
+        {%- assign notes_list = meta_notes | split: ',' -%}
+        <p class="boxx-pdp__tasting-notes">{%- for note in notes_list -%}{{ note | strip }}{% unless forloop.last %}.{% endunless %} {%- endfor -%}</p>
+      {%- endif -%}
+
+      {%- comment -%} Tags {%- endcomment -%}
+      <div class="boxx-pdp__tags">
+        {%- if meta_process != blank -%}<span class="boxx-pdp__tag">{{ meta_process }}</span>{%- endif -%}
+        {%- if meta_altitude != blank -%}<span class="boxx-pdp__tag">{{ meta_altitude }}</span>{%- endif -%}
+        {%- if meta_varieties != blank -%}<span class="boxx-pdp__tag">{{ meta_varieties }}</span>{%- endif -%}
+        {%- if meta_region != blank -%}<span class="boxx-pdp__tag">{{ meta_region }}</span>{%- endif -%}
+        {%- if meta_type != blank -%}<span class="boxx-pdp__tag">{{ meta_type }}</span>{%- endif -%}
+      </div>
+
+      {%- unless is_preorder -%}
+        {%- if meta_desc != blank -%}
+          <p class="boxx-pdp__short-desc">{{ meta_desc }}</p>
+        {%- elsif product.description != blank -%}
+          <p class="boxx-pdp__short-desc">{{ product.description | strip_html }}</p>
+        {%- endif -%}
+      {%- endunless -%}
+
+      {%- comment -%} Variant selectors — only if product has options {%- endcomment -%}
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          {%- assign option_index = forloop.index0 -%}
+          <div class="boxx-pdp__variant-group">
+            <span class="boxx-pdp__variant-label">{{ option.name }}</span>
+            <div class="boxx-pdp__variant-options" data-option-index="{{ option_index }}">
+              {%- for value in option.values -%}
+                {%- assign is_selected = false -%}
+                {%- if current_var.options[option_index] == value -%}
+                  {%- assign is_selected = true -%}
+                {%- endif -%}
+                <button
+                  class="boxx-pdp__variant-btn{% if is_selected %} active{% endif %}"
+                  data-option-index="{{ option_index }}"
+                  data-value="{{ value | escape }}"
+                  onclick="boxxSelectOption(this)">
+                  {{ value }}
+                </button>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endunless -%}
+
+      {%- comment -%} CTA area {%- endcomment -%}
+      {%- if is_archive -%}
+        <div class="boxx-pdp__archive-note">
+          <p class="boxx-pdp__archive-label">Out of Rotation</p>
+          <p class="boxx-pdp__archive-text">We know. We miss it too.</p>
+        </div>
+
+      {%- elsif is_preorder -%}
+        <div id="boxx-state-preorder">
+          <div class="boxx-pdp__preorder-block">
+            <div class="boxx-pdp__preorder-head">
+              <span class="boxx-pdp__preorder-badge">Pre-Order</span>
+            </div>
+            {%- if meta_desc != blank -%}
+              <p class="boxx-pdp__preorder-body">{{ meta_desc }}</p>
+            {%- elsif product.description != blank -%}
+              <p class="boxx-pdp__preorder-body">{{ product.description | strip_html }}</p>
+            {%- endif -%}
+          </div>
+          <div class="boxx-pdp__price-row">
+            <span class="boxx-pdp__price" id="boxx-price">{{ current_var.price | money }}</span>
+          </div>
+          <button class="boxx-pdp__btn-primary" id="boxx-atc-btn" onclick="boxxAddToCart()">Pre-Order</button>
+          <p class="boxx-pdp__shipping-note">Free shipping on all coffee orders.</p>
+        </div>
+
+      {%- elsif is_coming_soon -%}
+        <div id="boxx-state-coming-soon">
+          <div class="boxx-pdp__coming-soon-banner">
+            <p class="boxx-pdp__coming-soon-eyebrow">Arriving this season</p>
+            <p class="boxx-pdp__coming-soon-text">{{ meta_country }} &ndash; {{ farm_name }} is on its way.</p>
+          </div>
+          <div class="boxx-pdp__badge">
+            <span class="boxx-pdp__badge-dot boxx-pdp__badge-dot--olive"></span>
+            <span class="boxx-pdp__badge-text boxx-pdp__badge-text--olive">Coming Soon</span>
+          </div>
+          <button class="boxx-pdp__btn-notify boxx-pdp__btn-notify--olive" onclick="boxxToggleNotify('comingsoon')">Be the First to Know</button>
+          <div class="boxx-pdp__notify-wrap" id="boxx-notify-comingsoon">
+            <div class="boxx-pdp__notify-inner boxx-pdp__notify-inner--olive">
+              <span class="boxx-pdp__notify-label boxx-pdp__notify-label--olive">Your email address</span>
+              <div class="boxx-pdp__notify-row">
+                <input type="email" class="boxx-pdp__notify-input boxx-pdp__notify-input--olive" id="boxx-email-comingsoon" placeholder="hello@youremail.com" autocomplete="email">
+                <button class="boxx-pdp__notify-submit boxx-pdp__notify-submit--olive" onclick="boxxSubmitNotify('comingsoon')" id="boxx-submit-comingsoon">Notify Me</button>
+              </div>
+              <span class="boxx-pdp__notify-error" id="boxx-error-comingsoon">Please enter a valid email address.</span>
+              <p class="boxx-pdp__notify-privacy">We will send one email when this coffee drops. No spam, ever.</p>
+            </div>
+          </div>
+          <div class="boxx-pdp__notify-confirm boxx-pdp__notify-confirm--olive" id="boxx-confirm-comingsoon">
+            <p class="boxx-pdp__notify-confirm-title boxx-pdp__notify-confirm-title--olive">You're on the list.</p>
+            <p class="boxx-pdp__notify-confirm-body">We'll let you know the moment {{ farm_name }} is available.</p>
+          </div>
+        </div>
+
+      {%- elsif is_available -%}
+        <div id="boxx-state-available">
+          <div class="boxx-pdp__price-row">
+            <span class="boxx-pdp__price" id="boxx-price">{{ current_var.price | money }}</span>
+          </div>
+          <button class="boxx-pdp__btn-primary" id="boxx-atc-btn" onclick="boxxAddToCart()">Add to Cart</button>
+          <p class="boxx-pdp__shipping-note">Free shipping on all coffee orders.</p>
+        </div>
+
+      {%- else -%}
+        <div id="boxx-state-unavailable">
+          <div class="boxx-pdp__badge" style="margin-top: 40px;">
+            <span class="boxx-pdp__badge-dot"></span>
+            <span class="boxx-pdp__badge-text">Currently unavailable</span>
+          </div>
+          <button class="boxx-pdp__btn-notify" onclick="boxxToggleNotify('soldout')">Notify Me When Available</button>
+          <div class="boxx-pdp__notify-wrap" id="boxx-notify-soldout">
+            <div class="boxx-pdp__notify-inner">
+              <span class="boxx-pdp__notify-label">Your email address</span>
+              <div class="boxx-pdp__notify-row">
+                <input type="email" class="boxx-pdp__notify-input" id="boxx-email-soldout" placeholder="hello@youremail.com" autocomplete="email">
+                <button class="boxx-pdp__notify-submit" onclick="boxxSubmitNotify('soldout')" id="boxx-submit-soldout">Notify Me</button>
+              </div>
+              <span class="boxx-pdp__notify-error" id="boxx-error-soldout">Please enter a valid email address.</span>
+              <p class="boxx-pdp__notify-privacy">We will send one email when this coffee is available again.</p>
+            </div>
+          </div>
+          <div class="boxx-pdp__notify-confirm" id="boxx-confirm-soldout">
+            <p class="boxx-pdp__notify-confirm-title">You're on the list.</p>
+            <p class="boxx-pdp__notify-confirm-body">We'll send you a note when {{ farm_name }} is back.</p>
+          </div>
+        </div>
+      {%- endif -%}
+
+    </div>
+    {%- comment -%} /purchase {%- endcomment -%}
+
+    {%- comment -%} Image column (right) {%- endcomment -%}
+    <div class="boxx-pdp__images">
+      <div class="boxx-pdp__image-main">
+        {%- if is_preorder -%}<span class="boxx-pdp__image-flag">Pre-Order</span>{%- endif -%}
+        {%- if product.featured_image -%}
+          <img
+            src="{{ product.featured_image | image_url: width: 1000 }}"
+            alt="{{ product.featured_image.alt | default: product.title | escape }}"
+            id="boxx-main-img"
+            width="1000"
+            height="1000">
+        {%- endif -%}
+      </div>
+      {%- if product.images.size > 1 -%}
+        <div class="boxx-pdp__thumbs">
+          {%- for image in product.images limit: 5 -%}
+            <div class="boxx-pdp__thumb{% if forloop.first %} active{% endif %}" onclick="boxxSwitchImage('{{ image | image_url: width: 1000 }}', this)">
+              <img src="{{ image | image_url: width: 150 }}" alt="{{ image.alt | default: product.title | escape }}" width="150" height="150">
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+  </div>
+  {%- comment -%} /hero {%- endcomment -%}
+
+  {%- comment -%} Metadata strip {%- endcomment -%}
+  {%- assign has_meta = false -%}
+  {%- if meta_type != blank or meta_country != blank or meta_region != blank or meta_producer != blank or meta_varieties != blank or meta_process != blank or meta_altitude != blank or meta_notes != blank -%}
+    {%- assign has_meta = true -%}
+  {%- endif -%}
+  {%- if has_meta -%}
+    <div class="boxx-pdp__meta">
+      <div class="boxx-pdp__meta-inner">
+        {%- if meta_type != blank -%}
+          <div class="boxx-pdp__meta-item animate-in">
+            <span class="boxx-pdp__meta-label">Type</span>
+            <span class="boxx-pdp__meta-value">{{ meta_type }}</span>
+          </div>
+        {%- endif -%}
+        {%- if meta_country != blank -%}
+          <div class="boxx-pdp__meta-item animate-in">
+            <span class="boxx-pdp__meta-label">Country</span>
+            <span class="boxx-pdp__meta-value">{{ meta_country }}</span>
+          </div>
+        {%- endif -%}
+        {%- if meta_region != blank -%}
+          <div class="boxx-pdp__meta-item animate-in">
+            <span class="boxx-pdp__meta-label">Region</span>
+            <span class="boxx-pdp__meta-value">{{ meta_region }}</span>
+          </div>
+        {%- endif -%}
+        {%- if meta_producer != blank -%}
+          <div class="boxx-pdp__meta-item animate-in">
+            <span class="boxx-pdp__meta-label">Producer</span>
+            <span class="boxx-pdp__meta-value">{{ meta_producer }}</span>
+          </div>
+        {%- endif -%}
+        {%- if meta_varieties != blank -%}
+          <div class="boxx-pdp__meta-item animate-in">
+            <span class="boxx-pdp__meta-label">Varieties</span>
+            <span class="boxx-pdp__meta-value">{{ meta_varieties }}</span>
+          </div>
+        {%- endif -%}
+        {%- if meta_process != blank -%}
+          <div class="boxx-pdp__meta-item animate-in">
+            <span class="boxx-pdp__meta-label">Process</span>
+            <span class="boxx-pdp__meta-value">{{ meta_process }}</span>
+          </div>
+        {%- endif -%}
+        {%- if meta_altitude != blank -%}
+          <div class="boxx-pdp__meta-item animate-in">
+            <span class="boxx-pdp__meta-label">Altitude</span>
+            <span class="boxx-pdp__meta-value">{{ meta_altitude }}</span>
+          </div>
+        {%- endif -%}
+        {%- if meta_notes != blank -%}
+          <div class="boxx-pdp__meta-item animate-in">
+            <span class="boxx-pdp__meta-label">Cup Notes</span>
+            <span class="boxx-pdp__meta-value">{{ meta_notes }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} Long-form content — four metafield sections {%- endcomment -%}
+  {%- assign has_long = false -%}
+  {%- if product.metafields.custom.process != blank
+    or product.metafields.custom.tasting_notes != blank
+    or product.metafields.custom.farm_harvesting != blank
+    or product.metafields.custom.product_infomation != blank -%}
+    {%- assign has_long = true -%}
+  {%- endif -%}
+  {%- if has_long -%}
+    <div class="boxx-pdp__content">
+      <p class="boxx-pdp__content-header">About {{ farm_name }}</p>
+      <div class="boxx-pdp__content-block animate-in">
+        <div class="boxx-pdp__content-body">
+          {%- if product.metafields.custom.process != blank -%}
+            {{ product.metafields.custom.process | metafield_tag | replace: '<h4', '<h3' | replace: '</h4>', '</h3>' }}
+          {%- endif -%}
+          {%- if product.metafields.custom.tasting_notes != blank -%}
+            {{ product.metafields.custom.tasting_notes | metafield_tag | replace: '<h4', '<h3' | replace: '</h4>', '</h3>' }}
+          {%- endif -%}
+          {%- if product.metafields.custom.farm_harvesting != blank -%}
+            {{ product.metafields.custom.farm_harvesting | metafield_tag | replace: '<h4', '<h3' | replace: '</h4>', '</h3>' }}
+          {%- endif -%}
+          {%- if product.metafields.custom.product_infomation != blank -%}
+            {{ product.metafields.custom.product_infomation | metafield_tag | replace: '<h4', '<h3' | replace: '</h4>', '</h3>' }}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} Related products {%- endcomment -%}
+  {%- assign related_collection = collections['active-coffees'] -%}
+  {%- assign related_count = 0 -%}
+  {%- for p in related_collection.products -%}
+    {%- if p.handle == product.handle -%}{%- continue -%}{%- endif -%}
+    {%- assign related_count = related_count | plus: 1 -%}
+    {%- if related_count > 3 -%}{%- break -%}{%- endif -%}
+    <div style="display:none" data-related-handle="{{ p.handle }}"></div>
+  {%- endfor -%}
+
+  {%- if related_collection.products.size > 1 -%}
+    <div class="boxx-pdp__related">
+      <div class="boxx-pdp__related-inner">
+        <div class="boxx-pdp__related-header">
+          <h2 class="boxx-pdp__related-title">Also in Rotation</h2>
+          <a href="{{ routes.collections_url }}/coffee" class="boxx-pdp__related-link">Full Lineup</a>
+        </div>
+        <div class="boxx-pdp__related-grid">
+          {%- assign shown = 0 -%}
+          {%- for p in related_collection.products -%}
+            {%- if p.handle == product.handle -%}{%- continue -%}{%- endif -%}
+            {%- assign p_is_skip = false -%}
+            {%- for t in p.tags -%}
+              {%- if t == 'Archive' or t == 'Coming Soon' or t == 'notify-pending' -%}
+                {%- assign p_is_skip = true -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if p_is_skip -%}{%- continue -%}{%- endif -%}
+            {%- if shown >= 3 -%}{%- break -%}{%- endif -%}
+            {%- assign shown = shown | plus: 1 -%}
+            {%- assign rel_farm = p.title | split: ' — ' | first | strip | split: ' - ' | last | strip -%}
+            {%- assign rel_country = p.metafields.custom.country_coffee_product_page_.value -%}
+            <a href="{{ p.url }}" class="boxx-pdp__related-card">
+              <div class="boxx-pdp__related-img">
+                {%- if p.featured_image -%}
+                  <img src="{{ p.featured_image | image_url: width: 600 }}" alt="{{ p.featured_image.alt | default: p.title | escape }}" width="600" height="600">
+                {%- endif -%}
+              </div>
+              <div class="boxx-pdp__related-info">
+                {%- if rel_country != blank -%}<p class="boxx-pdp__related-origin">{{ rel_country }}</p>{%- endif -%}
+                <p class="boxx-pdp__related-name">{{ rel_farm }}</p>
+                <p class="boxx-pdp__related-price">{{ p.price_min | money }}</p>
+              </div>
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "description": {{ meta_desc | json }},
+  "url": {{ shop.url | append: product.url | json }},
+  "image": [
+    {%- for image in product.images limit: 5 -%}
+      {{ image | image_url: width: 1200 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ],
+  "brand": {
+    "@type": "Brand",
+    "name": "Boxx Coffee Roasters Co."
+  },
+  "additionalProperty": [
+    {%- if meta_country != blank -%}
+    { "@type": "PropertyValue", "name": "Country", "value": {{ meta_country | json }} },
+    {%- endif -%}
+    {%- if meta_region != blank -%}
+    { "@type": "PropertyValue", "name": "Region", "value": {{ meta_region | json }} },
+    {%- endif -%}
+    {%- if meta_producer != blank -%}
+    { "@type": "PropertyValue", "name": "Producer", "value": {{ meta_producer | json }} },
+    {%- endif -%}
+    {%- if meta_varieties != blank -%}
+    { "@type": "PropertyValue", "name": "Variety", "value": {{ meta_varieties | json }} },
+    {%- endif -%}
+    {%- if meta_process != blank -%}
+    { "@type": "PropertyValue", "name": "Process", "value": {{ meta_process | json }} },
+    {%- endif -%}
+    {%- if meta_altitude != blank -%}
+    { "@type": "PropertyValue", "name": "Altitude", "value": {{ meta_altitude | json }} },
+    {%- endif -%}
+    {%- if meta_notes != blank -%}
+    { "@type": "PropertyValue", "name": "Cup Notes", "value": {{ meta_notes | json }} },
+    {%- endif -%}
+    {%- if meta_type != blank -%}
+    { "@type": "PropertyValue", "name": "Type", "value": {{ meta_type | json }} }
+    {%- endif -%}
+  ],
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": {{ shop.currency | json }},
+    "lowPrice": {{ product.price_min | divided_by: 100.0 }},
+    "highPrice": {{ product.price_max | divided_by: 100.0 }},
+    "offerCount": {{ product.variants.size }},
+    "availability": "{% if is_archive %}https://schema.org/Discontinued{% elsif is_coming_soon %}https://schema.org/PreOrder{% elsif product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+    "url": {{ shop.url | append: product.url | json }},
+    "seller": {
+      "@type": "Organization",
+      "name": "Boxx Coffee Roasters Co."
+    }
+  }
+}
+</script>
+
+<script>
+(function() {
+  var KLAVIYO_PUBLIC_KEY = '{{ section.settings.klaviyo_public_key }}';
+  var KLAVIYO_LIST_ID    = '{{ section.settings.klaviyo_list_id }}';
+
+  var PRODUCT = {
+    title:  {{ product.title | json }},
+    handle: {{ product.handle | json }},
+    url:    '{{ shop.url }}{{ product.url }}'
+  };
+
+  var variantData = [
+    {%- for v in product.variants -%}
+    {
+      id: {{ v.id }},
+      title: {{ v.title | json }},
+      price: {{ v.price | money | json }},
+      price_cents: {{ v.price }},
+      available: {{ v.available }},
+      options: [
+        {%- for o in v.options -%}{{ o | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+      ]
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ];
+
+  var selectedOptions = [
+    {%- for o in product.selected_or_first_available_variant.options -%}
+    {{ o | json }}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ];
+
+  function findVariant() {
+    return variantData.find(function(v) {
+      return v.options.length === selectedOptions.length &&
+        v.options.every(function(o, i) { return o === selectedOptions[i]; });
+    });
+  }
+
+  function formatMoney(cents) {
+    return '$' + (cents / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function updateCTA() {
+    var v = findVariant();
+    var priceEl = document.getElementById('boxx-price');
+    var atcBtn = document.getElementById('boxx-atc-btn');
+    if (!v) {
+      if (priceEl) priceEl.textContent = '';
+      if (atcBtn) { atcBtn.disabled = true; atcBtn.textContent = 'Unavailable'; }
+      return;
+    }
+    if (priceEl) priceEl.textContent = formatMoney(v.price_cents);
+    if (atcBtn) {
+      atcBtn.disabled = !v.available;
+      if (atcBtn.textContent !== 'Adding...') {
+        atcBtn.textContent = v.available ? 'Add to Cart' : 'Sold Out';
+      }
+    }
+  }
+
+  window.boxxSelectOption = function(btn) {
+    var idx = parseInt(btn.dataset.optionIndex);
+    var val = btn.dataset.value;
+    selectedOptions[idx] = val;
+    var group = btn.closest('.boxx-pdp__variant-options');
+    group.querySelectorAll('.boxx-pdp__variant-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    var v = findVariant();
+    if (v && v.featured_image) {
+      boxxSwitchImage(v.featured_image, null);
+    }
+    updateCTA();
+  };
+
+  window.boxxSwitchImage = function(src, thumbEl) {
+    var mainImg = document.getElementById('boxx-main-img');
+    if (mainImg) {
+      mainImg.style.opacity = '0';
+      setTimeout(function() {
+        mainImg.src = src;
+        mainImg.style.opacity = '1';
+      }, 150);
+    }
+    if (thumbEl) {
+      document.querySelectorAll('.boxx-pdp__thumb').forEach(function(t) { t.classList.remove('active'); });
+      thumbEl.classList.add('active');
+    }
+  };
+
+  window.boxxAddToCart = function() {
+    var v = findVariant();
+    if (!v || !v.available) return;
+    var btn = document.getElementById('boxx-atc-btn');
+    btn.disabled = true;
+    btn.textContent = 'Adding...';
+
+    var cartDrawer = document.querySelector('cart-drawer');
+    var sections = cartDrawer ? cartDrawer.getSectionsToRender().map(function(s) { return s.id; }) : [];
+
+    var payload = { id: v.id, quantity: 1 };
+    if (sections.length) payload.sections = sections;
+    payload.sections_url = window.location.pathname;
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(response) {
+      btn.disabled = false;
+      btn.textContent = 'Add to Cart';
+      if (cartDrawer && response.sections) {
+        cartDrawer.classList.remove('is-empty');
+        var drawerItems = cartDrawer.querySelector('cart-drawer-items');
+        if (drawerItems) drawerItems.classList.remove('is-empty');
+        cartDrawer.renderContents(response);
+      } else if (cartDrawer) {
+        cartDrawer.classList.remove('is-empty');
+        cartDrawer.open();
+      }
+    })
+    .catch(function() {
+      btn.disabled = false;
+      btn.textContent = 'Add to Cart';
+    });
+  };
+
+  window.boxxToggleNotify = function(type) {
+    var wrap = document.getElementById('boxx-notify-' + type);
+    if (!wrap) return;
+    if (wrap.classList.contains('open')) {
+      wrap.classList.remove('open');
+    } else {
+      wrap.classList.add('open');
+      setTimeout(function() {
+        var input = document.getElementById('boxx-email-' + type);
+        if (input) input.focus();
+      }, 350);
+    }
+  };
+
+  window.boxxSubmitNotify = function(type) {
+    var email = document.getElementById('boxx-email-' + type).value.trim();
+    var submitBtn = document.getElementById('boxx-submit-' + type);
+    var errorEl = document.getElementById('boxx-error-' + type);
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errorEl.classList.add('visible');
+      return;
+    }
+    errorEl.classList.remove('visible');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    var payload = {
+      data: {
+        type: 'subscription',
+        attributes: {
+          custom_source: 'notify-me-product-page',
+          profile: {
+            data: {
+              type: 'profile',
+              attributes: {
+                email: email,
+                properties: {
+                  notify_product_title:  PRODUCT.title,
+                  notify_product_handle: PRODUCT.handle,
+                  notify_product_url:    PRODUCT.url,
+                  notify_type:           type
+                }
+              }
+            }
+          }
+        },
+        relationships: {
+          list: { data: { type: 'list', id: KLAVIYO_LIST_ID } }
+        }
+      }
+    };
+
+    fetch('https://a.klaviyo.com/client/subscriptions/?company_id=' + KLAVIYO_PUBLIC_KEY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'revision': '2023-12-15' },
+      body: JSON.stringify(payload)
+    })
+    .then(function(r) {
+      if (r.ok || r.status === 202) {
+        document.getElementById('boxx-notify-' + type).classList.remove('open');
+        setTimeout(function() {
+          document.getElementById('boxx-notify-' + type).style.display = 'none';
+          document.getElementById('boxx-confirm-' + type).classList.add('visible');
+        }, 400);
+      } else { throw new Error(r.status); }
+    })
+    .catch(function() {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Notify Me';
+      errorEl.textContent = 'Something went wrong. Please try again.';
+      errorEl.classList.add('visible');
+    });
+  };
+
+  // Email enter key
+  ['soldout', 'comingsoon'].forEach(function(type) {
+    var input = document.getElementById('boxx-email-' + type);
+    if (input) input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') boxxSubmitNotify(type);
+    });
+  });
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Boxx Product",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "klaviyo_public_key",
+      "label": "Klaviyo Public Key",
+      "info": "Found in Klaviyo > Account > Settings > API Keys"
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_list_id",
+      "label": "Klaviyo List ID",
+      "info": "The notify-me list ID from Klaviyo"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Boxx Product"
+    }
+  ]
+}
+{% endschema %}

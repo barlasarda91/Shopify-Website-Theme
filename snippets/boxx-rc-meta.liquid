@@ -1,0 +1,69 @@
+{%- comment -%}
+  Roaster's Choice: single source for handles and per-edition copy.
+  Usage: {%- capture x -%}{%- render 'boxx-rc-meta', field: 'eyebrow', handle: product.handle -%}{%- endcapture -%}
+  Fields: handles, pairs_handle, cart_min, eyebrow, short, rule, helper, switch, roasts
+{%- endcomment -%}
+{%- liquid
+  assign pairs = 'roasters-choice'
+  assign filter_ed = 'filter-edition'
+  assign espresso_ed = 'espresso-edition'
+
+  case field
+    when 'handles'
+      echo pairs | append: ',' | append: filter_ed | append: ',' | append: espresso_ed
+    when 'pairs_handle'
+      echo pairs
+    when 'cart_min'
+      if handle == filter_ed or handle == espresso_ed
+        echo '2'
+      endif
+    when 'eyebrow'
+      case handle
+        when pairs
+          echo 'Filter + Espresso'
+        when filter_ed
+          echo 'Filter only'
+        when espresso_ed
+          echo 'Espresso only'
+      endcase
+    when 'short'
+      case handle
+        when pairs
+          echo 'One filter and one espresso per pair, our pick.'
+        when filter_ed
+          echo 'Filter coffees only, our pick.'
+        when espresso_ed
+          echo 'Espresso coffees only, our pick.'
+      endcase
+    when 'rule'
+      if handle == pairs
+        echo 'Sold in pairs'
+      else
+        echo 'Two bags minimum'
+      endif
+    when 'helper'
+      if handle == pairs
+        echo 'Sold in pairs. One filter bag and one espresso bag in each.'
+      else
+        echo 'Two bags minimum, then add one at a time.'
+      endif
+    when 'switch'
+      case handle
+        when pairs
+          echo "Roaster's Choice"
+        when filter_ed
+          echo 'Filter Edition'
+        when espresso_ed
+          echo 'Espresso Edition'
+      endcase
+    when 'roasts'
+      case handle
+        when pairs
+          echo 'Filter and espresso'
+        when filter_ed
+          echo 'Filter'
+        when espresso_ed
+          echo 'Espresso'
+      endcase
+  endcase
+-%}

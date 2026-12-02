@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "boxx-event-product": {
+      "type": "boxx-event-product",
+      "blocks": {
+        "evey_events_tickets_event_date_rqkTYk": {
+          "type": "shopify://apps/evey-events-tickets/blocks/event-date/0ff19eb4-83c2-40c2-b780-a501fc99b6d8",
+          "settings": {
+            "show_icon": true,
+            "padding_x": 0,
+            "padding_y": 0,
+            "date_format": "%B %d, %Y",
+            "time_format": "%l:%M %P"
+          }
+        }
+      },
+      "block_order": ["evey_events_tickets_event_date_rqkTYk"],
+      "settings": {}
+    }
+  },
+  "order": ["boxx-event-product"]
+}
