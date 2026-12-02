@@ -1,18 +1,25 @@
 {%- comment -%}
   Holiday gift 2026: offer module inside the cart drawer.
-  Usage: {%- render 'holiday-gift-offer', hg: hg -%}   (hg = parsed holiday-gift-config)
+  Usage: {%- render 'holiday-gift-offer' -%}
 
   Hidden by CSS until holiday-gift.js marks the offer live. States, in priority order:
   claimed (signed-in customer already has the tag), subscription (any subscription line),
   unlocked (one-time subtotal at or over the threshold), progress (under it).
   Gift cards and the gift line itself never count toward the threshold.
 {%- endcomment -%}
+{%- capture hg_variant_raw -%}{%- render 'holiday-gift-config', field: 'variant_id' -%}{%- endcapture -%}
+{%- capture hg_threshold_raw -%}{%- render 'holiday-gift-config', field: 'threshold' -%}{%- endcapture -%}
+{%- capture hg_cap -%}{%- render 'holiday-gift-config', field: 'cap' -%}{%- endcapture -%}
+{%- capture hg_claimed_tag -%}{%- render 'holiday-gift-config', field: 'claimed_tag' -%}{%- endcapture -%}
+{%- capture hg_window_label -%}{%- render 'holiday-gift-config', field: 'window_label' -%}{%- endcapture -%}
 {%- liquid
+  assign hg_variant_id = hg_variant_raw | plus: 0
+  assign hg_threshold = hg_threshold_raw | plus: 0
   assign hg_subtotal = 0
   assign hg_has_sub = false
   assign hg_gift_in_cart = false
   for item in cart.items
-    if item.variant.id == hg.variant_id
+    if item.variant.id == hg_variant_id
       assign hg_gift_in_cart = true
     elsif item.gift_card
       continue
@@ -24,7 +31,7 @@
   endfor
 
   assign hg_claimed = false
-  if customer and customer.tags contains hg.claimed_tag
+  if customer and customer.tags contains hg_claimed_tag
     assign hg_claimed = true
   endif
 
@@ -33,12 +40,12 @@
     assign hg_state = 'claimed'
   elsif hg_has_sub
     assign hg_state = 'subscription'
-  elsif hg_subtotal >= hg.threshold
+  elsif hg_subtotal >= hg_threshold
     assign hg_state = 'unlocked'
   endif
 
-  assign hg_remaining = hg.threshold | minus: hg_subtotal
-  assign hg_pct = hg_subtotal | times: 100 | divided_by: hg.threshold
+  assign hg_remaining = hg_threshold | minus: hg_subtotal
+  assign hg_pct = hg_subtotal | times: 100 | divided_by: hg_threshold
   if hg_pct > 100
     assign hg_pct = 100
   endif
@@ -48,7 +55,7 @@
   data-state="{{ hg_state }}"
   data-gift="{% if hg_gift_in_cart %}1{% else %}0{% endif %}"
 >
-  <p class="hg-offer__tag">Holiday offer · {{ hg.window_label }}</p>
+  <p class="hg-offer__tag">Holiday offer · {{ hg_window_label }}</p>
 
   {%- case hg_state -%}
     {%- when 'progress' -%}
@@ -58,9 +65,9 @@
       </div>
       <div class="hg-offer__scale" aria-hidden="true">
         <span>{{ 0 | money_without_trailing_zeros }}</span>
-        <span>{{ hg.threshold | money_without_trailing_zeros }}</span>
+        <span>{{ hg_threshold | money_without_trailing_zeros }}</span>
       </div>
-      <p class="hg-offer__note">We add the bag to your cart at {{ hg.threshold | money_without_trailing_zeros }}. One per customer. First {{ hg.cap }} orders.</p>
+      <p class="hg-offer__note">We add the bag to your cart at {{ hg_threshold | money_without_trailing_zeros }}. One per customer. First {{ hg_cap }} orders.</p>
 
     {%- when 'unlocked' -%}
       <div class="hg-offer__body hg-offer__body--unlocked">
@@ -70,9 +77,9 @@
         </div>
         <div class="hg-offer__scale" aria-hidden="true">
           <span>{{ 0 | money_without_trailing_zeros }}</span>
-          <span>{{ hg.threshold | money_without_trailing_zeros }}</span>
+          <span>{{ hg_threshold | money_without_trailing_zeros }}</span>
         </div>
-        <p class="hg-offer__note">Orders of {{ hg.threshold | money_without_trailing_zeros }} or more. One per customer.</p>
+        <p class="hg-offer__note">Orders of {{ hg_threshold | money_without_trailing_zeros }} or more. One per customer.</p>
       </div>
       <div class="hg-offer__body hg-offer__body--removed">
         <p class="hg-offer__line">Free bag of Costa Rica removed.</p>
@@ -81,14 +88,14 @@
         </div>
         <div class="hg-offer__scale" aria-hidden="true">
           <span>{{ 0 | money_without_trailing_zeros }}</span>
-          <span>{{ hg.threshold | money_without_trailing_zeros }}</span>
+          <span>{{ hg_threshold | money_without_trailing_zeros }}</span>
         </div>
         <p class="hg-offer__note">Changed your mind? <button class="hg-offer__link" type="button" data-hg-add>Add it back</button></p>
       </div>
 
     {%- when 'subscription' -%}
       <p class="hg-offer__line">The free bag is for one-time orders.</p>
-      <p class="hg-offer__note">Subscription orders do not count toward {{ hg.threshold | money_without_trailing_zeros }} and do not receive the gift. Switch to a one-time order to qualify.</p>
+      <p class="hg-offer__note">Subscription orders do not count toward {{ hg_threshold | money_without_trailing_zeros }} and do not receive the gift. Switch to a one-time order to qualify.</p>
 
     {%- when 'claimed' -%}
       <p class="hg-offer__line">You have already claimed the free bag.</p>

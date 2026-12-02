@@ -1,0 +1,206 @@
+{%- comment -%}
+  Holiday gift banner
+  Sits above the homepage hero. Hidden by CSS until holiday-gift.js marks the offer live
+  (inside the offer window and the gift variant in stock), so it disappears on its own
+  when stock runs out or the window closes.
+  Show mode "Always" and the theme editor override that, for previewing.
+{%- endcomment -%}
+
+{%- liquid
+  assign force_banner = false
+  if section.settings.show_mode == 'always' or request.design_mode
+    assign force_banner = true
+  endif
+  assign link_url = section.settings.button_link | default: '/collections/coffee'
+-%}
+
+<section class="hg-banner{% if force_banner %} hg-banner--force{% endif %}" aria-labelledby="hg-heading-{{ section.id }}">
+  <div class="hg-banner__inner">
+    <div class="hg-banner__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="hg-banner__tag">{{ section.settings.eyebrow | escape }}</span>
+      {%- endif -%}
+      <h2 class="hg-banner__heading" id="hg-heading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.body != blank -%}
+        <p class="hg-banner__body">{{ section.settings.body | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a class="hg-banner__btn" href="{{ link_url }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.image != blank -%}
+      <figure class="hg-banner__photo">
+        <img
+          src="{{ section.settings.image | image_url: width: 1000 }}"
+          srcset="{{ section.settings.image | image_url: width: 500 }} 500w, {{ section.settings.image | image_url: width: 750 }} 750w, {{ section.settings.image | image_url: width: 1000 }} 1000w, {{ section.settings.image | image_url: width: 1500 }} 1500w"
+          sizes="(min-width: 750px) 360px, 100vw"
+          alt="{{ section.settings.image_alt | escape }}"
+          width="{{ section.settings.image.width }}"
+          height="{{ section.settings.image.height }}"
+          loading="eager"
+        >
+      </figure>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .hg-banner {
+    display: none;
+    background: var(--color-stone, #DDD6CC);
+    border-bottom: 1px solid var(--color-linen, #B8AFA3);
+  }
+  html.hg-live .hg-banner,
+  .hg-banner--force {
+    display: block;
+  }
+  .hg-banner__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 56px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 40px;
+    align-items: center;
+  }
+  .hg-banner__copy { max-width: 560px; }
+  .hg-banner__tag {
+    display: inline-block;
+    font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+    font-weight: 300;
+    font-size: 8px;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-graphite, #3D3A34);
+    border: 1px solid var(--color-linen, #B8AFA3);
+    padding: 4px 10px;
+  }
+  .hg-banner__heading {
+    font-family: var(--font-serif, 'Libre Baskerville', serif);
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: var(--color-ink, #1A1916);
+    margin: 16px 0 8px;
+    text-wrap: balance;
+  }
+  .hg-banner__body {
+    font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.85;
+    letter-spacing: 0.01em;
+    color: var(--color-graphite, #3D3A34);
+    margin: 0 0 24px;
+  }
+  .hg-banner__btn {
+    display: inline-block;
+    background: var(--color-ink, #1A1916);
+    color: var(--color-parchment, #F5EFE3);
+    font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+    font-weight: 400;
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 0;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .hg-banner__btn:hover { background: var(--color-graphite, #3D3A34); }
+  .hg-banner__btn:focus-visible { outline: 2px solid var(--color-olive, #6B6E4A); outline-offset: 2px; }
+  .hg-banner__photo {
+    margin: 0;
+    aspect-ratio: 3 / 2;
+    border: 1px solid var(--color-linen, #B8AFA3);
+    overflow: hidden;
+  }
+  .hg-banner__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  @media screen and (max-width: 1279px) {
+    .hg-banner__inner { padding-left: 32px; padding-right: 32px; }
+  }
+  @media screen and (max-width: 749px) {
+    .hg-banner__inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding: 0 20px 32px;
+    }
+    .hg-banner__photo {
+      order: -1;
+      aspect-ratio: 3 / 1;
+      margin: 0 -20px 24px;
+      border-width: 0 0 1px;
+    }
+    .hg-banner__heading { font-size: 26px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Holiday gift banner",
+  "tag": "section",
+  "class": "section-holiday-gift-banner",
+  "settings": [
+    {
+      "type": "select",
+      "id": "show_mode",
+      "label": "Show mode",
+      "options": [
+        { "value": "auto", "label": "Auto (shows only while the offer is live)" },
+        { "value": "always", "label": "Always show (for previewing)" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Tag",
+      "default": "Holiday offer · Dec 5 – 18"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Spend $55. We add a bag of Costa Rica."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body",
+      "default": "Orders of $55 or more get a free bag of Costa Rica, added to your cart automatically. One per customer. First 100 orders. One-time orders only."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop coffee"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Leave empty to link to /collections/coffee."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo",
+      "info": "Landscape, 3:2 or wider."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Photo description",
+      "default": "Coffee-covered hillsides in Costa Rica, with a dirt road winding up the ridge."
+    }
+  ],
+  "presets": [
+    { "name": "Holiday gift banner" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,157 @@
+/* ============================================================
+   Holiday gift 2026
+   Asset: holiday-gift.css
+   Everything here stays hidden until holiday-gift.js puts the
+   class "hg-live" on <html> (inside the offer window, gift in stock).
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Cart drawer offer module
+   ------------------------------------------------------------ */
+.hg-offer {
+  display: none;
+  flex: 0 0 auto;
+  background: var(--color-stone);
+  border-bottom: 1px solid var(--color-linen);
+  padding: 20px 24px;
+}
+
+html.hg-live .hg-offer { display: block; }
+
+.hg-offer__tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-driftwood);
+}
+
+.hg-offer__line {
+  margin: 8px 0 16px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--color-ink);
+}
+
+.hg-offer__track {
+  height: 4px;
+  background: var(--color-linen);
+}
+
+.hg-offer__fill {
+  height: 100%;
+  background: var(--color-ink);
+  transition: width 0.3s ease;
+}
+
+.hg-offer__scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  color: var(--color-graphite);
+}
+
+.hg-offer__note {
+  margin: 12px 0 0;
+  font-family: var(--font-mono);
+  font-weight: 300;
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: var(--color-graphite);
+}
+
+.hg-offer__link {
+  display: inline;
+  margin: 0 0 0 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  min-width: 0;
+  min-height: 0;
+  font-family: var(--font-mono);
+  font-weight: 300;
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-graphite);
+  text-decoration: underline;
+  text-decoration-color: var(--color-linen);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.hg-offer__link:hover { color: var(--color-ink); }
+.hg-offer__link:focus-visible { outline: 2px solid var(--color-olive); outline-offset: 2px; }
+
+/* Unlocked, but the customer took the gift out: show the "removed" copy instead. */
+.hg-offer__body--removed { display: none; }
+
+html[data-hg-removed] .hg-offer[data-state="unlocked"][data-gift="0"] .hg-offer__body--unlocked { display: none; }
+html[data-hg-removed] .hg-offer[data-state="unlocked"][data-gift="0"] .hg-offer__body--removed { display: block; }
+
+/* ------------------------------------------------------------
+   Gift line in the cart drawer
+   Quantity is fixed at 1; the stepper stays in the DOM (Dawn's cart
+   script looks it up) but is hidden. The remove button stays.
+   ------------------------------------------------------------ */
+.cart-drawer .cart-item--hg-gift .cart-item__right-actions quantity-popover {
+  display: none !important;
+}
+
+/* Keep the gift row's columns lined up with the other lines (the stepper sets their width). */
+.cart-drawer .cart-item--hg-gift .cart-item__right-col {
+  min-width: 6rem;
+}
+
+.cart-drawer .cart-item--hg-gift .cart-item__unit-price {
+  display: none;
+}
+
+.cart-drawer .hg-gift-qty {
+  font-family: var(--font-mono);
+  font-weight: 300;
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-driftwood);
+}
+
+/* ------------------------------------------------------------
+   Gift product page: no Add to cart. The gift only arrives through the cart.
+   ------------------------------------------------------------ */
+html[data-hg-gift-page] #boxx-atc-btn,
+html[data-hg-gift-page] .product-form__submit,
+html[data-hg-gift-page] .product-form__buttons {
+  display: none !important;
+}
+
+.hg-pdp-note {
+  margin: 16px 0 0;
+  font-family: var(--font-mono);
+  font-weight: 300;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: var(--color-graphite);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hg-offer__fill { transition: none; }
+}
