@@ -1,0 +1,34 @@
+{%- comment -%}
+  Holiday gift 2026: site-wide loader.
+  Render once, inside <head>:  {%- render 'holiday-gift' -%}
+
+  Everything the campaign shows stays hidden until holiday-gift.js adds the class "hg-live"
+  to <html>. It does that only inside the offer window and only while the gift variant is
+  in stock. The inline script below restores that class early from a short-lived
+  sessionStorage flag, so pages after the first one do not flash in.
+{%- endcomment -%}
+{%- capture hg_json -%}{%- render 'holiday-gift-config' -%}{%- endcapture -%}
+{%- assign hg = hg_json | parse_json -%}
+{%- assign hg_claimed = false -%}
+{%- if customer and customer.tags contains hg.claimed_tag -%}
+  {%- assign hg_claimed = true -%}
+{%- endif -%}
+
+{{ 'holiday-gift.css' | asset_url | stylesheet_tag }}
+
+<script type="application/json" id="hg-config">
+  {"handle":{{ hg.handle | json }},"variant_id":{{ hg.variant_id }},"threshold":{{ hg.threshold }},"claimed_tag":{{ hg.claimed_tag | json }},"start":{{ hg.start | json }},"end":{{ hg.end | json }},"claimed":{{ hg_claimed }}}
+</script>
+<script>
+  try {
+    var hgc = JSON.parse(sessionStorage.getItem('hg-live'));
+    var hgn = Date.now();
+    if (hgc && hgc.v === true && hgn - hgc.t < 120000 && hgn >= Date.parse({{ hg.start | json }}) && hgn <= Date.parse({{ hg.end | json }})) {
+      document.documentElement.classList.add('hg-live');
+    }
+    if (JSON.parse(sessionStorage.getItem('hg-removed'))) {
+      document.documentElement.setAttribute('data-hg-removed', '');
+    }
+  } catch (e) {}
+</script>
+<script src="{{ 'holiday-gift.js' | asset_url }}" defer="defer"></script>
