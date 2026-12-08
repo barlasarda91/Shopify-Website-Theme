@@ -1,0 +1,36 @@
+{%- comment -%}
+  Holiday gift 2026: the one place the offer settings live in the theme.
+  Usage: {%- capture x -%}{%- render 'holiday-gift-config', field: 'threshold' -%}{%- endcapture -%}
+  Read by snippets/holiday-gift.liquid, snippets/holiday-gift-offer.liquid and the cart drawer.
+  The Mechanic task keeps its own copy of the variant ID, threshold, tag and dates, so change both together.
+
+  Fields:
+    handle        Gift product handle
+    variant_id    Gift variant ID (Filter)
+    threshold     Cents. Merchandise subtotal before discounts, one-time items only
+    cap           Shown in copy only. The real cap is the gift variant's stock
+    claimed_tag   Customer tag that marks a customer who already got the gift
+    start, end    The offer window. holiday-gift.js shows nothing outside it
+    window_label  Dates as written in the copy
+  Numbers come back as text; add "| plus: 0" to turn them back into numbers.
+{%- endcomment -%}
+{%- liquid
+  case field
+    when 'handle'
+      echo 'costa-rica-coopeterrazu'
+    when 'variant_id'
+      echo '46840333729836'
+    when 'threshold'
+      echo '5500'
+    when 'cap'
+      echo '100'
+    when 'claimed_tag'
+      echo 'holiday-gift-2026'
+    when 'start'
+      echo '2026-12-05T00:00:00-08:00'
+    when 'end'
+      echo '2026-12-18T23:59:59-08:00'
+    when 'window_label'
+      echo 'Dec 5 – 18'
+  endcase
+-%}

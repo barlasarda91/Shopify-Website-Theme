@@ -1,0 +1,38 @@
+{%- comment -%}
+  Holiday gift 2026: site-wide loader.
+  Render once, inside <head>:  {%- render 'holiday-gift' -%}
+
+  Everything the campaign shows stays hidden until holiday-gift.js adds the class "hg-live"
+  to <html>. It does that only inside the offer window and only while the gift variant is
+  in stock. The inline script below restores that class early from a short-lived
+  sessionStorage flag, so pages after the first one do not flash in.
+{%- endcomment -%}
+{%- capture hg_handle -%}{%- render 'holiday-gift-config', field: 'handle' -%}{%- endcapture -%}
+{%- capture hg_variant_id -%}{%- render 'holiday-gift-config', field: 'variant_id' -%}{%- endcapture -%}
+{%- capture hg_threshold -%}{%- render 'holiday-gift-config', field: 'threshold' -%}{%- endcapture -%}
+{%- capture hg_claimed_tag -%}{%- render 'holiday-gift-config', field: 'claimed_tag' -%}{%- endcapture -%}
+{%- capture hg_start -%}{%- render 'holiday-gift-config', field: 'start' -%}{%- endcapture -%}
+{%- capture hg_end -%}{%- render 'holiday-gift-config', field: 'end' -%}{%- endcapture -%}
+{%- assign hg_claimed = false -%}
+{%- if customer and customer.tags contains hg_claimed_tag -%}
+  {%- assign hg_claimed = true -%}
+{%- endif -%}
+
+{{ 'holiday-gift.css' | asset_url | stylesheet_tag }}
+
+<script type="application/json" id="hg-config">
+  {"handle":{{ hg_handle | json }},"variant_id":{{ hg_variant_id | plus: 0 }},"threshold":{{ hg_threshold | plus: 0 }},"claimed_tag":{{ hg_claimed_tag | json }},"start":{{ hg_start | json }},"end":{{ hg_end | json }},"claimed":{{ hg_claimed }}}
+</script>
+<script>
+  try {
+    var hgc = JSON.parse(sessionStorage.getItem('hg-live'));
+    var hgn = Date.now();
+    if (hgc && hgc.v === true && hgn - hgc.t < 120000 && hgn >= Date.parse({{ hg_start | json }}) && hgn <= Date.parse({{ hg_end | json }})) {
+      document.documentElement.classList.add('hg-live');
+    }
+    if (JSON.parse(sessionStorage.getItem('hg-removed'))) {
+      document.documentElement.setAttribute('data-hg-removed', '');
+    }
+  } catch (e) {}
+</script>
+<script src="{{ 'holiday-gift.js' | asset_url }}" defer="defer"></script>
